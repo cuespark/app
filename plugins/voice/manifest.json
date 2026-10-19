@@ -1,0 +1,10 @@
+{
+	"key": "voice",
+	"name": "Voice",
+	"version": "0.1.0-alpha.0",
+	"description": "Voice commands, push-to-talk and live captions with local speech recognition.",
+	"icon": "ri:mic-line",
+	"entry": "dist/index.js",
+	"streamKitVersion": ">=0.1.0",
+	"updateManifestUrl": "https://stream-kit.app/api/plugins/voice/manifest.json"
+}

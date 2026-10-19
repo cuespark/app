@@ -14,9 +14,11 @@ const DEV_PLAN = {
 	description: 'Local development plan with cloud features enabled.',
 	icon: 'ri:vip-crown-line',
 	enabled: true,
-	bullets: ['Cloud sync', 'Cloud files', 'Cloud overlays'],
+	bullets: ['Cloud sync', 'Cloud files', 'Cloud overlays', 'AI'],
 	maxFileBytes: 25 * 1024 * 1024,
-	maxStorageBytes: 500 * 1024 * 1024
+	maxStorageBytes: 500 * 1024 * 1024,
+	/** 0 uses the server default (`AI_DAILY_CREDITS`, else 500); set it low to test the 429 path. */
+	aiDailyCredits: 0
 };
 
 /**

@@ -51,7 +51,7 @@ export function toPublicSubscription(plan: unknown): AuthPublicSubscription | nu
 			? record.maxStorageBytes
 			: Number(record.maxStorageBytes) || 0;
 
-	return { key, name, maxFileBytes, maxStorageBytes };
+	return { key, name, maxFileBytes, maxStorageBytes, aiEnabled: record.aiDisabled !== true };
 }
 
 /**

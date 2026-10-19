@@ -1,0 +1,13 @@
+{
+  "title": "Voice",
+  "pages": [
+    "index",
+    "clear-captions",
+    "set-caption-translation",
+    "start-listening",
+    "start-push-to-talk",
+    "stop-listening",
+    "stop-push-to-talk",
+    "turn-captions-on-or-off"
+  ]
+}

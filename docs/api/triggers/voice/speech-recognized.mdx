@@ -1,0 +1,29 @@
+---
+title: "Speech recognized"
+description: "Voice trigger: voice:voice:speech-recognized"
+---
+
+# Speech recognized
+
+| | |
+| --- | --- |
+| **Trigger ID** | `voice:voice:speech-recognized` |
+| **Plugin** | Voice |
+| **Category** | Voice |
+
+## Variables
+
+Copy variables into handler fields using `{variableName}` syntax.
+
+<VariablesTable variables={[
+  { name: "text", type: "string", description: "Recognized text; for voice commands without the wake word.", example: "Welkom bij de stream!" },
+  { name: "source", type: "'continuous' | 'push-to-talk…", description: "Event source (platform such as `twitch`/`youtube`, or rankings source such as `watch-time`/`manual`).", example: "continuous" },
+  { name: "language", type: "string", description: "Detected language as an ISO 639-1 code, for example `nl` or `en`.", example: "nl" },
+  { name: "utteranceId", type: "string", description: "Id of the spoken sentence; interim and final captions share it.", example: "u3" },
+  { name: "durationMs", type: "number", description: "Length of the spoken sentence in milliseconds.", example: "1800" }
+]} />
+
+## Related
+
+- [Voice plugin](/docs/plugins/voice)
+- [Triggers guide](/docs/guide/triggers)

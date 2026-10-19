@@ -55,20 +55,32 @@ Without rate limits, credential stuffing and account spam are trivial. Local/dev
 | `user_dashboard_widgets` | Dashboard widget layout sync |
 | `user_overlays` | Published overlay browser sources: `overlayId` = local overlay id (UUID or short slug, unique, max 64), PB `id` is auto 15-char, `bundle` (zip of `dist/`, public, max 100MB), `config` JSON, `published`. Public view when `published = true`, owner-only list (anonymous lookup by `overlayId` via `GET /api/overlays/{overlayId}/public`); owner CRUD + entitlement hook (`user_overlays.pb.js`). Served by the site at `/app/overlays/[uuid]/`, not as PocketBase UI routes. |
 
-| `ai_usage` | Per-user per-day AI action generator usage (`day` = `YYYY-MM-DD`, `count`, token totals). Written only by `ai_actions.pb.js`; owner can list/view |
+| `ai_usage` | One row per user per day (`day` = `YYYY-MM-DD`, UTC): `credits` spent, `count` requests, token totals, `byFeature` (`{ [feature]: { requests, credits, inputTokens, outputTokens } }`) and `byOrigin` (`{ [pluginKey]: { requests, credits } }`, client-claimed plugin key). Written only by the AI hooks; owner can list/view |
 
-## AI actions route
+## AI routes
 
-`POST /api/ai/generate-action` (`pb_hooks/ai_actions.pb.js`, prompt and schema in `pb_hooks/shared/ai-actions.js`) turns a description into a draft action via the Anthropic API. It requires auth and an entitled membership, and allows `DAILY_LIMIT` calls per user per day.
+All AI routes require auth and an entitled membership, and spend **daily AI credits**: one budget per user per UTC day. The budget is the plan's `subscriptions.aiDailyCredits`; 0 or empty uses `AI_DAILY_CREDITS` (default 500). Tick `subscriptions.aiDisabled` to turn AI off for a plan (403 on every AI route; the app reads it as `subscription.aiEnabled = false`). Credits are reserved in a transaction before the Anthropic call, so parallel requests can't overspend, and given back when the call fails (not when the AI declines or the answer is cut off; those were billed). Shared logic lives in `pb_hooks/shared/ai-core.js`.
+
+| Route | Hook | Credits | Notes |
+| --- | --- | --- | --- |
+| `POST /api/ai/generate-action` | `ai_actions.pb.js` (prompt and schema in `shared/ai-actions.js`) | 10 | Description → draft action. The client sends `prompt`, `catalog` and on a repair round `previousAttempt` + `errors`. Returns `{ action, raw, remaining, usage }`; `remaining` counts generations left |
+| `POST /api/ai/generate-text` | `ai_tasks.pb.js` (prompts in `shared/ai-tasks.js`) | 2 | `{ prompt, instructions?, length?: 'short' \| 'medium', origin? }` → `{ text, usage }`. Stream-safe system prompt, output capped at 300/1200 characters |
+| `POST /api/ai/classify` | `ai_tasks.pb.js` | 1 | `{ text, labels: [{ key, description? }] (1–20), instructions?, origin? }` → `{ label \| null, confidence, usage }` |
+| `POST /api/ai/translate` | `ai_tasks.pb.js` | ≈1 per 1000 characters | `{ text (≤500), targetLanguage, sourceLanguage?, origin? }` → `{ text, usage }`. Unit-priced: `byFeature.translate.units` counts characters per day and a credit is charged each time it crosses a multiple of 1000; blocked once the budget is used up |
+| `GET /api/ai/usage` | `ai_tasks.pb.js` | 0 | `{ used, limit, remaining, resetsAt, costs, unitCosts }` |
+
+`usage` is `{ used, limit, remaining, resetsAt }`. `origin` is the calling plugin key, used in error logs only. Model, system prompt and output schema are fixed server-side, so no route is an open proxy.
+
+Status codes: 401 signed out, 403 no subscription or a plan with `aiDisabled`, 429 out of credits, 503 AI service busy, 400 invalid input, 422 the AI declined, 500 anything else (including a missing `ANTHROPIC_API_KEY`).
 
 | Env var | Notes |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | Required; without it the route returns 500 |
-| `AI_MODEL` | Optional, defaults to `claude-opus-5-5` |
+| `ANTHROPIC_API_KEY` | Required; without it the AI routes return 500 |
+| `AI_ACTION_MODEL` | Optional model for action generation; falls back to `AI_MODEL`, then `claude-opus-5-5` |
+| `AI_FAST_MODEL` | Optional model for generate text and classify, defaults to `claude-haiku-5-5` |
+| `AI_DAILY_CREDITS` | Optional daily credits for plans without `aiDailyCredits`, defaults to 500 |
 | `ANTHROPIC_WORKSPACE_ID` | Only for API keys that are not scoped to a workspace; sent as `anthropic-workspace-id` |
 
 Local dev: put them in `site/pb/.env` (gitignored); `run-pocketbase.mjs` loads that file before starting PocketBase. Restart PocketBase after changing it. With Docker Compose, the same file feeds the `${...}` substitutions in `docker-compose.yml`.
-
-The client only sends `prompt`, `catalog` (the installed triggers/handlers), and on a repair round `previousAttempt` + `errors`. Model, system prompt and output schema are fixed server-side.
 
 Prefer `pb.filter('user={:id}', { id })` on the JS SDK when building filters with dynamic values.

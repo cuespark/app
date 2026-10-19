@@ -1,0 +1,31 @@
+---
+title: "Voice intent"
+description: "Voice trigger: voice:voice:voice-intent"
+---
+
+# Voice intent
+
+| | |
+| --- | --- |
+| **Trigger ID** | `voice:voice:voice-intent` |
+| **Plugin** | Voice |
+| **Category** | Voice |
+
+## Variables
+
+Copy variables into handler fields using `{variableName}` syntax.
+
+<VariablesTable variables={[
+  { name: "text", type: "string", description: "Recognized text; for voice commands without the wake word.", example: "ik ben zo terug" },
+  { name: "transcript", type: "string", description: "Everything that was recognized, including the wake word.", example: "Ik ben zo terug." },
+  { name: "source", type: "'push-to-talk' | 'wake-word'", description: "Event source (platform such as `twitch`/`youtube`, or rankings source such as `watch-time`/`manual`).", example: "push-to-talk" },
+  { name: "language", type: "string", description: "Detected language as an ISO 639-1 code, for example `nl` or `en`.", example: "nl" },
+  { name: "utteranceId", type: "string", description: "Id of the spoken sentence; interim and final captions share it.", example: "u2" },
+  { name: "intent", type: "string", description: "Intent text configured on the trigger that matched.", example: "The streamer takes a short break" },
+  { name: "confidence", type: "number", description: "How sure the AI is that the message or command matches the intent, from 0 to 1.", example: "0.91" }
+]} />
+
+## Related
+
+- [Voice plugin](/docs/plugins/voice)
+- [Triggers guide](/docs/guide/triggers)

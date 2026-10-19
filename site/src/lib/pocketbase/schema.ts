@@ -90,6 +90,8 @@ export const subscriptionsSchema = z.object({
     updatedAt: z.string().regex(DATETIME_REGEX).optional(),
     maxFileBytes: z.number().int().min(0).refine((n) => n !== 0),
     maxStorageBytes: z.number().int().min(0).refine((n) => n !== 0),
+    aiDailyCredits: z.number().int().min(0).optional(),
+    aiDisabled: z.boolean().optional(),
 })
 
 export const userSubscriptionsSchema = z.object({
@@ -236,5 +238,8 @@ export const aiUsageSchema = z.object({
     outputTokens: z.number().int().min(0).optional(),
     created: z.string().regex(DATETIME_REGEX).optional(),
     updated: z.string().regex(DATETIME_REGEX).optional(),
+    credits: z.number().int().min(0).optional(),
+    byFeature: z.unknown().optional(),
+    byOrigin: z.unknown().optional(),
 })
 

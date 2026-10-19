@@ -77,7 +77,8 @@ function getFilterName(key) {
 		twitch: '@stream-kit/plugin-twitch',
 		websocket: '@stream-kit/plugin-websocket',
 		youtube: '@stream-kit/plugin-youtube',
-		'ai-actions': '@stream-kit/plugin-ai-actions'
+		'ai-actions': '@stream-kit/plugin-ai-actions',
+		voice: '@stream-kit/plugin-voice'
 	};
 
 	return filters[key];

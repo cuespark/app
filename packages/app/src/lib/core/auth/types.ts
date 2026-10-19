@@ -6,6 +6,8 @@ export type AuthPublicSubscription = {
 	maxFileBytes: number;
 	/** Total cloud storage quota for `user_files` on this plan. */
 	maxStorageBytes: number;
+	/** Whether the plan includes AI (`app.ai`). */
+	aiEnabled: boolean;
 	/**
 	 * When the membership is cancelled but still in the grace period,
 	 * ISO date string for when cloud access ends. Otherwise omitted/null.

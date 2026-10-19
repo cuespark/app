@@ -48,6 +48,7 @@ const PLUGIN_ORDER = [
 	'tts',
 	'websocket',
 	'stream-deck',
+	'voice',
 	'overlay'
 ];
 
@@ -57,7 +58,7 @@ const PLUGIN_DISPLAY_NAMES = {
 	bot: 'Bot',
 	rankings: 'Rankings',
 	quotes: 'Quotes',
-	'ai-actions': 'AI Actions',
+	'ai-actions': 'AI',
 	twitch: 'Twitch',
 	youtube: 'YouTube',
 	discord: 'Discord',
@@ -65,6 +66,7 @@ const PLUGIN_DISPLAY_NAMES = {
 	tts: 'TTS',
 	websocket: 'WebSocket',
 	'stream-deck': 'Stream Deck',
+	voice: 'Voice',
 	overlay: 'Overlay'
 };
 

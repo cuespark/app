@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { PluginAppApi, PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { AiUsage, PluginAppApi, PluginCustomViewProps } from '@stream-kit/plugin';
 
 	import { Alert } from '@stream-kit/ui/alert';
 	import { tooltip } from '@stream-kit/ui/attachments';
@@ -28,17 +28,32 @@
 	let isGenerating = $state(false);
 	let error = $state<string | null>(null);
 	let notes = $state<string[]>([]);
-	let remaining = $state<number | null>(null);
+	let usage = $state<AiUsage | null>(null);
 	let controller: AbortController | null = null;
 	let draftList = $state<AiDraft[]>([]);
 
 	const drafts = $derived(openDrafts(app));
 
 	const hasSubscription = $derived(user?.subscription != null);
-	const canGenerate = $derived(hasSubscription && prompt.trim().length > 0 && !isGenerating);
+	const hasAi = $derived(user?.subscription?.aiEnabled === true);
+	const canGenerate = $derived(hasAi && prompt.trim().length > 0 && !isGenerating);
 
-	// Auth state lives in the app runtime; mirror it through the callback API.
-	$effect(() => app.auth.onChange((next) => (user = next)));
+	// Auth and AI credits live in the app runtime; mirror them through the callback APIs.
+	$effect(() =>
+		app.auth.onChange((next) => {
+			user = next;
+			if (next?.subscription?.aiEnabled) {
+				void app.ai.getUsage().catch((cause) => console.error('Could not load AI credits', cause));
+			}
+		})
+	);
+	$effect(() => app.ai.onUsageChange((next) => (usage = next)));
+
+	const resetTime = $derived(
+		usage
+			? new Date(usage.resetsAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+			: ''
+	);
 
 	$effect(() => () => controller?.abort());
 
@@ -93,11 +108,17 @@
 		}
 
 		if (status === 403) {
-			return t('AI actions require an active Stream Kit subscription.');
+			return hasSubscription
+				? t('Your Stream Kit plan does not include AI.')
+				: t('AI actions require an active Stream Kit subscription.');
 		}
 
 		if (status === 429) {
-			return t('Daily AI limit reached. Try again tomorrow.');
+			return t('Out of AI credits for today.');
+		}
+
+		if (status === 503) {
+			return t('The AI service is busy. Try again in a moment.');
 		}
 
 		return cause instanceof Error && cause.message
@@ -121,7 +142,6 @@
 			const draft = await drafts.create(description, result.record, result.notes);
 
 			notes = result.notes;
-			remaining = result.remaining;
 			prompt = '';
 			openDraftInEditor(app, drafts, draft);
 		} catch (cause) {
@@ -131,6 +151,7 @@
 		} finally {
 			isGenerating = false;
 			controller = null;
+			void app.ai.getUsage().catch(() => {});
 		}
 	}
 
@@ -193,6 +214,12 @@
 			title={t('Subscription required')}
 			description={t('AI actions require an active Stream Kit subscription.')}
 		/>
+	{:else if !hasAi}
+		<Alert
+			variant="warning"
+			title={t('AI not included')}
+			description={t('Your Stream Kit plan does not include AI.')}
+		/>
 	{/if}
 
 	<Alert
@@ -207,7 +234,7 @@
 		placeholder={t('When someone types !hug in chat, play a sound and send a chat message')}
 		rows={5}
 		maxlength={2000}
-		disabled={!hasSubscription || isGenerating}
+		disabled={!hasAi || isGenerating}
 		bind:value={prompt}
 		onkeydown={onKeydown}
 	/>
@@ -217,7 +244,7 @@
 			<Button
 				variant="outline"
 				size="sm"
-				disabled={!hasSubscription || isGenerating}
+				disabled={!hasAi || isGenerating}
 				onclick={() => (prompt = example)}
 			>
 				{example}
@@ -234,9 +261,13 @@
 		>
 			{isGenerating ? t('Generating…') : t('Generate action')}
 		</Button>
-		{#if remaining != null}
+		{#if usage}
 			<span class="text-sm text-muted-foreground">
-				{t('{count} generations left today', { count: remaining })}
+				{t('{remaining} of {limit} AI credits left, resets at {time}', {
+					remaining: usage.remaining,
+					limit: usage.limit,
+					time: resetTime
+				})}
 			</span>
 		{/if}
 	</div>

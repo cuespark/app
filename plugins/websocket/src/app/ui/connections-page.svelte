@@ -31,7 +31,6 @@
 					id: 'add-connection',
 					label: t('Add Connection'),
 					icon: 'ri:add-fill',
-					variant: 'outline',
 					onClick: () => {
 						Connection.createDraft().open();
 					}
@@ -52,10 +51,10 @@
 		onAction={() => Connection.createDraft().open()}
 	/>
 {:else}
-	<Container class="px-6 py-6" size="md">
-		<CellGrid cols={1}>
+	<Container class="px-6 py-6">
+		<CellGrid cols={3}>
 			{#each connections.items as connection (connection.id)}
-				<Cell class="p-0 *:border-0 *:bg-transparent">
+				<Cell class="p-0">
 					<ConnectionCard {connection} {connections} />
 				</Cell>
 			{/each}

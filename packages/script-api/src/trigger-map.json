@@ -1,4 +1,5 @@
 {
+  "ai-actions:ai:chat:chat-message-intent": "ChatIntentContext",
   "core:core:input:hotkey": "HotkeyEventContext",
   "core:core:http:webhook": "WebhookEventContext",
   "core:core:queue:queue-paused": "ActionQueueEventContext",
@@ -72,6 +73,9 @@
   "twitch:twitch:charity:charity-donation": "CharityContext",
   "twitch:twitch:ads:ad-break-begin": "AdBreakContext",
   "twitch:twitch:shoutouts:shoutout-received": "ShoutoutReceivedContext",
+  "voice:voice:voice-command": "VoiceCommandContext",
+  "voice:voice:voice-intent": "VoiceIntentContext",
+  "voice:voice:speech-recognized": "SpeechRecognizedContext",
   "websocket:websocket:message-received": "WsMessageContext",
   "websocket:websocket:connected": "WsConnectionStateContext",
   "websocket:websocket:disconnected": "WsConnectionStateContext",

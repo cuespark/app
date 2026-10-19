@@ -4155,6 +4155,7 @@ dependencies = [
  "js-sys",
  "log",
  "mime",
+ "mime_guess",
  "percent-encoding",
  "pin-project-lite",
  "quinn",
@@ -5105,6 +5106,7 @@ name = "stream-kit-app"
 version = "0.1.0-alpha.24"
 dependencies = [
  "axum",
+ "cpal",
  "futures-util",
  "mime_guess",
  "mp4parse",

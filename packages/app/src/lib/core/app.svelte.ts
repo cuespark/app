@@ -7,6 +7,7 @@ import { SvelteMap } from 'svelte/reactivity';
 import { translate } from '#lib/i18n.js';
 
 import { Actions } from './action/action.svelte';
+import { AiService, requestAiAccess } from './ai';
 import { ActionQueues } from './action-queue/action-queues.svelte';
 import { Audio } from './audio';
 import { Auth } from './auth';
@@ -28,6 +29,7 @@ import { Plugins } from './plugins/plugins.svelte';
 import { ProcessWatcher } from './process';
 import { HotkeyManager } from './hotkeys';
 import { Settings } from './settings';
+import { Speech } from './speech';
 import { Theme } from './theme';
 import { Toast } from './toast';
 import { LocalTts } from './tts';
@@ -45,6 +47,8 @@ export class App extends Bootable {
 	public settings = new Settings();
 	public theme = new Theme();
 	public auth = new Auth();
+	// Resolved lazily: `confirm`, `plugins` and `settings` are fields of this app.
+	public ai = new AiService(this.auth, (origin) => requestAiAccess(this, origin));
 	public records = new PluginRecordsService();
 	public configSync = new ConfigSync(this);
 	public oauth = new OAuth();
@@ -64,6 +68,7 @@ export class App extends Bootable {
 	public process = new ProcessWatcher();
 	public hotkeys = new HotkeyManager();
 	public localTts = new LocalTts();
+	public speech = new Speech();
 	public overlay = new OverlayService();
 	public apiServer = new ApiServerService();
 

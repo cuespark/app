@@ -1,6 +1,7 @@
 import type { HandlerDefinitionProps } from '../action/handler';
 import type { HandlerTriggerContext } from '../action/handler-context';
 import type { ActionRecord, NewActionRecord } from '../action/stored-action';
+import type { AiClassifyOptions, AiGenerateTextOptions, AiTranslateOptions } from '../ai/types';
 import type { TriggerDefinitionProps } from '../action/trigger';
 import type { WebhookListener, WebhookRegisterOptions } from '../api-server/types';
 import type { App } from '../app.svelte';
@@ -296,6 +297,7 @@ export function createPluginAppApi(app: App, scope?: PluginAppScope): PluginAppA
 		http: {
 			request: httpRequest
 		},
+		ai: createAiApi(app, scope),
 		localTts: {
 			listVoices: app.localTts.listVoices.bind(app.localTts),
 			getRuntimeInfo: app.localTts.getRuntimeInfo.bind(app.localTts),
@@ -303,6 +305,26 @@ export function createPluginAppApi(app: App, scope?: PluginAppScope): PluginAppA
 			downloadVoice: app.localTts.downloadVoice.bind(app.localTts),
 			deleteVoice: app.localTts.deleteVoice.bind(app.localTts),
 			synthesize: app.localTts.synthesize.bind(app.localTts)
+		},
+		speech: {
+			get status() {
+				return app.speech.status;
+			},
+			onStatusChange: app.speech.onStatusChange.bind(app.speech),
+			getRuntimeInfo: app.speech.getRuntimeInfo.bind(app.speech),
+			listModels: app.speech.listModels.bind(app.speech),
+			listInputDevices: app.speech.listInputDevices.bind(app.speech),
+			downloadRuntime: app.speech.downloadRuntime.bind(app.speech),
+			downloadModel: app.speech.downloadModel.bind(app.speech),
+			deleteModel: app.speech.deleteModel.bind(app.speech),
+			configure: app.speech.configure.bind(app.speech),
+			start: app.speech.start.bind(app.speech),
+			stop: app.speech.stop.bind(app.speech),
+			setContinuous: app.speech.setContinuous.bind(app.speech),
+			beginPushToTalk: app.speech.beginPushToTalk.bind(app.speech),
+			endPushToTalk: app.speech.endPushToTalk.bind(app.speech),
+			onTranscript: app.speech.onTranscript.bind(app.speech),
+			onLevel: app.speech.onLevel.bind(app.speech)
 		},
 		lifecycle: {
 			get started() {
@@ -438,6 +460,25 @@ export function createPluginAppApi(app: App, scope?: PluginAppScope): PluginAppA
 		api: createApiServerApi(app, scope),
 		withResourceLock
 	} satisfies PluginAppApi;
+}
+
+/** AI calls are attributed to the calling plugin for rate limits and server logs. */
+function createAiApi(app: App, scope?: PluginAppScope) {
+	const origin = scope?.pluginKey ?? 'app';
+
+	return {
+		get available() {
+			return app.ai.available;
+		},
+		get usage() {
+			return app.ai.usage;
+		},
+		generateText: (options: AiGenerateTextOptions) => app.ai.generateText(options, origin),
+		classify: (options: AiClassifyOptions) => app.ai.classify(options, origin),
+		translate: (options: AiTranslateOptions) => app.ai.translate(options, origin),
+		getUsage: () => app.ai.getUsage(),
+		onUsageChange: app.ai.onUsageChange.bind(app.ai)
+	};
 }
 
 function createApiServerApi(app: App, scope?: PluginAppScope) {

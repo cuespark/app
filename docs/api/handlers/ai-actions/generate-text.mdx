@@ -1,0 +1,26 @@
+---
+title: "Generate text"
+description: "AI handler: ai-actions:ai:generate-text"
+---
+
+# Generate text
+
+| | |
+| --- | --- |
+| **Handler ID** | `ai-actions:ai:generate-text` |
+| **Plugin** | AI |
+| **Category** | AI |
+
+## Configuration
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| Prompt | text | Yes | `Write a short, playful welcome for {user}` |
+| Instructions | text | No | Style or persona, e.g. "Friendly pirate, in Dutch" |
+| Length | select | No | Choose one option from the list. |
+| Output variable | text | No | Text value. Supports variable interpolation. |
+
+## Related
+
+- [AI plugin](/docs/plugins/ai-actions)
+- [Actions guide](/docs/guide/actions)

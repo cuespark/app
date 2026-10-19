@@ -97,8 +97,10 @@ export type {
 	AuthUpdateProfileInput
 } from '../../app/src/lib/core/auth/types';
 export type {
+	PluginAppAiApi,
 	PluginAppAuthApi,
-	PluginAppHttpApi
+	PluginAppHttpApi,
+	PluginAppSpeechApi
 } from '../../app/src/lib/core/plugins/plugin-app-api.types';
 export type {
 	PluginAppRecordChange,
@@ -147,8 +149,35 @@ export type {
 	ActionQueueJobContext,
 	ActionQueueStats
 } from '../../app/src/lib/core/action-queue/types';
-export type { HotkeyEventContext } from '../../app/src/lib/core/hotkeys';
+export type {
+	HotkeyEventContext,
+	HotkeyRegisterOptions
+} from '../../app/src/lib/core/hotkeys';
+export type {
+	SpeechConfig,
+	SpeechDownloadOptions,
+	SpeechDownloadProgress,
+	SpeechInputDevice,
+	SpeechLevel,
+	SpeechModelInfo,
+	SpeechRuntimeInfo,
+	SpeechState,
+	SpeechStatus,
+	SpeechTranscript
+} from '../../app/src/lib/core/speech/types';
 export type { HttpRequestOptions, HttpResponse } from '../../app/src/lib/core/http';
+export type {
+	AiClassifyLabel,
+	AiClassifyOptions,
+	AiClassifyResult,
+	AiError,
+	AiErrorCode,
+	AiGenerateTextOptions,
+	AiGenerateTextResult,
+	AiTranslateOptions,
+	AiTranslateResult,
+	AiUsage
+} from '../../app/src/lib/core/ai/types';
 export type {
 	WebhookListener,
 	WebhookListenerResult,

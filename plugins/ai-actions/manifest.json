@@ -1,8 +1,8 @@
 {
 	"key": "ai-actions",
-	"name": "AI Actions",
+	"name": "AI",
 	"version": "0.1.0-alpha.2",
-	"description": "Describe an action in plain language and let AI build it.",
+	"description": "Build actions with AI, generate text, classify chat and react to chat intents.",
 	"icon": "ri:sparkling-2-line",
 	"entry": "dist/index.js",
 	"dependencies": [],

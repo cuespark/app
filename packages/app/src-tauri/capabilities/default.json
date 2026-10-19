@@ -17,6 +17,10 @@
 		"core:window:allow-maximize",
 		"opener:default",
 		{
+			"identifier": "opener:allow-open-url",
+			"allow": [{ "url": "ms-settings:privacy-microphone" }]
+		},
+		{
 			"identifier": "opener:allow-open-path",
 			"allow": [
 				{ "path": "$APPDATA/**/overlays/**" },

@@ -1,27 +1,81 @@
 import type { Plugin, PluginPageDefinition } from '@stream-kit/plugin';
 
 import AiActionsPage from './app/ui/ai-actions-page.svelte';
+import { configureFieldValueResolver } from './get-field-value';
+import { createClassifyHandler } from './handler/ai/classify';
+import { createGenerateTextHandler } from './handler/ai/generate-text';
+import { createIntentHub } from './lib/intent/intent-hub';
+import { createChatIntentTrigger } from './trigger/chat/intent';
+import AiCreditsWidget from './widgets/ai-credits-widget.svelte';
+
+export type { ChatIntentContext } from './contexts';
+
+const PLUGIN_KEY = 'ai-actions';
 
 const aiActionsPage = {
 	customView: 'ai-actions',
-	title: 'AI Actions',
+	title: 'Create action with AI',
 	description: 'Describe an action in plain language and let AI build it.'
 } as unknown as PluginPageDefinition;
 
 const plugin: Plugin = (app) => {
+	configureFieldValueResolver(app);
+
+	// `app.ai` arrived after this plugin's first release; older app builds only get action generation.
+	const hasAiApi = 'ai' in app;
+	const hub = createIntentHub(app, PLUGIN_KEY);
+
 	return {
-		name: 'AI Actions',
-		description: 'Describe an action in plain language and let AI build it.',
+		name: 'AI',
+		description:
+			'Build actions with AI, generate text, classify chat and react to chat intents.',
 		icon: 'ri:sparkling-2-line',
-		isConfigured: () => app.auth.user?.subscription != null,
+		isConfigured: () => app.auth.user?.subscription?.aiEnabled === true,
+		settings: [
+			{
+				type: 'text',
+				name: 'Max chat intent checks per minute',
+				description:
+					'Each check spends 1 AI credit. Chat messages beyond this limit are skipped, not queued.',
+				defaultValue: '20'
+			}
+		],
 		customViews: {
-			'ai-actions': AiActionsPage
+			'ai-actions': AiActionsPage,
+			'ai-credits-widget': AiCreditsWidget
 		},
+		handlers: hasAiApi
+			? [
+					{
+						name: 'AI',
+						children: [createGenerateTextHandler(app), createClassifyHandler(app)]
+					}
+				]
+			: [],
+		triggers: hasAiApi
+			? [
+					{
+						name: 'AI',
+						children: [{ name: 'Chat', children: [createChatIntentTrigger(hub)] }]
+					}
+				]
+			: [],
+		widgets: hasAiApi
+			? [
+					{
+						key: 'credits',
+						title: 'AI credits',
+						icon: 'ri:sparkling-2-line',
+						columns: 1,
+						view: 'ai-credits-widget'
+					}
+				]
+			: [],
 		menuItems: [
 			{
-				title: 'AI Actions',
+				title: 'AI',
 				icon: 'ri:sparkling-2-line',
-				children: [{ title: 'Create with AI', page: aiActionsPage }]
+				children: [{ title: 'Create action with AI', page: aiActionsPage }]
 			}
 		]
 	};

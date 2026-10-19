@@ -34,7 +34,8 @@ const PLUGIN_MARKETPLACE_META = {
 	websocket: { category: 'utility', tags: ['automation'] },
 	rankings: { category: 'chat', tags: ['bot', 'automation'] },
 	quotes: { category: 'chat', tags: ['bot'] },
-	'stream-deck': { category: 'hardware', tags: ['automation'] }
+	'stream-deck': { category: 'hardware', tags: ['automation'] },
+	voice: { category: 'audio', tags: ['automation'] }
 };
 
 function pocketBaseDate(date = new Date()) {

@@ -1,7 +1,9 @@
 {
-  "plugins": {
-    "modern-web-guidance": {
-      "enabled": true
+    "diffEditor.renderSideBySide": true,
+    "diffEditor.useInlineViewWhenSpaceIsLimited": false,
+    "plugins": {
+        "modern-web-guidance": {
+            "enabled": true
+        }
     }
-  }
 }

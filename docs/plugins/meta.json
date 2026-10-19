@@ -1,4 +1,4 @@
 {
   "title": "Plugins",
-  "pages": ["core", "bot", "rankings", "quotes", "ai-actions", "twitch", "youtube", "discord", "obs", "tts", "websocket", "stream-deck", "overlay"]
+  "pages": ["core", "bot", "rankings", "quotes", "ai-actions", "twitch", "youtube", "discord", "obs", "tts", "websocket", "stream-deck", "voice", "overlay"]
 }

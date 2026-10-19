@@ -30,6 +30,16 @@ Open **Bot** in the sidebar:
 
 Plugins can also register commands programmatically via `app.commands.create()` — see [Plugin API — Chat commands](/docs/developers/plugin-api#chat-commands).
 
+Plugins that need every chat message from both platforms can subscribe through the Bot plugin instead of wiring Twitch and YouTube separately. All subscribers share one subscription, and each message has `source` (`twitch` or `youtube`), `user`, `userId`, `message`, `role` and the platform ids:
+
+```ts
+const bot = app.plugins.tryGet<BotPluginRegistrationApi>('bot');
+const unsubscribe = bot?.subscribeChatMessages(
+  (message) => message.source === 'twitch',
+  (message) => console.log(message.user, message.message)
+);
+```
+
 ## Bot settings
 
 | Setting | Default | Description |

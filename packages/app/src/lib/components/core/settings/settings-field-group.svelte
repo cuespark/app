@@ -20,6 +20,7 @@
 		InputCheckbox,
 		InputColor,
 		InputFilePath,
+		InputHotkey,
 		InputSelect,
 		InputSlider,
 		InputSwitch,
@@ -223,6 +224,16 @@
 				() => String(field.value ?? config.defaultValue ?? ''),
 				(value) => updateField(field, value)
 			}
+			{error}
+		/>
+	{:else if config.type === 'hotkey'}
+		<InputHotkey
+			label={config.name}
+			placeholder={config.placeholder ?? t('Click and press keys…')}
+			required={config.required}
+			captureLabel={t('Press shortcut…')}
+			emptyLabel={t('Not set')}
+			bind:value={() => String(field.value ?? ''), (value) => updateField(field, value)}
 			{error}
 		/>
 	{:else if config.type === 'select-file-or-folder'}

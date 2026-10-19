@@ -7,9 +7,15 @@ services:
             # Superuser, created or updated on every start; leave empty to skip.
             PB_ADMIN_EMAIL: ${PB_ADMIN_EMAIL:-}
             PB_ADMIN_PASSWORD: ${PB_ADMIN_PASSWORD:-}
-            # AI actions (`pb_hooks/ai_actions.pb.js`); leave empty to disable the route.
+            # AI routes (`pb_hooks/ai_actions.pb.js`, `pb_hooks/ai_tasks.pb.js`); leave the key empty to disable them.
             ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+            # Action generation model (`AI_ACTION_MODEL` wins over the older `AI_MODEL`).
             AI_MODEL: ${AI_MODEL:-claude-sonnet-5-5}
+            AI_ACTION_MODEL: ${AI_ACTION_MODEL:-}
+            # Generate text / classify model; empty uses claude-haiku-5-5.
+            AI_FAST_MODEL: ${AI_FAST_MODEL:-}
+            # Daily AI credits for plans without `aiDailyCredits`; empty uses 500.
+            AI_DAILY_CREDITS: ${AI_DAILY_CREDITS:-}
         volumes:
             - pb_data:/pb/pb_data
         restart: unless-stopped

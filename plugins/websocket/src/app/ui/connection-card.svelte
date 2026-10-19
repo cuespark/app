@@ -5,9 +5,9 @@
 	import Icon from '@iconify/svelte';
 
 	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Panel } from '@stream-kit/ui/blueprint';
 	import { Button } from '@stream-kit/ui/button';
+
+	import { cn } from '@stream-kit/plugin/utils';
 
 	import { getConnectionsService } from '../lib/get-connections';
 
@@ -41,68 +41,88 @@
 		}
 	});
 
-	const statusVariant = $derived.by(() => {
+	const statusDotClass = $derived.by(() => {
 		switch (status) {
 			case 'connected':
-				return 'success' as const;
+				return 'bg-success-200';
 			case 'connecting':
-				return 'default' as const;
-			case 'error':
-				return 'destructive' as const;
+				return 'animate-pulse bg-primary';
 			default:
-				return 'secondary' as const;
+				return 'bg-dark-400';
 		}
 	});
 
+	const needsAttention = $derived(status === 'error');
 	const connectLabel = $derived(status === 'connected' ? t('Disconnect') : t('Connect'));
 	const logsLabel = t('View logs');
 </script>
 
-<Panel
-	tone="solid"
-	class="group/card grid grid-cols-[1fr_auto] items-center transition-colors hover:bg-dark-700/40"
->
-	<button
-		type="button"
-		class="group flex min-w-0 cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors"
-		onclick={() => connection.open()}
-	>
-		<div
-			class="flex size-10 shrink-0 items-center justify-center border border-rule text-primary"
-			aria-hidden="true"
+<div class="group/card flex h-full flex-col transition-colors hover:bg-dark-700/40">
+	<div class="flex flex-1 flex-col gap-3 p-5">
+		<div class="flex items-start gap-3">
+			<button
+				type="button"
+				class={cn(
+					'relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-rule transition-colors',
+					status === 'connected' ? 'text-primary' : 'text-dark-400'
+				)}
+				aria-hidden="true"
+				tabindex="-1"
+				onclick={() => connection.open()}
+			>
+				<Icon icon="ri:links-line" class="size-5" />
+				{#if needsAttention}
+					<span
+						class="absolute -top-1 -right-1 size-2.5 rounded-full bg-destructive-200 ring-2 ring-background"
+					></span>
+				{/if}
+			</button>
+
+			<div class="min-w-0 flex-1">
+				<button
+					type="button"
+					class="block max-w-full cursor-pointer truncate text-left text-base font-semibold text-dark-50 transition-colors hover:text-primary"
+					onclick={() => connection.open()}
+				>
+					{connection.name.trim()}
+				</button>
+				<p class="mt-1 flex min-w-0 items-center gap-1.5 font-mono text-[11px] text-dark-400">
+					<span class="truncate">{connection.url}</span>
+					{#if connection.autoConnect}
+						<span class="text-rule-strong">/</span>
+						<span class="shrink-0">{t('Auto-connect')}</span>
+					{/if}
+				</p>
+			</div>
+		</div>
+
+		{#if error && needsAttention}
+			<p class="line-clamp-2 text-sm leading-relaxed text-destructive-100">{error}</p>
+		{/if}
+	</div>
+
+	<div class="flex h-12 items-center gap-1 border-t border-rule pr-2 pl-5">
+		<span
+			class={cn(
+				'flex min-w-0 flex-1 items-center gap-2 text-xs',
+				needsAttention ? 'font-medium text-destructive-100' : 'text-dark-200'
+			)}
 		>
-			<Icon icon="ri:links-line" class="size-5" />
-		</div>
-
-		<div class="min-w-0 flex-1">
-			<p class="truncate font-medium text-dark-50">{connection.name.trim()}</p>
-			<p class="truncate text-sm text-dark-300">{connection.url}</p>
-			{#if error && status === 'error'}
-				<p class="mt-0.5 truncate text-sm text-destructive-400">{error}</p>
+			{#if needsAttention}
+				<Icon icon="ri:error-warning-line" class="size-4 shrink-0" />
+			{:else}
+				<span class={cn('size-1.5 shrink-0 rounded-full', statusDotClass)}></span>
 			{/if}
-		</div>
+			<span class="truncate">{statusLabel}</span>
+		</span>
 
-		<div class="flex shrink-0 flex-wrap justify-end gap-1">
-			<Badge variant={statusVariant}>{statusLabel}</Badge>
-			{#if connection.autoConnect}
-				<Badge variant="outline">{t('Auto-connect')}</Badge>
-			{/if}
-		</div>
-
-		<Icon
-			icon="ri:arrow-right-s-line"
-			class="size-5 shrink-0 text-dark-400 transition-colors group-hover:text-dark-200"
-			aria-hidden="true"
-		/>
-	</button>
-
-	{#if connection.id}
-		<div class="flex shrink-0 items-center gap-1 pe-4">
+		{#if connection.id}
 			<Button
 				type="button"
 				variant="ghost"
-				size="icon"
+				size="icon-sm"
 				icon="ri:file-list-3-line"
+				class="text-dark-400 hover:text-dark-50"
 				aria-label={logsLabel}
 				onclick={() => connection.openLogs()}
 				{@attach tooltip(logsLabel)}
@@ -111,9 +131,9 @@
 				<Button
 					type="button"
 					variant="ghost"
-					size="icon"
+					size="icon-sm"
 					icon="ri:link-unlink"
-					class="text-destructive-400"
+					class="text-dark-400 hover:text-destructive-100"
 					aria-label={connectLabel}
 					onclick={() => connections.disconnect(connection.id!)}
 					{@attach tooltip(() => connectLabel)}
@@ -122,13 +142,25 @@
 				<Button
 					type="button"
 					variant="ghost"
-					size="icon"
+					size="icon-sm"
 					icon="ri:link"
+					class="text-dark-400 hover:text-dark-50"
 					aria-label={connectLabel}
 					onclick={() => connections.connect(connection.id!)}
 					{@attach tooltip(() => connectLabel)}
 				/>
 			{/if}
-		</div>
-	{/if}
-</Panel>
+		{/if}
+		<Button
+			type="button"
+			variant="ghost"
+			size="sm"
+			icon="ri:arrow-right-s-line"
+			iconPosition="end"
+			class="text-dark-200 hover:text-dark-50"
+			onclick={() => connection.open()}
+		>
+			{t('Configure')}
+		</Button>
+	</div>
+</div>

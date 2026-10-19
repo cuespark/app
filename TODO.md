@@ -1,6 +1,6 @@
 # Stream Kit — Roadmap / TODO
 
-> Versie 0.1.0 — laatst bijgewerkt: 2 oktober 2026 (action-editor outline + AND/OR If + variable autocomplete)
+> Versie 0.1.0 — laatst bijgewerkt: 19 oktober 2026 (AI-fundament + [AI-roadmap](AI-ROADMAP.md))
 > Doel: volwaardig alternatief voor StreamElements én Streamer.bot
 
 Legenda: `[x]` klaar · `[~]` deels klaar · `[ ]` nog open
@@ -26,6 +26,8 @@ Legenda: `[x]` klaar · `[~]` deels klaar · `[ ]` nog open
 - [x] Rankings plugin (punten, tiers, watch-time, leaderboard, overlay)
 - [x] Quotes plugin (opgeslagen quotes, UI, seeded chat commands)
 - [x] Stream Deck plugin (triggers, feedback handlers, Elgato companion via API Server)
+- [~] AI-plugin — Create action with AI, Generate text, Classify, Chat message intent, daily AI credits per abonnement, `app.ai` voor plugins met toestemming per plugin; op `feat/ai-foundation`, nog niet gemerged of in de app getest. Vervolg in [AI-ROADMAP.md](AI-ROADMAP.md)
+- [~] Voice-plugin — lokale spraakherkenning (whisper.cpp, `app.speech`), voice commands met push-to-talk/wake word, AI-intenties, Captions-overlay met vertaling; op `feat/ai-foundation`, nog niet in de app getest
 - [x] Plugin-architectuur (built-in + externe zip-plugins)
 - [x] Plugin updates (manifest URL, check/install, startup check)
 - [x] Desktop auto-update (Tauri updater, signed GitHub NSIS, persistent `updater` feed)
@@ -125,6 +127,7 @@ Legenda: `[x]` klaar · `[~]` deels klaar · `[ ]` nog open
 - [~] Betere test/simulate-modus — Test-knop per actie (dummy trigger data) + overlay runTest; volledige keten-simulator nog open
 - [ ] Merch/store-koppelingen
 - [ ] Uitgebreidere appearance/thema-instellingen
+- [ ] AI-features na het fundament (co-host, AI-moderatie, stream-recap, streamer-hulp, copilot) — zie [AI-ROADMAP.md](AI-ROADMAP.md)
 
 ---
 

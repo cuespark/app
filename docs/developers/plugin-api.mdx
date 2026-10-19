@@ -1,6 +1,6 @@
 ---
-title: "Plugin Authoring API"
-description: "External plugins import their public contract from `@stream-kit/plugin`."
+title: 'Plugin Authoring API'
+description: 'External plugins import their public contract from `@stream-kit/plugin`.'
 ---
 
 # Plugin Authoring API
@@ -11,13 +11,13 @@ External plugins import their public contract from `@stream-kit/plugin`.
 
 ## Import conventions
 
-| Need | Package | Notes |
-|------|---------|-------|
-| Types (`Plugin`, `PluginAppApi`, definitions) | `@stream-kit/plugin` | Use `import type` |
-| Runtime helpers (`getFieldValue`, `parseCommand`, cron) | `@stream-kit/core` | Preferred for helpers |
-| `BaseDirectory`, `SeekMode` | `@stream-kit/plugin` | Required for `app.fs` options |
-| Svelte UI (custom views/widgets only) | `@stream-kit/ui` | Dev dependency; externalize at build time |
-| Platform features | `app` (`PluginAppApi`) | Filesystem, toast, process, hotkeys, action queues, audio, store |
+| Need                                                    | Package                | Notes                                                            |
+| ------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------- |
+| Types (`Plugin`, `PluginAppApi`, definitions)           | `@stream-kit/plugin`   | Use `import type`                                                |
+| Runtime helpers (`getFieldValue`, `parseCommand`, cron) | `@stream-kit/core`     | Preferred for helpers                                            |
+| `BaseDirectory`, `SeekMode`                             | `@stream-kit/plugin`   | Required for `app.fs` options                                    |
+| Svelte UI (custom views/widgets only)                   | `@stream-kit/ui`       | Dev dependency; externalize at build time                        |
+| Platform features                                       | `app` (`PluginAppApi`) | Filesystem, toast, process, hotkeys, action queues, audio, store |
 
 Never import `@tauri-apps/*` in plugin code.
 
@@ -25,13 +25,13 @@ Never import `@tauri-apps/*` in plugin code.
 
 ```ts
 import type {
+	Action,
+	ActionTrigger,
+	HandlerDefinitionProps,
 	Plugin,
 	PluginAppApi,
 	PluginCustomViewProps,
-	HandlerDefinitionProps,
-	TriggerDefinitionProps,
-	Action,
-	ActionTrigger
+	TriggerDefinitionProps
 } from '@stream-kit/plugin';
 
 import { getFieldValue, interpolateVariables } from '@stream-kit/core';
@@ -104,16 +104,16 @@ settings: [
 			}
 		]
 	}
-]
+];
 ```
 
-| Option | Description |
-| --- | --- |
-| `collapsible` | Render the section as a panel that opens and closes |
+| Option        | Description                                                                                                                            |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `collapsible` | Render the section as a panel that opens and closes                                                                                    |
 | `defaultOpen` | Initial open state. Collapsible sections start closed (`false`) by default. A function is resolved once when the section first renders |
-| `badge` | Status badge in the header (`label`, optional `variant`), also visible while closed |
-| `icon` | Iconify icon next to the title |
-| `fields` | Fields or nested sections. Field keys do not depend on nesting |
+| `badge`       | Status badge in the header (`label`, optional `variant`), also visible while closed                                                    |
+| `icon`        | Iconify icon next to the title                                                                                                         |
+| `fields`      | Fields or nested sections. Field keys do not depend on nesting                                                                         |
 
 A closed section opens automatically when one of its fields fails validation.
 
@@ -158,13 +158,13 @@ See [Plugin getting started](/docs/developers/plugin-getting-started#filesystem-
 
 ## Lifecycle hooks
 
-| Hook | When it runs |
-|------|----------------|
-| `onLoad` | After settings are hydrated from the plugin store during startup |
-| `onEnable` | When the plugin is enabled and its manifest `dependencies` are enabled (startup and manual toggle). Plugins start after their dependencies. |
-| `onReady` | After all plugins have enabled and actions are loaded |
-| `onDisable` | When the plugin is disabled |
-| `onSave` | After plugin settings are written to the store |
+| Hook        | When it runs                                                                                                                                |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `onLoad`    | After settings are hydrated from the plugin store during startup                                                                            |
+| `onEnable`  | When the plugin is enabled and its manifest `dependencies` are enabled (startup and manual toggle). Plugins start after their dependencies. |
+| `onReady`   | After all plugins have enabled and actions are loaded                                                                                       |
+| `onDisable` | When the plugin is disabled                                                                                                                 |
+| `onSave`    | After plugin settings are written to the store                                                                                              |
 
 Use `onEnable` to start services and connect to external systems. Use `onReady` for work that depends on the full app (for example auto-connect after actions load).
 
@@ -182,7 +182,7 @@ external: [
 	'bits-ui',
 	'runed',
 	'@iconify/svelte'
-]
+];
 ```
 
 At runtime the app injects an import map:
@@ -256,11 +256,11 @@ To add more buttons to a field, pass `actions`. They join the copy and show-pass
 
 ```svelte
 <InputText
-  type="password"
-  readonly
-  value={secret}
-  copyable
-  actions={[{ icon: 'ri:refresh-line', label: t('Regenerate'), onClick: regenerate }]}
+	type="password"
+	readonly
+	value={secret}
+	copyable
+	actions={[{ icon: 'ri:refresh-line', label: t('Regenerate'), onClick: regenerate }]}
 />
 ```
 
@@ -289,7 +289,11 @@ Long lists (hundreds of rows or more) make a page slow when every row renders at
 <Pagination
 	bind:page={pages.page}
 	pageCount={pages.pageCount}
-	summary={t('{from}–{to} of {total}', { from: pages.start + 1, to: pages.end, total: pages.total })}
+	summary={t('{from}–{to} of {total}', {
+		from: pages.start + 1,
+		to: pages.end,
+		total: pages.total
+	})}
 	label={t('Pages')}
 	previousLabel={t('Previous page')}
 	nextLabel={t('Next page')}
@@ -307,20 +311,20 @@ Plugins can register dashboard widgets alongside menu pages. Widgets reuse `cust
 import type { Plugin, PluginWidgetProps } from '@stream-kit/plugin';
 
 const plugin: Plugin = (app) => ({
-  name: 'My Plugin',
-  customViews: {
-    'my-widget': MyWidget
-  },
-  widgets: [
-    {
-      key: 'my-widget',
-      title: 'My Widget',
-      description: 'Optional subtitle in the add-widget dialog',
-      icon: 'ri:layout-grid-line',
-      columns: 2, // default width: 1 (narrow) | 2 (wide)
-      view: 'my-widget'
-    }
-  ]
+	name: 'My Plugin',
+	customViews: {
+		'my-widget': MyWidget
+	},
+	widgets: [
+		{
+			key: 'my-widget',
+			title: 'My Widget',
+			description: 'Optional subtitle in the add-widget dialog',
+			icon: 'ri:layout-grid-line',
+			columns: 2, // default width: 1 (narrow) | 2 (wide)
+			view: 'my-widget'
+		}
+	]
 });
 ```
 
@@ -328,39 +332,40 @@ Widget components receive `PluginWidgetProps`:
 
 ```svelte
 <script lang="ts">
-  import type { PluginWidgetProps } from '@stream-kit/plugin';
+	import type { PluginWidgetProps } from '@stream-kit/plugin';
 
-  let { app }: PluginWidgetProps = $props();
-  const t = $derived(app.i18n.t);
+	let { app }: PluginWidgetProps = $props();
+	const t = $derived(app.i18n.t);
 </script>
 ```
 
 The dashboard draws the card, header (icon, title, description as tooltip) and the drag/menu controls — your component renders only the body. `columns` sets the default width: `1` is narrow (one masonry column), `2` is wide (two columns). Cards size to their content, so keep widgets compact. Use the building blocks from `@stream-kit/ui/widget` so your widget matches the core ones:
 
-| Component | Use for |
-| --- | --- |
-| `WidgetStat` | A single metric: `label`, `value`, optional `total` (`3 / 12`), `hint` and `href` |
+| Component                  | Use for                                                                                                                                                                 |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WidgetStat`               | A single metric: `label`, `value`, optional `total` (`3 / 12`), `hint` and `href`                                                                                       |
 | `WidgetList` + `WidgetRow` | Compact rows with `icon` (or `leading` snippet), `title`, `description` and a `trailing` snippet for badges/buttons. Pass `href` or `onclick` to make the row clickable |
-| `WidgetFooterLink` | "View all …" link at the bottom of the widget |
+| `WidgetFooterLink`         | "View all …" link at the bottom of the widget                                                                                                                           |
 
 ```svelte
 <script lang="ts">
-  import type { PluginWidgetProps } from '@stream-kit/plugin';
-  import { EmptyState } from '@stream-kit/ui/empty-state';
-  import { WidgetFooterLink, WidgetList, WidgetRow } from '@stream-kit/ui/widget';
+	import type { PluginWidgetProps } from '@stream-kit/plugin';
 
-  let { app }: PluginWidgetProps = $props();
-  const t = $derived(app.i18n.t);
+	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { WidgetFooterLink, WidgetList, WidgetRow } from '@stream-kit/ui/widget';
+
+	let { app }: PluginWidgetProps = $props();
+	const t = $derived(app.i18n.t);
 </script>
 
 {#if items.length === 0}
-  <EmptyState compact icon="ri:inbox-line" title={t('Nothing here yet')} />
+	<EmptyState compact icon="ri:inbox-line" title={t('Nothing here yet')} />
 {:else}
-  <WidgetList>
-    {#each items as item (item.id)}
-      <WidgetRow icon="ri:star-line" title={item.name} href={item.href} />
-    {/each}
-  </WidgetList>
+	<WidgetList>
+		{#each items as item (item.id)}
+			<WidgetRow icon="ri:star-line" title={item.name} href={item.href} />
+		{/each}
+	</WidgetList>
 {/if}
 <WidgetFooterLink href="/plugins/my-plugin/items">{t('View all')}</WidgetFooterLink>
 ```
@@ -376,27 +381,27 @@ const trigger = app.actions.findTrigger('twitch:twitch:chat:chat-message');
 const triggers = app.actions.getTriggers();
 
 const modal =
-  app.modal.get('edit-item') ??
-  app.modal.create({
-    id: 'edit-item',
-    title: app.i18n.t('Edit item'),
-    content: EditItemModal,
-    props: { itemId: 'abc' },
-    size: 'md' // 'xs' | 'sm' | 'md' | 'lg' | 'full'
-  });
+	app.modal.get('edit-item') ??
+	app.modal.create({
+		id: 'edit-item',
+		title: app.i18n.t('Edit item'),
+		content: EditItemModal,
+		props: { itemId: 'abc' },
+		size: 'md' // 'xs' | 'sm' | 'md' | 'lg' | 'full'
+	});
 
 modal.open();
 ```
 
 Side panels slide in from the right. Pass `size` to control width:
 
-| Size | Width | Typical use |
-|------|-------|-------------|
-| `xs` | 22rem | Compact forms (e.g. rename, single field) |
-| `sm` | 28rem | Short forms |
-| `md` | 42rem | Default; most edit dialogs |
-| `lg` | 48rem | Complex forms with many fields |
-| `full` | 50% | Large editors |
+| Size   | Width | Typical use                               |
+| ------ | ----- | ----------------------------------------- |
+| `xs`   | 22rem | Compact forms (e.g. rename, single field) |
+| `sm`   | 28rem | Short forms                               |
+| `md`   | 42rem | Default; most edit dialogs                |
+| `lg`   | 48rem | Complex forms with many fields            |
+| `full` | 50%   | Large editors                             |
 
 ### Toolbar (`app.toolbar`)
 
@@ -404,29 +409,29 @@ Register meta badges, primary actions, and bulk-selection controls in the global
 
 ```ts
 app.toolbar.set({
-  primaryActions: [
-    {
-      id: 'add',
-      label: app.i18n.t('Add item'),
-      icon: 'ri:add-fill',
-      onClick: () => openCreateModal()
-    }
-  ],
-  selectAll: {
-    label: app.i18n.t('Select all'),
-    checked: allSelected,
-    onChange: (checked) => selectAll(checked)
-  },
-  actions: [
-    {
-      id: 'delete',
-      label: app.i18n.t('Delete selected'),
-      variant: 'destructive',
-      icon: 'ri:delete-bin-line',
-      disabled: selectedIds.size === 0,
-      onClick: () => void deleteSelected()
-    }
-  ]
+	primaryActions: [
+		{
+			id: 'add',
+			label: app.i18n.t('Add item'),
+			icon: 'ri:add-fill',
+			onClick: () => openCreateModal()
+		}
+	],
+	selectAll: {
+		label: app.i18n.t('Select all'),
+		checked: allSelected,
+		onChange: (checked) => selectAll(checked)
+	},
+	actions: [
+		{
+			id: 'delete',
+			label: app.i18n.t('Delete selected'),
+			variant: 'destructive',
+			icon: 'ri:delete-bin-line',
+			disabled: selectedIds.size === 0,
+			onClick: () => void deleteSelected()
+		}
+	]
 });
 ```
 
@@ -440,13 +445,23 @@ Register system-wide keyboard shortcuts (desktop only, via Tauri global-shortcut
 
 ```ts
 const unsubscribe = app.hotkeys.register('Shift+P', (context) => {
-  console.log(context.shortcut, context.modifiers, context.key);
+	console.log(context.shortcut, context.modifiers, context.key);
 });
 
 unsubscribe();
 ```
 
 Returns an unsubscribe function. If the shortcut is already taken by another application, registration fails gracefully and a warning toast is shown.
+
+For push-to-talk, pass `onRelease`. The press handler then runs once per hold (no key repeat) and `onRelease` runs when the key is let go:
+
+```ts
+const unsubscribe = app.hotkeys.register('F13', () => startTalking(), {
+	onRelease: () => stopTalking()
+});
+```
+
+A global shortcut is captured by Stream Kit, so other apps (like the game) don't receive that key.
 
 Programmatically fire listeners for a shortcut (same as a physical key press):
 
@@ -465,7 +480,7 @@ app.actionQueues.resume(queueId);
 const stats = app.actionQueues.stats(queueId);
 
 const unsubscribe = app.actionQueues.on('job_started', (context) => {
-  console.log(context.queueName, context.job?.actionName);
+	console.log(context.queueName, context.job?.actionName);
 });
 ```
 
@@ -489,12 +504,12 @@ Listen for HTTP calls on `/webhook/<path>` with `registerWebhook`. Paths are not
 
 ```ts
 const off = app.api.registerWebhook(
-  'scene/next',
-  (request) => {
-    void nextScene().then(() => request.respond({ status: 200, body: 'ok' }));
-    return { timeoutMs: 5_000 };
-  },
-  { secret }
+	'scene/next',
+	(request) => {
+		void nextScene().then(() => request.respond({ status: 200, body: 'ok' }));
+		return { timeoutMs: 5_000 };
+	},
+	{ secret }
 );
 // later: off();
 ```
@@ -509,11 +524,11 @@ Send HTTP requests from the app backend. Unlike `fetch` in a plugin, these are n
 
 ```ts
 const response = await app.http.request({
-  method: 'POST',
-  url: 'http://192.168.1.20:8088/api/',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ Function: 'Cut' }),
-  timeoutMs: 10_000
+	method: 'POST',
+	url: 'http://192.168.1.20:8088/api/',
+	headers: { 'Content-Type': 'application/json' },
+	body: JSON.stringify({ Function: 'Cut' }),
+	timeoutMs: 10_000
 });
 
 if (response.status >= 400) console.warn(response.body);
@@ -521,44 +536,129 @@ if (response.status >= 400) console.warn(response.body);
 
 The promise rejects on network errors and invalid URLs; HTTP error statuses resolve normally. Only `http` and `https` are allowed, the timeout defaults to 30 seconds (max 2 minutes), and bodies above 5 MB are cut off (`truncated: true`).
 
+### Speech recognition (`app.speech`)
+
+Local speech-to-text with Whisper (whisper.cpp, running in the app backend). Audio never leaves the PC. The runtime (about 9 MB) and a model (30 MB to 900 MB) are downloaded once, with progress and SHA-256 verification:
+
+```ts
+const runtime = await app.speech.getRuntimeInfo();
+if (!runtime.installed) {
+	await app.speech.downloadRuntime({ onProgress: (p) => console.log(p.phase, p.receivedBytes) });
+}
+
+const models = await app.speech.listModels(); // `recommended` marks the best fit for this PC
+await app.speech.downloadModel('small-q5_1', { signal: controller.signal });
+
+await app.speech.configure({ modelId: 'small-q5_1', language: 'nl' });
+await app.speech.start(); // loads the model and opens the microphone
+await app.speech.setContinuous(true); // every sentence becomes a transcript
+
+const stop = app.speech.onTranscript((transcript) => {
+	if (transcript.final) console.log(transcript.source, transcript.text);
+});
+```
+
+| Member                                         | Description                                                                                                                                                                                                                                                                                                                            |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `status` / `onStatusChange`                    | `{ state, continuous, pushToTalk, modelId, deviceName, error, warning }`. `warning` is `mic-silent` (Windows blocks the microphone), `device-fallback` or `server-restarted`                                                                                                                                                           |
+| `getRuntimeInfo`                               | `{ installed, version, missingDependencies, vcRedistUrl }`; whisper.cpp needs the Microsoft Visual C++ Redistributable (x64)                                                                                                                                                                                                           |
+| `listModels` / `downloadModel` / `deleteModel` | Multilingual Whisper models, from Tiny to Large v3 Turbo                                                                                                                                                                                                                                                                               |
+| `listInputDevices`                             | Microphones; pass an `id` as `deviceId` to `configure`                                                                                                                                                                                                                                                                                 |
+| `configure(config)`                            | `modelId`, `deviceId`, `language` (`auto` or ISO 639-1), `threads`, `vadSensitivity`, `partials` (interim text, more CPU), `prompt` (words to recognize better), `pushToTalkPrompt` (expected command phrases for push-to-talk; makes short commands far more reliable). Only a new model or thread count reloads a running recognizer |
+| `start` / `stop`                               | Open or close the microphone and load or unload the model                                                                                                                                                                                                                                                                              |
+| `setContinuous(enabled)`                       | Transcribe every sentence (captions, wake words)                                                                                                                                                                                                                                                                                       |
+| `beginPushToTalk` / `endPushToTalk`            | One utterance with `source: 'push-to-talk'`; ends on its own after 30 seconds                                                                                                                                                                                                                                                          |
+| `onTranscript`                                 | `{ id, text, final, source, startedAt, durationMs, inferenceMs, language, confidence }`. Interim and final transcripts of a sentence share `id`. `confidence` is the average word probability: with a prompt, noise can come back as a prompt phrase at ~0.55, so ignore commands below ~0.65                                          |
+| `onLevel`                                      | Microphone level (0–1) about ten times a second, for a meter                                                                                                                                                                                                                                                                           |
+
+Silence is never sent to Whisper, and common hallucinations (subtitle credits, "thanks for watching") are filtered out. The [Voice plugin](/docs/plugins/voice) builds commands, captions and translation on top of this API.
+
+### AI (`app.ai`)
+
+Run AI tasks on the Stream Kit cloud. Every call spends the signed-in user's **daily AI credits**, so only call it in response to something the user set up (a handler, a trigger they enabled, a button).
+
+The first AI call from your plugin asks the user whether it may use AI. The answer is remembered and can be changed under **AI access** on your plugin's page. Until the user allows it, calls wait for the answer; after a "no" they reject with code `not-allowed`.
+
+```ts
+if (app.ai.available) {
+	const { text } = await app.ai.generateText({
+		prompt: `Write a short welcome for ${user}, who just followed.`,
+		instructions: 'Playful, in Dutch',
+		length: 'short'
+	});
+
+	const { label, confidence } = await app.ai.classify({
+		text: message,
+		labels: [
+			{ key: 'schedule', description: 'Asks when the next stream is' },
+			{ key: 'setup', description: 'Asks about hardware or software' }
+		]
+	});
+}
+```
+
+| Member                   | Credits                | Description                                                                                                                                                                                                                                       |
+| ------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `available`              |                        | `true` when signed in on a plan that includes AI                                                                                                                                                                                                  |
+| `generateText(options)`  | 2                      | Short, stream-safe text without markdown. `prompt` up to 2000 characters, optional `instructions` (style or persona, up to 1000) and `length` (`short`: up to 300 characters, `medium`: up to 1200)                                               |
+| `translate(options)`     | ≈1 per 1000 characters | Translates up to 500 characters into `targetLanguage` (ISO 639-1); pass `sourceLanguage` when known. Charged by size, so continuous captions stay cheap                                                                                           |
+| `classify(options)`      | 1                      | Picks one of 1–20 `labels` (`{ key, description? }`) for `text`, or `label: null` when none clearly applies. The text is treated as data, so chat messages can't steer the result. `confidence` (0–1) is the model's own estimate, not calibrated |
+| `usage` / `getUsage()`   | 0                      | Today's credits: `{ used, limit, remaining, resetsAt }`. Credits reset at midnight UTC                                                                                                                                                            |
+| `onUsageChange(handler)` |                        | Fires immediately and after every call. Use it in plugin views, which run in a separate Svelte runtime                                                                                                                                            |
+
+Both task methods accept a `signal` to cancel. They reject with an `Error` whose `code` says why:
+
+| `code`                                      | Meaning                                                         |
+| ------------------------------------------- | --------------------------------------------------------------- |
+| `unauthenticated` / `subscription-required` | No account, or no active plan that includes AI                  |
+| `not-allowed`                               | The user didn't allow your plugin to use AI                     |
+| `quota-exceeded`                            | Out of credits until `usage.resetsAt`                           |
+| `rate-limited`                              | Your plugin made more than 60 calls in a minute or 4 at once    |
+| `busy`                                      | The AI service is overloaded; try again later                   |
+| `invalid-input`                             | Input outside the limits above (the message says which)         |
+| `refused`                                   | The AI declined the request                                     |
+| `aborted` / `unavailable` / `failed`        | Cancelled, AI not available in this build, or any other failure |
+
+Don't feed raw chat into `generateText` and post the result automatically: viewers can steer the text. Use `classify` to decide, and keep the generated text to prompts you control.
+
 ### Stream Kit account (`app.auth`)
 
-Read the signed-in public profile and authenticate with email/password. Profile updates stay in the app UI; plugins get public fields only (`id`, `name`, `avatarUrl`, `verified`, optional `subscription` `{ key, name, maxFileBytes, maxStorageBytes, endsAt? }`).
+Read the signed-in public profile and authenticate with email/password. Profile updates stay in the app UI; plugins get public fields only (`id`, `name`, `avatarUrl`, `verified`, optional `subscription` `{ key, name, maxFileBytes, maxStorageBytes, aiEnabled, endsAt? }`).
 
 ```ts
 const user = app.auth.user; // AuthPublicUser | null
 if (app.auth.isAuthenticated) {
-  console.log(user?.name, user?.avatarUrl, user?.subscription?.name);
+	console.log(user?.name, user?.avatarUrl, user?.subscription?.name);
 }
 
 const stop = app.auth.onChange((next) => {
-  console.log('auth changed', next?.id ?? null);
+	console.log('auth changed', next?.id ?? null);
 });
 
 await app.auth.login({ email: 'you@example.com', password: 'secret' });
 await app.auth.register({
-  email: 'you@example.com',
-  password: 'secret',
-  passwordConfirm: 'secret',
-  name: 'You'
+	email: 'you@example.com',
+	password: 'secret',
+	passwordConfirm: 'secret',
+	name: 'You'
 });
 await app.auth.logout();
 stop();
 
 // Authenticated call to a custom Stream Kit cloud route (PocketBase hook)
 const result = await app.auth.send<{ ok: boolean }>('/api/my-route', {
-  method: 'POST',
-  body: { hello: 'world' }
+	method: 'POST',
+	body: { hello: 'world' }
 });
 ```
 
-| Member | Description |
-| --- | --- |
-| `user` | Public profile, or `null` when logged out |
-| `isAuthenticated` | Whether a session is active |
-| `send(path, options?)` | Authenticated request to a Stream Kit cloud route. Rejects with an `Error` carrying the HTTP `status` and server message. Plugins can only call routes Stream Kit has granted them; other paths reject |
-| `login` / `register` / `logout` | Session helpers (throw on failure) |
-| `onChange` | Subscribe to auth changes (fires immediately) |
+| Member                          | Description                                                                                                                                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `user`                          | Public profile, or `null` when logged out                                                                                                                                                              |
+| `isAuthenticated`               | Whether a session is active                                                                                                                                                                            |
+| `send(path, options?)`          | Authenticated request to a Stream Kit cloud route. Rejects with an `Error` carrying the HTTP `status` and server message. Plugins can only call routes Stream Kit has granted them; other paths reject |
+| `login` / `register` / `logout` | Session helpers (throw on failure)                                                                                                                                                                     |
+| `onChange`                      | Subscribe to auth changes (fires immediately)                                                                                                                                                          |
 
 See [Stream Kit account](/docs/get-started/account) for the in-app UI and `PUBLIC_POCKETBASE_URL`.
 
@@ -570,13 +670,13 @@ Entitled accounts can optionally keep a **local offline cache** of the full libr
 
 ```ts
 if (app.userFiles.isCloudUrl(value)) {
-  if (app.userFiles.isOfflineMirrorEnabled()) {
-    const localPath = await app.userFiles.resolveLocalPath(value);
-    await app.audio.playFile(localPath);
-  } else {
-    const blob = await app.userFiles.fetchBlob(value);
-    await app.audio.play(blob);
-  }
+	if (app.userFiles.isOfflineMirrorEnabled()) {
+		const localPath = await app.userFiles.resolveLocalPath(value);
+		await app.audio.playFile(localPath);
+	} else {
+		const blob = await app.userFiles.fetchBlob(value);
+		await app.audio.play(blob);
+	}
 }
 
 const uploaded = await app.userFiles.upload(file, { originalName: 'alert.mp3' });
@@ -584,17 +684,17 @@ const picked = await app.userFiles.pick({ mimePrefix: 'audio/' });
 const quota = await app.userFiles.getQuota();
 ```
 
-| Member | Description |
-| --- | --- |
-| `isCloudUrl` | Whether a field value is a PocketBase `/api/files/...` ref (relative or absolute) |
-| `isOfflineMirrorEnabled` | Whether this device mirrors cloud files locally (default off) |
-| `resolveLocalPath` | Local filesystem path when mirror is on (falls back to authenticated cloud URL if download/cache fails); authenticated cloud URL when off |
-| `getCachedPath` | Sync lookup of a mirrored path confirmed on disk, or `null` when not cached yet |
-| `syncCache` | Background reconcile onto local disk (no-op when mirror is off). Pass `{ notify: true }` for the progress-bar toast. |
-| `list` / `upload` / `remove` | Manage the signed-in user’s files |
-| `getQuota` | Used / max storage and max file size for the active plan |
-| `fetchBlob` | Download for playback or display (cache-first) |
-| `pick` | Open the app cloud file picker modal |
+| Member                       | Description                                                                                                                               |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `isCloudUrl`                 | Whether a field value is a PocketBase `/api/files/...` ref (relative or absolute)                                                         |
+| `isOfflineMirrorEnabled`     | Whether this device mirrors cloud files locally (default off)                                                                             |
+| `resolveLocalPath`           | Local filesystem path when mirror is on (falls back to authenticated cloud URL if download/cache fails); authenticated cloud URL when off |
+| `getCachedPath`              | Sync lookup of a mirrored path confirmed on disk, or `null` when not cached yet                                                           |
+| `syncCache`                  | Background reconcile onto local disk (no-op when mirror is off). Pass `{ notify: true }` for the progress-bar toast.                      |
+| `list` / `upload` / `remove` | Manage the signed-in user’s files                                                                                                         |
+| `getQuota`                   | Used / max storage and max file size for the active plan                                                                                  |
+| `fetchBlob`                  | Download for playback or display (cache-first)                                                                                            |
+| `pick`                       | Open the app cloud file picker modal                                                                                                      |
 
 ### Chat commands (`app.commands`)
 
@@ -602,39 +702,39 @@ Requires the [Bot](/docs/plugins/bot) plugin. Create, update, and delete chat co
 
 ```ts
 onEnable: async ({ app, pluginKey }) => {
-  const id = `${pluginKey}:ping`;
-  const payload = {
-    name: 'Ping',
-    commandNames: ['ping'],
-    group: pluginKey,
-    handlers: [
-      {
-        id: crypto.randomUUID(),
-        handlerTypeId: 'core:core:chat:send-message',
-        fields: [{ key: 'message', value: 'Pong!' }]
-      }
-    ]
-  };
+	const id = `${pluginKey}:ping`;
+	const payload = {
+		name: 'Ping',
+		commandNames: ['ping'],
+		group: pluginKey,
+		handlers: [
+			{
+				id: crypto.randomUUID(),
+				handlerTypeId: 'core:core:chat:send-message',
+				fields: [{ key: 'message', value: 'Pong!' }]
+			}
+		]
+	};
 
-  const exists = app.commands.getSnapshot().some((command) => command.id === id);
+	const exists = app.commands.getSnapshot().some((command) => command.id === id);
 
-  if (exists) {
-    await app.commands.update(id, payload);
-  } else {
-    await app.commands.create({ ...payload, id });
-  }
+	if (exists) {
+		await app.commands.update(id, payload);
+	} else {
+		await app.commands.create({ ...payload, id });
+	}
 };
 ```
 
-| Method | Description |
-| --- | --- |
-| `getSnapshot()` | Read all configured commands |
-| `findByTrigger(trigger)` | Find a command by trigger string (e.g. `!hello`) |
-| `runById(id, context)` | Execute a command's handler chain |
-| `create(input)` | Create a new command record |
-| `update(id, input)` | Update an existing command by id |
-| `delete(id)` | Delete a command by id |
-| `deleteByOwner(pluginKey)` | Delete all commands owned by a plugin |
+| Method                     | Description                                      |
+| -------------------------- | ------------------------------------------------ |
+| `getSnapshot()`            | Read all configured commands                     |
+| `findByTrigger(trigger)`   | Find a command by trigger string (e.g. `!hello`) |
+| `runById(id, context)`     | Execute a command's handler chain                |
+| `create(input)`            | Create a new command record                      |
+| `update(id, input)`        | Update an existing command by id                 |
+| `delete(id)`               | Delete a command by id                           |
+| `deleteByOwner(pluginKey)` | Delete all commands owned by a plugin            |
 
 When called from lifecycle hooks (`onEnable`, `onReady`, etc.), `ownerPluginKey` is set automatically from `pluginKey` in the context. Commands owned by a plugin are removed when that plugin is **uninstalled** (not when disabled).
 
@@ -646,39 +746,39 @@ Plugins can seed default user actions the same way as commands. Actions created 
 
 ```ts
 onEnable: async ({ app, pluginKey }) => {
-  await app.actions.create({
-    name: 'Points on follow',
-    group: pluginKey,
-    enabled: false,
-    triggers: [
-      {
-        id: crypto.randomUUID(),
-        triggerTypeId: 'twitch:twitch:channel:new-follower',
-        conditions: { kind: 'group', id: crypto.randomUUID(), children: [] }
-      }
-    ],
-    handlers: [
-      {
-        id: crypto.randomUUID(),
-        handlerTypeId: 'rankings:rankings:add-points',
-        fields: [
-          { key: 'amount', value: 25 },
-          { key: 'source', value: 'follow' }
-        ]
-      }
-    ]
-  });
+	await app.actions.create({
+		name: 'Points on follow',
+		group: pluginKey,
+		enabled: false,
+		triggers: [
+			{
+				id: crypto.randomUUID(),
+				triggerTypeId: 'twitch:twitch:channel:new-follower',
+				conditions: { kind: 'group', id: crypto.randomUUID(), children: [] }
+			}
+		],
+		handlers: [
+			{
+				id: crypto.randomUUID(),
+				handlerTypeId: 'rankings:rankings:add-points',
+				fields: [
+					{ key: 'amount', value: 25 },
+					{ key: 'source', value: 'follow' }
+				]
+			}
+		]
+	});
 };
 ```
 
-| Method | Description |
-| --- | --- |
-| `getSnapshot()` | Read all configured actions |
-| `create(input)` | Create a new action record |
-| `update(id, input)` | Update an existing action by database id |
-| `deleteByOwner(pluginKey)` | Delete all actions owned by your plugin (other keys throw) |
-| `openDraft(input, { onSaved? })` | Open the action editor with an unsaved draft. The user saves it; the result is user-owned (no `ownerPluginKey`). `onSaved(record)` runs once after the first save |
-| `getTriggers()` / `findTrigger(id)` | Read registered trigger definitions |
+| Method                              | Description                                                                                                                                                       |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `getSnapshot()`                     | Read all configured actions                                                                                                                                       |
+| `create(input)`                     | Create a new action record                                                                                                                                        |
+| `update(id, input)`                 | Update an existing action by database id                                                                                                                          |
+| `deleteByOwner(pluginKey)`          | Delete all actions owned by your plugin (other keys throw)                                                                                                        |
+| `openDraft(input, { onSaved? })`    | Open the action editor with an unsaved draft. The user saves it; the result is user-owned (no `ownerPluginKey`). `onSaved(record)` runs once after the first save |
+| `getTriggers()` / `findTrigger(id)` | Read registered trigger definitions                                                                                                                               |
 
 Owned actions are removed when the plugin is **uninstalled** (not when disabled). Use `group: pluginKey` so seeded actions are easy to find in the Actions UI.
 
@@ -785,7 +885,7 @@ migrateFrom: [
 			'media-file': 'file'
 		}
 	}
-]
+];
 ```
 
 Nested `one-of` fields inside variants are not supported in v1.
@@ -818,7 +918,7 @@ Set `migrateFromTextSelectText: '<condition key>'` when a field that used to sto
 
 ### Variable autocomplete
 
-Text, text-select-text, key-value-list, condition-group and JSON fields offer `{variable}` autocomplete for every variable in scope. Set `variables: false` on a field to turn it off (for example a field that holds a variable *name*). On `text` and `json` fields, `variables` can also be an array of extra variables to suggest. `useContextVariables` is deprecated and no longer needed.
+Text, text-select-text, key-value-list, condition-group and JSON fields offer `{variable}` autocomplete for every variable in scope. Set `variables: false` on a field to turn it off (for example a field that holds a variable _name_). On `text` and `json` fields, `variables` can also be an array of extra variables to suggest. `useContextVariables` is deprecated and no longer needed.
 
 ## Handler outputs and trigger variables
 
@@ -840,7 +940,7 @@ export const createLookupHandler = () =>
 	}) satisfies HandlerDefinitionProps;
 ```
 
-Static outputs are a plain array: `outputs: [{ key: 'streamActive' }, { key: 'streamDuration' }]`. A variable set in only one branch of an If handler is suggested as *maybe* to handlers after the If.
+Static outputs are a plain array: `outputs: [{ key: 'streamActive' }, { key: 'streamDuration' }]`. A variable set in only one branch of an If handler is suggested as _maybe_ to handlers after the If.
 
 Triggers derive their variables from `onTest` sample data. When a trigger has no useful sample, declare them with `variables: [{ key: 'username', description: 'Chatter login' }]` (or a function of the configured trigger).
 
@@ -875,12 +975,12 @@ export const createWaitHandler = () =>
 
 ```ts
 import {
+	enrichChatMessageWithCommand,
+	extractCommandArgNames,
+	hasCommandArgPlaceholders,
 	matchCommandPattern,
 	parseCommand,
 	parseCommandMessage,
-	enrichChatMessageWithCommand,
-	hasCommandArgPlaceholders,
-	extractCommandArgNames,
 	RESERVED_COMMAND_ARG_NAMES
 } from '@stream-kit/core';
 

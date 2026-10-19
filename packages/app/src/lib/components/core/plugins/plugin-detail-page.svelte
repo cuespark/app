@@ -12,6 +12,7 @@
 	import { EmptyState } from '@stream-kit/ui/empty-state';
 	import { InputSwitch } from '@stream-kit/ui/input';
 
+	import { isTrustedAiOrigin } from '#lib/core/ai/index.js';
 	import { app } from '#lib/core/index.js';
 	import { setPluginDevMode } from '#lib/core/plugins/plugin-dev-watcher.js';
 	import { canApplyPluginUpdates } from '#lib/core/plugins/plugin-update.js';
@@ -45,6 +46,10 @@
 	const canInstallUpdates = $derived(canApplyPluginUpdates());
 	const showDevMode = $derived(app.settings.developerMode && plugin?.source === 'installed');
 	const isDevMode = $derived(app.settings.isPluginDevMode(pluginKey));
+	/** Set once the plugin asked for AI; `undefined` hides the row. */
+	const aiAccess = $derived(
+		isTrustedAiOrigin(pluginKey) ? undefined : app.settings.aiPluginAccess[pluginKey]
+	);
 
 	const status = $derived.by(() => {
 		void statusRevision;
@@ -346,6 +351,24 @@
 										{dependency}
 									</span>
 								{/each}
+							</dd>
+						</div>
+					{/if}
+					{#if aiAccess !== undefined}
+						<div class="flex items-center justify-between gap-3 px-5 py-3">
+							<dt class="flex min-w-0 flex-col gap-0.5">
+								<span class="text-dark-100">{t('AI access')}</span>
+								<span class="text-xs text-dark-400">
+									{t('AI requests from this plugin spend your daily AI credits')}
+								</span>
+							</dt>
+							<dd>
+								<InputSwitch
+									bind:checked={
+										() => aiAccess === true,
+										(value) => void app.settings.setAiPluginAccess(pluginKey, value)
+									}
+								/>
 							</dd>
 						</div>
 					{/if}

@@ -71,6 +71,8 @@ export type SettingsFieldDefinition =
 			unit?: string;
 	  })
 	| (SettingsFieldBase & { type: 'color' })
+	/** Global keyboard shortcut, stored like `CommandOrControl+Shift+K`. */
+	| (SettingsFieldBase & { type: 'hotkey' })
 	| (SettingsFieldBase & {
 			type: 'select-file-or-folder';
 			/** Pick a file or folder. */

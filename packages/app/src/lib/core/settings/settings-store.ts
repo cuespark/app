@@ -9,6 +9,7 @@ const CHECK_APP_UPDATES_KEY = 'checkAppUpdatesOnStartup';
 const OFFLINE_CLOUD_FILES_MIRROR_KEY = 'offlineCloudFilesMirror';
 const OFFLINE_CLOUD_FILES_MIRROR_USER_KEY = 'offlineCloudFilesMirrorUserId';
 const CONFIG_SYNC_OWNER_USER_KEY = 'configSyncOwnerUserId';
+const AI_PLUGIN_ACCESS_KEY = 'aiPluginAccess';
 
 const store = new LazyStore('app.settings.json');
 
@@ -125,4 +126,35 @@ export async function getConfigSyncOwnerUserId(): Promise<string | null> {
 
 export async function saveConfigSyncOwnerUserId(userId: string): Promise<void> {
 	await store.set(CONFIG_SYNC_OWNER_USER_KEY, userId);
+}
+
+/** Per-plugin AI permission: `true` allowed, `false` denied, missing = not asked yet. */
+export async function getAiPluginAccess(): Promise<Record<string, boolean>> {
+	return (await store.get<Record<string, boolean>>(AI_PLUGIN_ACCESS_KEY)) ?? {};
+}
+
+let aiAccessWriteQueue: Promise<unknown> = Promise.resolve();
+
+/** Sets (`true`/`false`) or forgets (`null`) a plugin's AI permission. Writes are serialized. */
+export async function setAiPluginAccess(
+	pluginKey: string,
+	allowed: boolean | null
+): Promise<Record<string, boolean>> {
+	const run = aiAccessWriteQueue.then(async () => {
+		const access = await getAiPluginAccess();
+
+		if (allowed === null) {
+			delete access[pluginKey];
+		} else {
+			access[pluginKey] = allowed;
+		}
+
+		await store.set(AI_PLUGIN_ACCESS_KEY, access);
+
+		return access;
+	});
+
+	aiAccessWriteQueue = run.catch(() => undefined);
+
+	return run;
 }

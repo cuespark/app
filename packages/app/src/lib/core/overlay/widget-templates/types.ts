@@ -6,7 +6,8 @@ export type OverlayWidgetId =
 	| 'timer'
 	| 'counter'
 	| 'goal'
-	| 'leaderboard';
+	| 'leaderboard'
+	| 'captions';
 
 export type OverlayWidgetTemplate = {
 	id: OverlayWidgetId;
