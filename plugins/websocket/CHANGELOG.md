@@ -1,5 +1,13 @@
 # @stream-kit/plugin-websocket
 
+## 0.2.0-alpha.10
+
+### Patch Changes
+
+- [#38](https://github.com/stream-kit-app/app/pull/38) [`767891c`](https://github.com/stream-kit-app/app/commit/767891cf369b95753877df653ac107203e52e2dc) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - Restyle the WebSocket connections page to match the plugins and overlays lists: connection cards in a grid with a status footer, and rounded log panels.
+- Updated dependencies []:
+    - @stream-kit/core@0.2.0-alpha.11
+
 ## 0.2.0-alpha.9
 
 ### Patch Changes

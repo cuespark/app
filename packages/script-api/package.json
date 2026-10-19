@@ -1,6 +1,6 @@
 {
 	"name": "@stream-kit/script-api",
-	"version": "0.1.0-alpha.6",
+	"version": "0.1.0-alpha.7",
 	"description": "Ambient TypeScript definitions for Stream Kit action scripts",
 	"type": "module",
 	"license": "MIT",

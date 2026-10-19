@@ -1,5 +1,26 @@
 # @stream-kit/pocketbase
 
+## 0.2.0-alpha.11
+
+### Minor Changes
+
+- [#38](https://github.com/stream-kit-app/app/pull/38) [`767891c`](https://github.com/stream-kit-app/app/commit/767891cf369b95753877df653ac107203e52e2dc) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - AI routes now share daily AI credits instead of a fixed number of action generations. Each plan gets `aiDailyCredits` (0 uses `AI_DAILY_CREDITS`, default 500), and `ai_usage` records `credits` plus a per-feature breakdown in `byFeature`. Generating an action costs 10 credits, so the default budget still allows 50 generations a day.
+
+    New routes for `app.ai`: `POST /api/ai/generate-text` (2 credits), `POST /api/ai/classify` (1 credit) and `GET /api/ai/usage`. They use `AI_FAST_MODEL` (default `claude-haiku-5-5`) with a fixed, stream-safe system prompt. `AI_ACTION_MODEL` sets the action generation model; `AI_MODEL` still works as a fallback.
+
+    Plans can turn AI off with `aiDisabled` (every AI route then returns 403), and `ai_usage.byOrigin` records which plugin spent the credits.
+
+    A busy AI service now returns 503 instead of 429 (429 only means out of credits), and a declined request returns 422.
+
+- [#38](https://github.com/stream-kit-app/app/pull/38) [`767891c`](https://github.com/stream-kit-app/app/commit/767891cf369b95753877df653ac107203e52e2dc) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - Add local speech recognition and the **Voice** plugin.
+
+    - `app.speech` runs Whisper (whisper.cpp) on the PC: it downloads the runtime and models with progress, cancel and SHA-256 verification, captures the microphone in the app backend, detects speech, and emits transcripts for continuous listening and push-to-talk. Audio never leaves the computer.
+    - The new **Voice** plugin has one **Voice → Settings** page for everything (runtime and model downloads, microphone, captions, voice commands, example actions, live transcripts), plus **Voice command** (phrases, with tolerance for small recognition errors), **Voice intent** (AI, 1 credit per command) and **Speech recognized** triggers, push-to-talk by hotkey or Stream Deck, a wake word ("Kit, zet BRB aan"), and live captions with optional translation.
+    - Voice commands pass the phrases of active Voice command triggers to Whisper as a hint (short commands went from 15/18 to 18/18 correct in tests) and ignore commands with low word confidence, so noise during push-to-talk doesn't start actions. `app.speech` transcripts include `confidence`, and `configure` takes a `pushToTalkPrompt`.
+    - New **Captions** overlay widget for OBS, with interim and final lines, fade out and translation below or instead of the original.
+    - `app.ai.translate()` and `POST /api/ai/translate` translate short text for about 1 credit per 1000 characters, so continuous captions stay affordable.
+    - `app.hotkeys.register()` takes an `onRelease` option for push-to-talk, and plugin settings get a `hotkey` field type.
+
 ## 0.2.0-alpha.10
 
 ### Patch Changes
