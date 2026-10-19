@@ -1,5 +1,13 @@
 # @stream-kit/plugin-tts
 
+## 0.2.0-alpha.10
+
+### Patch Changes
+
+- [#38](https://github.com/stream-kit-app/app/pull/38) [`0cef425`](https://github.com/stream-kit-app/app/commit/0cef425d65afc1275d529a408fca587ee6c8e0e7) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - Add `@stream-kit/ui/pagination` for long lists: `Pagination` renders previous/next and page-number controls, and `Paginator` splits a reactive list into pages on the client. The ElevenLabs voices page uses it to show 50 voices per page instead of rendering every voice at once, so accounts with thousands of voices stay responsive. Search and the All/My voices filter still cover the whole list.
+- Updated dependencies []:
+    - @stream-kit/core@0.2.0-alpha.11
+
 ## 0.2.0-alpha.9
 
 ### Minor Changes
