@@ -146,6 +146,12 @@ type ActionQueueEventContext = { queueId: number; queueName: string; pending: nu
 type QueuedActionEntry = { jobId: string; actionId: number | null; actionName: string };
 type ActionQueueStats = { pending: number; active: number; paused: boolean; pendingActions: QueuedActionEntry[]; activeActions: QueuedActionEntry[] };
 type HotkeyEventContext = { shortcut: string; modifiers: string[]; key: string };
+type HttpRequestOptions = { method?: string; url: string; headers?: Record<string, string>; body?: string; timeoutMs?: number };
+type HttpResponse = { status: number; headers: Record<string, string>; body: string; truncated: boolean };
+type WebhookRequest = { method: string; path: string; query: Record<string, string>; headers: Record<string, string>; body: string; remoteAddr: string; timestamp: number; respond(response: WebhookResponse): void };
+type WebhookListenerResult = { timeoutMs: number } | void;
+type WebhookListener = (request: WebhookRequest) => WebhookListenerResult;
+type WebhookRegisterOptions = { secret?: string };
 type ToolbarMetaItem = { icon?: string; label: string };
 type ToolbarAction = { id: string; label: string; icon?: string; variant?: 'default' | 'outline' | 'destructive' | 'ghost'; size?: 'default' | 'sm' | 'lg' | 'xs'; disabled?: boolean; onClick: () => void | Promise<void> };
 type ToolbarComponent = { id: string; component: unknown; props?: Record<string, unknown> };
@@ -638,6 +644,22 @@ interface PluginAppNetworkApi {
 }
 
 /**
+ * Outbound HTTP requests, sent from the app backend so they aren't subject to webview CORS.
+ */
+interface PluginAppHttpApi {
+	/**
+	 * Send a request. Rejects on network errors; HTTP error statuses resolve with their status.
+	 *
+	 * @example
+	 * \`\`\`ts
+	 * const response = await app.http.request({ method: 'POST', url, body: JSON.stringify(data) });
+	 * if (response.status >= 400) console.warn(response.body);
+	 * \`\`\`
+	 */
+	request(options: HttpRequestOptions): Promise<HttpResponse>;
+}
+
+/**
  * Audio playback helpers.
  */
 interface PluginAppAudioPlayOptions {
@@ -929,7 +951,8 @@ interface PluginAppActionsApi {
 	create(input: NewActionRecord, options?: { ownerPluginKey?: string }): Promise<ActionRecord>;
 
 	/**
-	 * Update an existing action by database id.
+	 * Update an existing action by database id. The action keeps its current owner
+	 * unless \`ownerPluginKey\` is given, so a plugin can fix up a user's action without taking it over.
 	 */
 	update(
 		id: number,
@@ -970,6 +993,33 @@ interface PluginAppApiServerApi {
 
 	/** Remove all methods registered by the current plugin. */
 	unregisterMethods(): void;
+
+	/**
+	 * Listen for HTTP requests on \`/webhook/<path>\` of the API server. Callers authenticate with
+	 * \`options.secret\`, or with the API server token when no secret is given. Without a listener the
+	 * server answers 404; when no listener returns \`{ timeoutMs }\` it answers 202 right away.
+	 * Returns an unsubscribe function.
+	 *
+	 * @example
+	 * \`\`\`ts
+	 * const off = app.api.registerWebhook(
+	 *   'scene/next',
+	 *   (request) => {
+	 *     void nextScene().then(() => request.respond({ status: 200, body: 'ok' }));
+	 *     return { timeoutMs: 5_000 };
+	 *   },
+	 *   { secret }
+	 * );
+	 * \`\`\`
+	 */
+	registerWebhook(
+		path: string,
+		listener: WebhookListener,
+		options?: WebhookRegisterOptions
+	): () => void;
+
+	/** Full URL for a webhook path, or \`null\` while the API server is stopped. Reactive. */
+	getWebhookUrl(path: string): string | null;
 }
 
 /**
@@ -1223,6 +1273,9 @@ interface PluginAppApi {
 	/** Lightweight network reachability checks. */
 	network: PluginAppNetworkApi;
 
+	/** Outbound HTTP requests without webview CORS restrictions. */
+	http: PluginAppHttpApi;
+
 	/** Bridge to the local (Piper) TTS runtime. */
 	localTts: PluginAppLocalTtsApi;
 
@@ -1324,6 +1377,8 @@ type ProcessEventContext = {
 	path?: string;
 	processId?: number;
 };
+
+type WebhookResponse = { status?: number; headers?: Record<string, string>; body?: string };
 
 type AppLifecycleEvent = 'started' | 'exit';
 
@@ -1807,6 +1862,18 @@ type ScheduleEventContext = {
 	repeat?: ScheduleRepeat;
 	weekday?: string;
 };
+type WebhookEventContext = {
+	webhookId: string;
+	webhookName: string;
+	webhookMethod: string;
+	webhookPath: string;
+	webhookQuery: Record<string, string>;
+	webhookHeaders: Record<string, string>;
+	webhookBody: string;
+	webhookRemoteAddress: string;
+	/** Answers the waiting caller; used by the Respond to webhook handler. Not a variable. */
+	respond: (response: WebhookResponse) => void;
+};
 type WsMessageContext = {
 	connectionId: string;
 	connectionName: string;
@@ -1833,7 +1900,7 @@ type OverlayMessageContext = {
 	timestamp: number;
 };
 
-type TriggerDataUnion = ProcessEventContext | AppLifecycleContext | TwitchBaseContext | ChatMessageContext | WhisperContext | CheerContext | RedemptionContext | CommandContext | HypeChatContext | SubContext | GiftSubContext | CommunitySubContext | RaidContext | ModerationContext | UserJoinPartContext | StreamContext | FollowContext | ChannelUpdateContext | PointsRedemptionContext | HypeTrainContext | PollContext | PredictionContext | EventSubModerationContext | GoalContext | CharityContext | AdBreakContext | ShoutoutReceivedContext | TwitchContext | YouTubeBaseContext | SuperChatContext | SuperStickerContext | NewMemberContext | MemberMilestoneContext | MembershipGiftContext | GiftMembershipReceivedContext | GiftContext | MessageDeletedContext | SponsorsOnlyContext | ChatEndedContext | YouTubeContext | SceneChangedContext | OutputStateContext | RecordFileChangedContext | TransitionContext | InputStateContext | MediaContext | MediaActionContext | FilterContext | ReplayBufferContext | VirtualCamContext | StudioModeContext | ObsContext | ScheduleEventContext | WsMessageContext | WsConnectionStateContext | OverlayMessageContext;
+type TriggerDataUnion = ProcessEventContext | AppLifecycleContext | TwitchBaseContext | ChatMessageContext | WhisperContext | CheerContext | RedemptionContext | CommandContext | HypeChatContext | SubContext | GiftSubContext | CommunitySubContext | RaidContext | ModerationContext | UserJoinPartContext | StreamContext | FollowContext | ChannelUpdateContext | PointsRedemptionContext | HypeTrainContext | PollContext | PredictionContext | EventSubModerationContext | GoalContext | CharityContext | AdBreakContext | ShoutoutReceivedContext | TwitchContext | YouTubeBaseContext | SuperChatContext | SuperStickerContext | NewMemberContext | MemberMilestoneContext | MembershipGiftContext | GiftMembershipReceivedContext | GiftContext | MessageDeletedContext | SponsorsOnlyContext | ChatEndedContext | YouTubeContext | SceneChangedContext | OutputStateContext | RecordFileChangedContext | TransitionContext | InputStateContext | MediaContext | MediaActionContext | FilterContext | ReplayBufferContext | VirtualCamContext | StudioModeContext | ObsContext | ScheduleEventContext | WebhookEventContext | WsMessageContext | WsConnectionStateContext | OverlayMessageContext;
 `;
 export const pluginApisDts = `/// <reference path="./trigger-data.d.ts" />
 /// <reference path="./plugin-app-api.d.ts" />
@@ -2199,6 +2266,7 @@ type YouTubeStateListener = () => void;
 `;
 export const triggerMap = {
 	"core:core:input:hotkey": "HotkeyEventContext",
+	"core:core:http:webhook": "WebhookEventContext",
 	"core:core:queue:queue-paused": "ActionQueueEventContext",
 	"core:core:queue:queue-resumed": "ActionQueueEventContext",
 	"core:core:queue:queue-became-idle": "ActionQueueEventContext",

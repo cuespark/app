@@ -3,13 +3,15 @@ use std::str::FromStr;
 use std::time::Duration;
 
 use axum::extract::ws::{CloseFrame, Message, WebSocket, WebSocketUpgrade};
-use axum::extract::{Query, State};
+use axum::extract::{DefaultBodyLimit, Query, State};
 use axum::response::IntoResponse;
-use axum::routing::get;
+use axum::routing::{any, get};
 use axum::Router;
 use futures_util::{SinkExt, StreamExt};
 use serde::Deserialize;
+use std::collections::HashMap;
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
 
 use tauri::{AppHandle, Emitter};
 use tokio::net::TcpListener;
@@ -17,8 +19,9 @@ use tokio::sync::{broadcast, oneshot};
 
 use super::state::{
     current_timestamp_ms, parse_auth_frame, ApiClientLifecycleEvent, ApiIncomingRequest,
-    ApiOutboundMessage, ApiServerInner,
+    ApiOutboundMessage, ApiServerInner, PendingWebhooks, WebhookRoutes,
 };
+use super::webhook::{webhook_handler, MAX_WEBHOOK_BODY_BYTES};
 
 static CLIENT_SEQ: AtomicU64 = AtomicU64::new(1);
 
@@ -26,7 +29,7 @@ static CLIENT_SEQ: AtomicU64 = AtomicU64::new(1);
 const AUTH_TIMEOUT: Duration = Duration::from_secs(10);
 
 /// Compares tokens without short-circuiting on the first differing byte.
-fn tokens_match(provided: &str, expected: &str) -> bool {
+pub(super) fn tokens_match(provided: &str, expected: &str) -> bool {
     let provided = provided.as_bytes();
     let expected = expected.as_bytes();
 
@@ -50,10 +53,12 @@ fn new_client_id() -> String {
 }
 
 #[derive(Clone)]
-struct AppState {
-    token: String,
+pub(super) struct AppState {
+    pub(super) token: String,
     broadcast_tx: broadcast::Sender<ApiOutboundMessage>,
-    app_handle: AppHandle,
+    pub(super) app_handle: AppHandle,
+    pub(super) pending_webhooks: PendingWebhooks,
+    pub(super) webhook_routes: WebhookRoutes,
 }
 
 #[derive(Debug, Deserialize)]
@@ -65,6 +70,7 @@ pub async fn run_server(
     bind: &str,
     port: u16,
     token: String,
+    webhook_routes: WebhookRoutes,
     shutdown_rx: oneshot::Receiver<()>,
     app_handle: AppHandle,
 ) -> Result<ApiServerInner, String> {
@@ -74,15 +80,22 @@ pub async fn run_server(
 
     let ip = IpAddr::from_str(bind).map_err(|error| format!("invalid bind address: {error}"))?;
     let (broadcast_tx, _) = broadcast::channel::<ApiOutboundMessage>(256);
+    let pending_webhooks: PendingWebhooks = Arc::new(Mutex::new(HashMap::new()));
 
     let app_state = AppState {
         token,
         broadcast_tx: broadcast_tx.clone(),
         app_handle: app_handle.clone(),
+        pending_webhooks: pending_webhooks.clone(),
+        webhook_routes,
     };
 
     let router = Router::new()
         .route("/ws", get(ws_handler))
+        .route(
+            "/webhook/{*path}",
+            any(webhook_handler).layer(DefaultBodyLimit::max(MAX_WEBHOOK_BODY_BYTES)),
+        )
         .with_state(app_state);
 
     let addr = SocketAddr::from((ip, port));
@@ -95,7 +108,11 @@ pub async fn run_server(
         .map(|address| address.port())
         .unwrap_or(port);
 
-    let server = axum::serve(listener, router).with_graceful_shutdown(async move {
+    let server = axum::serve(
+        listener,
+        router.into_make_service_with_connect_info::<SocketAddr>(),
+    )
+    .with_graceful_shutdown(async move {
         let _ = shutdown_rx.await;
     });
 
@@ -110,6 +127,7 @@ pub async fn run_server(
         bind: bind.to_string(),
         broadcast_tx,
         shutdown_tx: None,
+        pending_webhooks,
     })
 }
 

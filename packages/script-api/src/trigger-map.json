@@ -1,5 +1,6 @@
 {
   "core:core:input:hotkey": "HotkeyEventContext",
+  "core:core:http:webhook": "WebhookEventContext",
   "core:core:queue:queue-paused": "ActionQueueEventContext",
   "core:core:queue:queue-resumed": "ActionQueueEventContext",
   "core:core:queue:queue-became-idle": "ActionQueueEventContext",

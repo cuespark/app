@@ -4,6 +4,7 @@ mod audio;
 mod db_batch;
 mod dev;
 mod editor;
+mod http_client;
 mod local_tts;
 mod media;
 mod network;
@@ -82,6 +83,7 @@ pub fn run() {
             stop_audio,
             media::get_media_file_duration_ms,
             network::is_tcp_port_reachable,
+            http_client::http_request,
             local_tts::list_local_tts_voices,
             local_tts::get_local_tts_runtime_info,
             local_tts::download_local_tts_runtime,
@@ -116,6 +118,8 @@ pub fn run() {
             api_server::commands::api_server_status,
             api_server::commands::api_server_send,
             api_server::commands::api_server_broadcast,
+            api_server::commands::api_server_webhook_respond,
+            api_server::commands::api_server_set_webhooks,
             scripts::script_get_project_dir,
             scripts::script_get_scripts_dir,
             editor::resolve_editor_commands,

@@ -4,6 +4,8 @@ import type {
 
 	PluginAppApi,
 
+	PluginPageDefinition,
+
 	PluginSettingsContext,
 
 	SettingsVisibilityContext
@@ -35,6 +37,9 @@ import { createUpdateCollectionValueHandler } from './handler/collection/update'
 import { createDelayHandler } from './handler/delay';
 
 import { createFireHotkeyHandler } from './handler/input/fire-hotkey';
+
+import { createHttpRequestHandler } from './handler/http/request';
+import { createRespondToWebhookHandler } from './handler/http/respond-to-webhook';
 
 import { createLogHandler } from './handler/log';
 
@@ -89,9 +94,15 @@ import { createQueueStatusTrigger } from './trigger/queue-status-trigger';
 
 import { createScheduledTrigger } from './trigger/scheduled-trigger';
 
+import { createWebhookTrigger } from './trigger/webhook-trigger';
+
 import CollectionsWidget from './widgets/collections-widget.svelte';
 
 import LogsWidget from './widgets/logs-widget.svelte';
+
+import WebhooksPage from './app/webhooks/webhooks-page.svelte';
+
+import { webhooks } from './lib/webhooks/webhooks.svelte';
 
 
 
@@ -169,6 +180,16 @@ async function syncSchedulesFromContext(context: PluginSettingsContext): Promise
 
 
 
+const webhooksPage = {
+
+	customView: 'webhooks',
+
+	title: 'Webhooks',
+
+	description: 'Receive HTTP requests from other apps and devices to start actions.'
+
+} satisfies PluginPageDefinition;
+
 const plugin = (app: PluginAppApi) => {
 
 	const variables = new VariableStore();
@@ -181,7 +202,7 @@ const plugin = (app: PluginAppApi) => {
 
 
 
-	const ctx: CorePluginContext = { app, variables, logs, collections };
+	const ctx: CorePluginContext = { app, variables, logs, collections, webhooks };
 
 
 
@@ -337,6 +358,14 @@ const plugin = (app: PluginAppApi) => {
 
 					{
 
+						name: 'HTTP',
+
+						children: [createWebhookTrigger(webhooks)]
+
+					},
+
+					{
+
 						name: 'Queue',
 
 						children: [
@@ -431,6 +460,14 @@ const plugin = (app: PluginAppApi) => {
 
 					{
 
+						name: 'HTTP',
+
+						children: [createHttpRequestHandler(ctx), createRespondToWebhookHandler(ctx)]
+
+					},
+
+					{
+
 						name: 'Variables',
 
 						children: [
@@ -513,9 +550,11 @@ const plugin = (app: PluginAppApi) => {
 			const { store, app: pluginApp } = context;
 			variables.bindStore(store, pluginApp);
 			collections.bindStore(store, pluginApp);
+			webhooks.bind(pluginApp);
 			configureAudioPlayback(pluginApp);
 			await variables.load();
 			await collections.load();
+			await webhooks.load();
 			await logs.load(pluginApp.fs);
 			await syncSchedulesFromContext(context);
 		},
@@ -528,6 +567,8 @@ const plugin = (app: PluginAppApi) => {
 
 			scheduleService.stop();
 
+			webhooks.unbind();
+
 			await pluginApp.process.sync(false);
 
 		},
@@ -536,9 +577,25 @@ const plugin = (app: PluginAppApi) => {
 
 			'logs-widget': LogsWidget,
 
-			'collections-widget': CollectionsWidget
+			'collections-widget': CollectionsWidget,
+
+			webhooks: WebhooksPage
 
 		},
+
+		menuItems: [
+
+			{
+
+				title: 'Webhooks',
+
+				icon: 'ri:webhook-line',
+
+				page: webhooksPage
+
+			}
+
+		],
 
 		widgets: [
 

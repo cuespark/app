@@ -274,17 +274,20 @@ function collectPluginDefinitions(pluginDir, pluginKey, pluginName, kind) {
 					]
 				: [...contextFields.keys()].slice(0, 40);
 
-		const variables = variableNames.map((name) => {
-			const type = contextFields.get(name);
-			const sample = sampleByName.get(name);
-			const meta = { label: variableLabels[name], type, sample };
-			return {
-				name,
-				type: simplifyVariableType(type),
-				description: variableDescription(name, meta),
-				example: sample ? formatVariableExample(sample) : undefined
-			};
-		});
+		// Functions in the context (such as a webhook `respond`) never become variables.
+		const variables = variableNames
+			.filter((name) => !/=>/.test(contextFields.get(name) ?? ''))
+			.map((name) => {
+				const type = contextFields.get(name);
+				const sample = sampleByName.get(name);
+				const meta = { label: variableLabels[name], type, sample };
+				return {
+					name,
+					type: simplifyVariableType(type),
+					description: variableDescription(name, meta),
+					example: sample ? formatVariableExample(sample) : undefined
+				};
+			});
 
 		return {
 			id,

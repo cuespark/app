@@ -126,7 +126,8 @@ export type PageCustomView =
 	| 'overview'
 	| 'timers'
 	| 'moderation'
-	| 'roles';
+	| 'roles'
+	| 'webhooks';
 
 export type PageBlocksDefinition = {
 	title?: string;

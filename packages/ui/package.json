@@ -114,6 +114,11 @@
 			"svelte": "./src/lib/components/log-viewer/index.ts",
 			"import": "./src/lib/components/log-viewer/index.ts"
 		},
+		"./pagination": {
+			"types": "./src/lib/components/pagination/index.ts",
+			"svelte": "./src/lib/components/pagination/index.ts",
+			"import": "./src/lib/components/pagination/index.ts"
+		},
 		"./popover": {
 			"types": "./src/lib/components/popover/index.ts",
 			"svelte": "./src/lib/components/popover/index.ts",

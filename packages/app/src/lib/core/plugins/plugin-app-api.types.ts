@@ -14,6 +14,7 @@ import type {
 	AuthRegisterInput,
 	AuthSendOptions
 } from '../auth/types';
+import type { WebhookListener, WebhookRegisterOptions } from '../api-server/types';
 import type { ConfirmOptions } from '../confirm/confirm.svelte';
 import type { FileHandle } from '../filesystem/file-handle';
 import type {
@@ -39,6 +40,7 @@ import type {
 	WriteFileOptions
 } from '../filesystem/types';
 import type { HotkeyEventContext } from '../hotkeys';
+import type { HttpRequestOptions, HttpResponse } from '../http/http-request';
 import type { AppLifecycleContext, AppLifecycleEvent } from '../lifecycle/types';
 import type { MenuItemLink } from '../menu/types';
 import type { Modal, ModalProps } from '../modal/modal.svelte';
@@ -524,6 +526,22 @@ export interface PluginAppNetworkApi {
 }
 
 /**
+ * Outbound HTTP requests, sent from the app backend so they aren't subject to webview CORS.
+ */
+export interface PluginAppHttpApi {
+	/**
+	 * Send a request. Rejects on network errors; HTTP error statuses resolve with their status.
+	 *
+	 * @example
+	 * ```ts
+	 * const response = await app.http.request({ method: 'POST', url, body: JSON.stringify(data) });
+	 * if (response.status >= 400) console.warn(response.body);
+	 * ```
+	 */
+	request(options: HttpRequestOptions): Promise<HttpResponse>;
+}
+
+/**
  * Audio playback helpers.
  */
 export interface PluginAppAudioPlayOptions {
@@ -857,6 +875,33 @@ export interface PluginAppApiServerApi {
 
 	/** Remove all methods registered by the current plugin. */
 	unregisterMethods(): void;
+
+	/**
+	 * Listen for HTTP requests on `/webhook/<path>` of the API server. Callers authenticate with
+	 * `options.secret`, or with the API server token when no secret is given. Without a listener the
+	 * server answers 404; when no listener returns `{ timeoutMs }` it answers 202 right away.
+	 * Returns an unsubscribe function.
+	 *
+	 * @example
+	 * ```ts
+	 * const off = app.api.registerWebhook(
+	 *   'scene/next',
+	 *   (request) => {
+	 *     void nextScene().then(() => request.respond({ status: 200, body: 'ok' }));
+	 *     return { timeoutMs: 5_000 };
+	 *   },
+	 *   { secret }
+	 * );
+	 * ```
+	 */
+	registerWebhook(
+		path: string,
+		listener: WebhookListener,
+		options?: WebhookRegisterOptions
+	): () => void;
+
+	/** Full URL for a webhook path, or `null` while the API server is stopped. Reactive. */
+	getWebhookUrl(path: string): string | null;
 }
 
 /**
@@ -1111,6 +1156,9 @@ export interface PluginAppApi {
 
 	/** Lightweight network reachability checks. */
 	network: PluginAppNetworkApi;
+
+	/** Outbound HTTP requests without webview CORS restrictions. */
+	http: PluginAppHttpApi;
 
 	/** Bridge to the local (Piper) TTS runtime. */
 	localTts: PluginAppLocalTtsApi;

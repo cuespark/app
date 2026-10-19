@@ -1,0 +1,26 @@
+---
+title: "Respond to webhook"
+description: "Core handler: core:core:http:respond-to-webhook"
+---
+
+# Respond to webhook
+
+| | |
+| --- | --- |
+| **Handler ID** | `core:core:http:respond-to-webhook` |
+| **Plugin** | Core |
+| **Category** | HTTP |
+
+## Configuration
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| Webhook | select | Yes | Select a webhook |
+| Status | text | No | 200 |
+| Headers | key-value-list | No | Key-value pairs. |
+| Body | json | No | `{"ok":true,"status":"{httpStatus}"}` |
+
+## Related
+
+- [Core plugin](/docs/plugins/core)
+- [Actions guide](/docs/guide/actions)

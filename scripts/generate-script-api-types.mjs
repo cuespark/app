@@ -73,6 +73,8 @@ type ProcessEventContext = {
 	processId?: number;
 };
 
+type WebhookResponse = { status?: number; headers?: Record<string, string>; body?: string };
+
 type AppLifecycleEvent = 'started' | 'exit';
 
 type AppLifecycleContext = {
@@ -743,6 +745,21 @@ const PLUGIN_APP_API_STUBS = [
 		'{ pending: number; active: number; paused: boolean; pendingActions: QueuedActionEntry[]; activeActions: QueuedActionEntry[] }'
 	],
 	['HotkeyEventContext', '{ shortcut: string; modifiers: string[]; key: string }'],
+	[
+		'HttpRequestOptions',
+		'{ method?: string; url: string; headers?: Record<string, string>; body?: string; timeoutMs?: number }'
+	],
+	[
+		'HttpResponse',
+		'{ status: number; headers: Record<string, string>; body: string; truncated: boolean }'
+	],
+	[
+		'WebhookRequest',
+		'{ method: string; path: string; query: Record<string, string>; headers: Record<string, string>; body: string; remoteAddr: string; timestamp: number; respond(response: WebhookResponse): void }'
+	],
+	['WebhookListenerResult', '{ timeoutMs: number } | void'],
+	['WebhookListener', '(request: WebhookRequest) => WebhookListenerResult'],
+	['WebhookRegisterOptions', '{ secret?: string }'],
 	[
 		'ToolbarMetaItem',
 		'{ icon?: string; label: string }'

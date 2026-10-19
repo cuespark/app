@@ -107,6 +107,33 @@ Commands require the Bot plugin. Variables and collections require Core.
 }
 ```
 
+## Webhooks
+
+Besides the WebSocket, the server accepts plain HTTP requests on `/webhook/<path>`. Create webhooks under **Core → Webhooks**, then use them in the **Webhook** trigger. See [HTTP and webhooks](/docs/plugins/core#http-and-webhooks).
+
+Each webhook has its own secret, not the API server access token. Send it in one of these ways:
+
+- `Authorization: Bearer YOUR_SECRET`
+- `X-Webhook-Secret: YOUR_SECRET`
+- `?secret=YOUR_SECRET` (for services that can't set headers)
+
+```bash
+curl -X POST http://127.0.0.1:7892/webhook/scene/next \
+  -H "Authorization: Bearer YOUR_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"scene":"Gameplay"}'
+```
+
+Any method works. Bodies are limited to 1 MB.
+
+| Status | Meaning |
+| --- | --- |
+| `404` | No webhook with this path |
+| `401` | Missing or wrong secret |
+| `202` | Accepted; the webhook responds right away and actions run in the background |
+| Your status | The webhook waits for a response and an action ran **Respond to webhook** |
+| `504` | The webhook waits for a response, but no action ran **Respond to webhook** within its timeout |
+
 ## Plugin extension
 
 Plugins register methods and emit events through `app.api`. Names are prefixed with `plugin:<pluginKey>:`:
@@ -145,6 +172,7 @@ The host also clears plugin methods when a plugin is disabled or uninstalled.
 - Prefer **localhost** bind unless a companion app on another machine needs access.
 - LAN bind (`0.0.0.0`) exposes the API on your network — treat the token like a password.
 - TLS (`wss`) is not included in v1.
+- Webhooks are only reachable on your machine or LAN. To receive webhooks from internet services, put a tunnel or reverse proxy in front of the server.
 
 ## Example client: Stream Deck
 

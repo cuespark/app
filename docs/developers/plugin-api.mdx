@@ -252,6 +252,53 @@ Use `CopyButton` from `@stream-kit/ui/copy-button` for any "copy this value" act
 
 `CopyButton` accepts the regular `Button` props (`variant`, `size`, `disabled`, `class`). It stops click propagation, so it is safe inside clickable cards. For read-only fields, use `<InputText copyable copyLabel={…} copiedLabel={…} />`. When you need a custom trigger, use `CopyFeedback` (copied state per key) together with `COPY_ICON` and `COPIED_ICON` from the same module.
 
+To add more buttons to a field, pass `actions`. They join the copy and show-password buttons on the right side of the input:
+
+```svelte
+<InputText
+  type="password"
+  readonly
+  value={secret}
+  copyable
+  actions={[{ icon: 'ri:refresh-line', label: t('Regenerate'), onClick: regenerate }]}
+/>
+```
+
+### Pagination
+
+Long lists (hundreds of rows or more) make a page slow when every row renders at once. Split them into pages with `@stream-kit/ui/pagination`:
+
+- `Paginator` slices a reactive list on the client. Pass a getter, so the pages follow search, filters and deletes. `page` stays within the available pages, so deleting the last row of the last page moves you back one page.
+- `Pagination` renders the controls: previous/next, page numbers with `…` for collapsed ranges, and an optional `summary` on the left. It renders nothing when there is only one page.
+
+```svelte
+<script lang="ts">
+	import { Pagination, Paginator } from '@stream-kit/ui/pagination';
+
+	let search = $state('');
+	const visible = $derived(items.filter((item) => item.name.includes(search)));
+	const pages = new Paginator(() => visible, { pageSize: 50 });
+</script>
+
+<input bind:value={search} oninput={() => pages.reset()} />
+
+{#each pages.items as item (item.id)}
+	<Row {item} />
+{/each}
+
+<Pagination
+	bind:page={pages.page}
+	pageCount={pages.pageCount}
+	summary={t('{from}–{to} of {total}', { from: pages.start + 1, to: pages.end, total: pages.total })}
+	label={t('Pages')}
+	previousLabel={t('Previous page')}
+	nextLabel={t('Next page')}
+	pageLabel={(page) => t('Page {page}', { page })}
+/>
+```
+
+`Paginator` exposes `page` (1-based, settable), `pageCount`, `total`, `start`, `end` and `items`, plus `reset()` to jump back to page 1. `Pagination` also works on its own for server-side paging: bind `page`, pass `pageCount`, and load the page in `onPageChange`. `siblings` (default `1`) sets how many page numbers show next to the current page. The labels default to English, so pass translated ones.
+
 ## Dashboard widgets
 
 Plugins can register dashboard widgets alongside menu pages. Widgets reuse `customViews` for their Svelte components.
@@ -437,6 +484,42 @@ app.api.unregisterMethods(); // onDisable / host also clears on disable
 ```
 
 Remote clients call `plugin:your-key:getLeaderboard` and can subscribe to `plugin:your-key.*`.
+
+Listen for HTTP calls on `/webhook/<path>` with `registerWebhook`. Paths are not prefixed and match case-insensitively. Return `{ timeoutMs }` to keep the caller waiting until you call `respond()`; return nothing and the server answers `202` right away:
+
+```ts
+const off = app.api.registerWebhook(
+  'scene/next',
+  (request) => {
+    void nextScene().then(() => request.respond({ status: 200, body: 'ok' }));
+    return { timeoutMs: 5_000 };
+  },
+  { secret }
+);
+// later: off();
+```
+
+Callers authenticate with `secret` (`Authorization: Bearer`, `X-Webhook-Secret` or `?secret=`). Without a secret they use the API server token. The host checks it before your listener runs and strips it from the request. `request` has `method`, `path`, `query`, `headers` (lowercase names), `body` (text) and `remoteAddr`.
+
+`app.api.getWebhookUrl(path)` returns the full URL, or `null` while the API server is stopped. It is reactive, so you can show it in a view.
+
+### HTTP requests (`app.http`)
+
+Send HTTP requests from the app backend. Unlike `fetch` in a plugin, these are not blocked by CORS, so any URL works:
+
+```ts
+const response = await app.http.request({
+  method: 'POST',
+  url: 'http://192.168.1.20:8088/api/',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ Function: 'Cut' }),
+  timeoutMs: 10_000
+});
+
+if (response.status >= 400) console.warn(response.body);
+```
+
+The promise rejects on network errors and invalid URLs; HTTP error statuses resolve normally. Only `http` and `https` are allowed, the timeout defaults to 30 seconds (max 2 minutes), and bodies above 5 MB are cut off (`truncated: true`).
 
 ### Stream Kit account (`app.auth`)
 

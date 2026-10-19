@@ -96,7 +96,10 @@ export type {
 	AuthUpdatePasswordInput,
 	AuthUpdateProfileInput
 } from '../../app/src/lib/core/auth/types';
-export type { PluginAppAuthApi } from '../../app/src/lib/core/plugins/plugin-app-api.types';
+export type {
+	PluginAppAuthApi,
+	PluginAppHttpApi
+} from '../../app/src/lib/core/plugins/plugin-app-api.types';
 export type {
 	PluginAppRecordChange,
 	PluginAppRecordCollectionApi,
@@ -145,6 +148,14 @@ export type {
 	ActionQueueStats
 } from '../../app/src/lib/core/action-queue/types';
 export type { HotkeyEventContext } from '../../app/src/lib/core/hotkeys';
+export type { HttpRequestOptions, HttpResponse } from '../../app/src/lib/core/http';
+export type {
+	WebhookListener,
+	WebhookListenerResult,
+	WebhookRegisterOptions,
+	WebhookRequest,
+	WebhookResponse
+} from '../../app/src/lib/core/api-server/types';
 export type {
 	ConditionDefinition,
 	ConditionGroupNode,

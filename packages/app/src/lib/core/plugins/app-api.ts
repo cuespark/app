@@ -2,6 +2,7 @@ import type { HandlerDefinitionProps } from '../action/handler';
 import type { HandlerTriggerContext } from '../action/handler-context';
 import type { ActionRecord, NewActionRecord } from '../action/stored-action';
 import type { TriggerDefinitionProps } from '../action/trigger';
+import type { WebhookListener, WebhookRegisterOptions } from '../api-server/types';
 import type { App } from '../app.svelte';
 import type { AuthSendOptions } from '../auth/types';
 import type { CommandRuntimeFactory, PluginAppApi, PluginDbClient } from './plugin-app-api.types';
@@ -15,6 +16,7 @@ import { registerPluginMigrations } from '#db/plugin-migrations.js';
 import { getI18n, translate } from '#lib/i18n.js';
 
 import { createFilesystemApi } from '../filesystem/create-api';
+import { httpRequest } from '../http/http-request';
 import { getVideoFileDurationMs } from '../media/file-duration';
 import { isTcpPortReachable } from '../network/tcp-port';
 import { withResourceLock } from '../resource-lock';
@@ -291,6 +293,9 @@ export function createPluginAppApi(app: App, scope?: PluginAppScope): PluginAppA
 		network: {
 			isTcpPortReachable
 		},
+		http: {
+			request: httpRequest
+		},
 		localTts: {
 			listVoices: app.localTts.listVoices.bind(app.localTts),
 			getRuntimeInfo: app.localTts.getRuntimeInfo.bind(app.localTts),
@@ -462,6 +467,9 @@ function createApiServerApi(app: App, scope?: PluginAppScope) {
 			if (scope?.pluginKey) {
 				app.apiServer.unregisterMethodsByOwner(scope.pluginKey);
 			}
-		}
+		},
+		registerWebhook: (path: string, listener: WebhookListener, options?: WebhookRegisterOptions) =>
+			app.apiServer.registerWebhook(path, listener, options),
+		getWebhookUrl: (path: string) => app.apiServer.getWebhookUrl(path)
 	};
 }
