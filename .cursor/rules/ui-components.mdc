@@ -29,6 +29,7 @@ Before building custom markup for common UI patterns, check whether `@stream-kit
 | `@stream-kit/ui/empty-state` | Full-area list empty states (icon, title, description, CTA) |
 | `@stream-kit/ui/heading` | Section titles |
 | `@stream-kit/ui/input` | Text, select, checkbox, switch, slider, file, one-of inputs |
+| `@stream-kit/ui/pagination` | Paging long lists (`Pagination` controls + `Paginator` client-side slicing) |
 | `@stream-kit/ui/popover` | Anchored popovers |
 | `@stream-kit/ui/scroll-area` | Scrollable regions |
 | `@stream-kit/ui/toggle-group` | Mutually exclusive option toggles (choose A/B, view/edit) |

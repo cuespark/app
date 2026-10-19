@@ -4911,18 +4911,37 @@ var Do = /* @__PURE__ */ new Set([
 	"copyable",
 	"copyLabel",
 	"copiedLabel",
+	"actions",
 	"error",
 	"size",
 	"readonly",
 	"value",
 	"tabindex",
 	"class"
-]), Oo = h("<span><!></span>"), ko = h("<button type=\"button\"><!></button>"), Ao = h("<p> </p>"), jo = h("<div><!> <div><!> <input/> <!> <!> <!></div> <!></div>");
+]), Oo = h("<span><!></span>"), ko = h("<button type=\"button\"><!></button>"), Ao = h("<p> </p>"), jo = h("<div><!> <div><!> <input/> <!> <!></div> <!></div>");
 function Mo(e, n) {
 	_(n, !0);
-	let o = C(n, "id", 19, Ae), s = C(n, "copyable", 3, !1), c = C(n, "copyLabel", 3, "Copy"), u = C(n, "copiedLabel", 3, "Copied"), d = C(n, "size", 3, "md"), f = R(n, Do), p = Y(!1), m = new Pt(), h = a(() => m.isCopied()), y = a(() => n.type === "password"), b = a(() => !!n.appendIcon || t(y) || s()), x = a(() => s() ? n.readonly ?? !0 : n.readonly), T = a(() => s() && t(x));
-	N(() => m.destroy());
-	var E = jo(), D = W(E), A = (e) => {
+	let o = C(n, "id", 19, Ae), s = C(n, "copyable", 3, !1), c = C(n, "copyLabel", 3, "Copy"), u = C(n, "copiedLabel", 3, "Copied"), f = C(n, "actions", 19, () => []), p = C(n, "size", 3, "md"), m = R(n, Do), h = Y(!1), y = new Pt(), b = a(() => y.isCopied()), x = a(() => n.type === "password"), T = a(() => {
+		let e = [];
+		return s() && e.push({
+			key: "copy",
+			icon: t(b) ? It : Ft,
+			label: t(b) ? u() : c(),
+			onClick: () => void y.copy(String(n.value ?? ""), "value"),
+			class: t(b) ? "text-success-400" : void 0
+		}), t(x) && e.push({
+			key: "password",
+			icon: t(h) ? "ri:eye-off-line" : "ri:eye-line",
+			label: t(h) ? "Hide password" : "Show password",
+			onClick: () => S(h, !t(h)),
+			pressed: t(h)
+		}), f().forEach((t, n) => e.push({
+			...t,
+			key: `action-${n}`
+		})), e;
+	}), E = a(() => !!n.appendIcon || t(T).length > 0), D = a(() => s() ? n.readonly ?? !0 : n.readonly), A = a(() => s() && t(D));
+	N(() => y.destroy());
+	var M = jo(), ee = W(M), P = (e) => {
 		Fr(e, {
 			get for() {
 				return o();
@@ -4935,94 +4954,71 @@ function Mo(e, n) {
 			$$slots: { default: !0 }
 		});
 	};
-	v(D, (e) => {
-		n.label && e(A);
+	v(ee, (e) => {
+		n.label && e(P);
 	});
-	var M = K(D, 2), ee = W(M), P = (e) => {
+	var z = K(ee, 2), V = W(z), H = (e) => {
 		var t = Oo(), i = W(t);
 		Q(i, {
 			get icon() {
 				return n.prependIcon;
 			},
 			get class() {
-				return Fe[d()];
+				return Fe[p()];
 			}
-		}), G(t), L((e) => J(t, 1, e), [() => r(Z("grid h-full place-items-center rounded-l-lg border text-dark-50 transition-colors", Kt(n.error), qt, Pe[d()]))]), w(e, t);
+		}), G(t), L((e) => J(t, 1, e), [() => r(Z("grid h-full place-items-center rounded-l-lg border text-dark-50 transition-colors", Kt(n.error), qt, Pe[p()]))]), w(e, t);
 	};
-	v(ee, (e) => {
-		n.prependIcon && e(P);
+	v(V, (e) => {
+		n.prependIcon && e(H);
 	});
-	var z = K(ee, 2);
-	B(z, (e) => ({
+	var te = K(V, 2);
+	B(te, (e) => ({
 		id: o(),
 		"aria-invalid": n.error ? !0 : void 0,
 		value: n.value,
-		readonly: t(x),
-		tabindex: t(T) ? -1 : n.tabindex,
-		...f,
+		readonly: t(D),
+		tabindex: t(A) ? -1 : n.tabindex,
+		...m,
 		class: e,
-		type: t(y) ? t(p) ? "text" : "password" : n.type
-	}), [() => Z("box-border h-full min-h-0 min-w-0 w-full appearance-none truncate border outline-none transition-colors", qt, Bt, Ve[d()], Ht(n.error), {
-		"rounded-l-none rounded-r-lg border-l-0": n.prependIcon && !t(b),
-		"rounded-l-none border-l-0": n.prependIcon && t(b),
-		"rounded-l-lg rounded-r-none border-r-0": !n.prependIcon && t(b),
-		"rounded-lg": !n.prependIcon && !t(b)
+		type: t(x) ? t(h) ? "text" : "password" : n.type
+	}), [() => Z("box-border h-full min-h-0 min-w-0 w-full appearance-none truncate border outline-none transition-colors", qt, Bt, Ve[p()], Ht(n.error), {
+		"rounded-l-none rounded-r-lg border-l-0": n.prependIcon && !t(E),
+		"rounded-l-none border-l-0": n.prependIcon && t(E),
+		"rounded-l-lg rounded-r-none border-r-0": !n.prependIcon && t(E),
+		"rounded-lg": !n.prependIcon && !t(E)
 	})], void 0, void 0, void 0, !0);
-	var V = K(z, 2), H = (e) => {
+	var ne = K(te, 2), U = (e) => {
 		var i = Oo(), a = W(i);
 		Q(a, {
 			get icon() {
 				return n.appendIcon;
 			},
 			get class() {
-				return Fe[d()];
+				return Fe[p()];
 			}
-		}), G(i), L((e) => J(i, 1, e), [() => r(Z("grid h-full place-items-center text-dark-50 transition-colors", Pe[d()], t(y) || s() ? Z("border-y border-r-0 border-l", Kt(n.error)) : Z("rounded-r-lg border border-l-0", Kt(n.error))))]), w(e, i);
+		}), G(i), L((e) => J(i, 1, e), [() => r(Z("grid h-full place-items-center text-dark-50 transition-colors", Pe[p()], t(T).length > 0 ? Z("border-y border-r-0 border-l", Kt(n.error)) : Z("rounded-r-lg border border-l-0", Kt(n.error))))]), w(e, i);
 	};
-	v(V, (e) => {
-		n.appendIcon && e(H);
+	v(ne, (e) => {
+		n.appendIcon && e(U);
 	});
-	var te = K(V, 2), ne = (e) => {
-		var i = ko(), o = W(i);
-		{
-			let e = a(() => t(h) ? It : Ft);
-			Q(o, {
-				get icon() {
-					return t(e);
-				},
-				get class() {
-					return Fe[d()];
-				}
-			});
-		}
-		G(i), g(i, () => Mt(() => t(h) ? u() : c())), L((e) => {
-			J(i, 1, e), O(i, "aria-label", t(h) ? u() : c());
-		}, [() => r(Z("grid h-full place-items-center rounded-r-lg border", Kt(n.error), qt, t(h) ? "text-success-400" : "text-dark-50", Pe[d()]))]), F("click", i, () => void m.copy(String(n.value ?? ""), "value")), w(e, i);
-	};
-	v(te, (e) => {
-		s() && e(ne);
-	});
-	var U = K(te, 2), re = (e) => {
-		var i = ko(), o = W(i);
-		{
-			let e = a(() => t(p) ? "ri:eye-off-line" : "ri:eye-line");
-			Q(o, {
-				get icon() {
-					return t(e);
-				},
-				get class() {
-					return Fe[d()];
-				}
-			});
-		}
-		G(i), L((e) => {
-			J(i, 1, e), O(i, "aria-label", t(p) ? "Hide password" : "Show password"), O(i, "aria-pressed", t(p));
-		}, [() => r(Z("grid h-full place-items-center rounded-r-lg border text-dark-50 transition-colors", Kt(n.error), qt, Pe[d()]))]), F("click", i, () => S(p, !t(p))), w(e, i);
-	};
-	v(U, (e) => {
-		t(y) && e(re);
-	}), G(M);
-	var q = K(M, 2), ie = (e) => {
+	var re = K(ne, 2);
+	d(re, 19, () => t(T), (e) => e.key, (e, i, o) => {
+		let s = a(() => t(o) === t(T).length - 1);
+		var c = ko(), l = W(c);
+		Q(l, {
+			get icon() {
+				return t(i).icon;
+			},
+			get class() {
+				return Fe[p()];
+			}
+		}), G(c), g(c, () => Mt(() => t(i).label)), L((e) => {
+			J(c, 1, e), O(c, "aria-label", t(i).label), O(c, "aria-pressed", t(i).pressed), c.disabled = t(i).disabled;
+		}, [() => r(Z("grid h-full place-items-center border-y border-l text-dark-50 transition-colors hover:bg-dark-600 disabled:cursor-not-allowed disabled:opacity-50", t(s) ? "rounded-r-lg border-r" : "border-r-0", Kt(n.error), qt, Pe[p()], t(i).class))]), F("click", c, function(...e) {
+			t(i).onClick?.apply(this, e);
+		}), w(e, c);
+	}), G(z);
+	var q = K(z, 2), ie = (e) => {
 		var t = Ao(), i = I(t, !0);
 		L(() => {
 			J(t, 1, r(Lt)), j(i, n.error);
@@ -5030,9 +5026,9 @@ function Mo(e, n) {
 	};
 	v(q, (e) => {
 		n.error && e(ie);
-	}), G(E), L((e, t) => {
-		J(E, 1, e), J(M, 1, t);
-	}, [() => r(Z("relative grid w-full min-w-0 gap-2", n.class)), () => r(Z("relative flex w-full min-w-0 items-stretch rounded-lg", Rt, ze[d()], !t(T) && Ut(n.error)))]), w(e, E), l();
+	}), G(M), L((e, t) => {
+		J(M, 1, e), J(z, 1, t);
+	}, [() => r(Z("relative grid w-full min-w-0 gap-2", n.class)), () => r(Z("relative flex w-full min-w-0 items-stretch rounded-lg", Rt, ze[p()], !t(A) && Ut(n.error)))]), w(e, M), l();
 }
 e(["click"]);
 //#endregion

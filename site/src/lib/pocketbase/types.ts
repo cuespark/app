@@ -107,9 +107,12 @@ export type SuperusersRecord = {
 	verified?: boolean
 }
 
-export type AiUsageRecord = {
+export type AiUsageRecord<TbyFeature = unknown, TbyOrigin = unknown> = {
+	byFeature?: null | TbyFeature
+	byOrigin?: null | TbyOrigin
 	count?: number
 	created: IsoAutoDateString
+	credits?: number
 	day: string
 	id: string
 	inputTokens?: number
@@ -193,6 +196,8 @@ export type PluginsRecord = {
 }
 
 export type SubscriptionsRecord<Tbullets = unknown> = {
+	aiDailyCredits?: number
+	aiDisabled?: boolean
 	bullets?: null | Tbullets
 	createdAt: IsoAutoDateString
 	description: string
@@ -348,7 +353,7 @@ export type ExternalauthsResponse<Texpand = unknown> = Required<ExternalauthsRec
 export type MfasResponse<Texpand = unknown> = Required<MfasRecord> & BaseSystemFields<Texpand>
 export type OtpsResponse<Texpand = unknown> = Required<OtpsRecord> & BaseSystemFields<Texpand>
 export type SuperusersResponse<Texpand = unknown> = Required<SuperusersRecord> & AuthSystemFields<Texpand>
-export type AiUsageResponse<Texpand = unknown> = Required<AiUsageRecord> & BaseSystemFields<Texpand>
+export type AiUsageResponse<TbyFeature = unknown, TbyOrigin = unknown, Texpand = unknown> = Required<AiUsageRecord<TbyFeature, TbyOrigin>> & BaseSystemFields<Texpand>
 export type FilesResponse<Texpand = unknown> = Required<FilesRecord> & BaseSystemFields<Texpand>
 export type PluginReviewsResponse<Texpand = unknown> = Required<PluginReviewsRecord> & BaseSystemFields<Texpand>
 export type PluginVersionsResponse<Texpand = unknown> = Required<PluginVersionsRecord> & BaseSystemFields<Texpand>

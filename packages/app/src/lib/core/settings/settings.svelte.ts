@@ -1,5 +1,6 @@
 import {
 	clearPluginDevModes,
+	getAiPluginAccess,
 	getCheckAppUpdatesOnStartup,
 	getCheckPluginUpdatesOnStartup,
 	getDeveloperMode,
@@ -12,6 +13,7 @@ import {
 	saveDeveloperMode,
 	saveOfflineCloudFilesMirror,
 	saveOfflineCloudFilesMirrorUserId,
+	setAiPluginAccess,
 	setPluginDevMode
 } from './settings-store';
 
@@ -24,6 +26,8 @@ export class Settings {
 	/** Last account id used for the offline mirror (kept for logged-out local path reads). */
 	offlineCloudFilesMirrorUserId = $state<string | null>(null);
 	pluginDevModes = $state<Record<string, boolean>>({});
+	/** Per-plugin AI permission (`true` allowed, `false` denied, missing = not asked yet). */
+	aiPluginAccess = $state<Record<string, boolean>>({});
 	private hasLoaded = false;
 
 	async load(): Promise<void> {
@@ -33,6 +37,7 @@ export class Settings {
 		this.offlineCloudFilesMirror = await getOfflineCloudFilesMirror();
 		this.offlineCloudFilesMirrorUserId = await getOfflineCloudFilesMirrorUserId();
 		this.pluginDevModes = await getPluginDevModes();
+		this.aiPluginAccess = await getAiPluginAccess();
 		this.hasLoaded = true;
 	}
 
@@ -78,6 +83,11 @@ export class Settings {
 
 	async setPluginDevMode(pluginKey: string, enabled: boolean): Promise<void> {
 		this.pluginDevModes = await setPluginDevMode(pluginKey, enabled);
+	}
+
+	/** Allow (`true`) or deny (`false`) a plugin's AI calls, or forget the choice (`null`). */
+	async setAiPluginAccess(pluginKey: string, allowed: boolean | null): Promise<void> {
+		this.aiPluginAccess = await setAiPluginAccess(pluginKey, allowed);
 	}
 
 	async clearPluginDevMode(pluginKey: string): Promise<void> {

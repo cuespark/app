@@ -1,0 +1,36 @@
+---
+title: "Chat message intent"
+description: "AI trigger: ai-actions:ai:chat:chat-message-intent"
+---
+
+# Chat message intent
+
+| | |
+| --- | --- |
+| **Trigger ID** | `ai-actions:ai:chat:chat-message-intent` |
+| **Plugin** | AI |
+| **Category** | Chat |
+
+## Variables
+
+Copy variables into handler fields using `{variableName}` syntax.
+
+<VariablesTable variables={[
+  { name: "source", type: "'twitch' | 'youtube'", description: "Event source (platform such as `twitch`/`youtube`, or rankings source such as `watch-time`/`manual`).", example: "twitch" },
+  { name: "user", type: "string", description: "Display name of the user who triggered the event.", example: "TestUser" },
+  { name: "userId", type: "string", description: "Platform user ID of the chatter or actor.", example: "123456" },
+  { name: "message", type: "string", description: "Full message text from the event.", example: "When are you streaming again this week?" },
+  { name: "role", type: "string", description: "Role of the user (for example everyone, mod, broadcaster, vip, subscriber).", example: "user" },
+  { name: "channel", type: "string", description: "Channel login or display name where the event occurred.", example: "#testchannel" },
+  { name: "broadcasterId", type: "string", description: "Broadcaster channel ID for the connected account.", example: "654321" },
+  { name: "messageId", type: "string", description: "Platform message ID for the chat message.", example: "test-message-id" },
+  { name: "intent", type: "string", description: "Intent text configured on the trigger that matched.", example: "Viewer asks when the next stream is" },
+  { name: "confidence", type: "number", description: "How sure the AI is that the message or command matches the intent, from 0 to 1.", example: "0.92" },
+  { name: "liveChatId", type: "string", description: "YouTube live chat ID for the active broadcast." },
+  { name: "channelId", type: "string", description: "YouTube channel ID for the connected account." }
+]} />
+
+## Related
+
+- [AI plugin](/docs/plugins/ai-actions)
+- [Triggers guide](/docs/guide/triggers)

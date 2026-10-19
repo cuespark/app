@@ -17,6 +17,7 @@ alwaysApply: true
 | Hotkeys | `app.hotkeys` |
 | Open URLs/files | `app.opener` |
 | Local TTS | `app.localTts` |
+| Local speech recognition (microphone, push-to-talk) | `app.speech` |
 
 Prefer `BaseDirectory.AppData` for plugin-owned files (e.g. Core action logs).
 

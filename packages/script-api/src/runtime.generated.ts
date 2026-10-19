@@ -145,7 +145,31 @@ type ActionQueueJobContext = { jobId: string; actionId: number | null; actionNam
 type ActionQueueEventContext = { queueId: number; queueName: string; pending: number; active: number; paused: boolean; job?: ActionQueueJobContext };
 type QueuedActionEntry = { jobId: string; actionId: number | null; actionName: string };
 type ActionQueueStats = { pending: number; active: number; paused: boolean; pendingActions: QueuedActionEntry[]; activeActions: QueuedActionEntry[] };
-type HotkeyEventContext = { shortcut: string; modifiers: string[]; key: string };
+type HotkeyEventContext = { shortcut: string; modifiers: string[]; key: string; state?: 'pressed' | 'released' };
+type HotkeyRegisterOptions = { onRelease?: (context: HotkeyEventContext) => void };
+type SpeechStatus = { state: 'stopped' | 'starting' | 'running' | 'error'; continuous: boolean; pushToTalk: boolean; modelId: string | null; deviceName: string | null; error: string | null; warning: 'mic-silent' | 'device-fallback' | 'server-restarted' | null };
+type SpeechRuntimeInfo = { installed: boolean; version: string; missingDependencies: string[]; vcRedistUrl: string };
+type SpeechModelInfo = { id: string; label: string; file: string; sizeBytes: number; tier: string; recommended: boolean; installed: boolean };
+type SpeechInputDevice = { id: string; name: string; isDefault: boolean };
+type SpeechConfig = { modelId: string; deviceId?: string | null; language?: string; threads?: number; vadSensitivity?: 'low' | 'medium' | 'high'; silenceMs?: number; maxUtteranceMs?: number; partials?: boolean; prompt?: string; pushToTalkPrompt?: string };
+type SpeechTranscript = { id: string; text: string; final: boolean; source: 'continuous' | 'push-to-talk'; startedAt: number; durationMs: number; inferenceMs: number; language: string | null; confidence: number | null };
+type SpeechLevel = { level: number; peak: number; speaking: boolean };
+type SpeechDownloadProgress = { downloadId: string; phase: 'downloading' | 'verifying' | 'extracting' | 'done' | 'cancelled' | 'error'; receivedBytes: number; totalBytes: number; error: string | null };
+type SpeechDownloadOptions = { onProgress?: (progress: SpeechDownloadProgress) => void; signal?: AbortSignal };
+type HttpRequestOptions = { method?: string; url: string; headers?: Record<string, string>; body?: string; timeoutMs?: number };
+type HttpResponse = { status: number; headers: Record<string, string>; body: string; truncated: boolean };
+type WebhookRequest = { method: string; path: string; query: Record<string, string>; headers: Record<string, string>; body: string; remoteAddr: string; timestamp: number; respond(response: WebhookResponse): void };
+type WebhookListenerResult = { timeoutMs: number } | void;
+type WebhookListener = (request: WebhookRequest) => WebhookListenerResult;
+type WebhookRegisterOptions = { secret?: string };
+type AiUsage = { used: number; limit: number; remaining: number; resetsAt: string };
+type AiGenerateTextOptions = { prompt: string; instructions?: string; length?: 'short' | 'medium'; signal?: AbortSignal };
+type AiGenerateTextResult = { text: string; usage: AiUsage };
+type AiClassifyLabel = { key: string; description?: string };
+type AiClassifyOptions = { text: string; labels: AiClassifyLabel[]; instructions?: string; signal?: AbortSignal };
+type AiClassifyResult = { label: string | null; confidence: number; usage: AiUsage };
+type AiTranslateOptions = { text: string; targetLanguage: string; sourceLanguage?: string; signal?: AbortSignal };
+type AiTranslateResult = { text: string; usage: AiUsage };
 type ToolbarMetaItem = { icon?: string; label: string };
 type ToolbarAction = { id: string; label: string; icon?: string; variant?: 'default' | 'outline' | 'destructive' | 'ghost'; size?: 'default' | 'sm' | 'lg' | 'xs'; disabled?: boolean; onClick: () => void | Promise<void> };
 type ToolbarComponent = { id: string; component: unknown; props?: Record<string, unknown> };
@@ -165,8 +189,22 @@ type CommandRuntimeFactory = (app: PluginAppApi) => () => void;
  * Global keyboard shortcuts registered through the Tauri global-shortcut plugin.
  */
 interface PluginAppHotkeysApi {
-	/** Register a global shortcut listener. Returns an unsubscribe function. */
-	register(shortcut: string, handler: (context: HotkeyEventContext) => void): () => void;
+	/**
+	 * Register a global shortcut listener. Returns an unsubscribe function.
+	 * Pass \`onRelease\` for push-to-talk: the press then fires once per hold.
+	 *
+	 * @example
+	 * \`\`\`ts
+	 * const stop = app.hotkeys.register('F13', () => startTalking(), {
+	 *   onRelease: () => stopTalking()
+	 * });
+	 * \`\`\`
+	 */
+	register(
+		shortcut: string,
+		handler: (context: HotkeyEventContext) => void,
+		options?: HotkeyRegisterOptions
+	): () => void;
 
 	/** Whether the shortcut is registered by this application. */
 	isRegistered(shortcut: string): Promise<boolean>;
@@ -638,6 +676,86 @@ interface PluginAppNetworkApi {
 }
 
 /**
+ * Outbound HTTP requests, sent from the app backend so they aren't subject to webview CORS.
+ */
+interface PluginAppHttpApi {
+	/**
+	 * Send a request. Rejects on network errors; HTTP error statuses resolve with their status.
+	 *
+	 * @example
+	 * \`\`\`ts
+	 * const response = await app.http.request({ method: 'POST', url, body: JSON.stringify(data) });
+	 * if (response.status >= 400) console.warn(response.body);
+	 * \`\`\`
+	 */
+	request(options: HttpRequestOptions): Promise<HttpResponse>;
+}
+
+/**
+ * AI tasks on the Stream Kit cloud. Every call spends the signed-in user's daily AI credits
+ * (classify 1, generate text 2, translate ≈1 per 1000 characters), so only call it in response
+ * to something the user set up.
+ * Methods reject with an \`Error\` whose \`code\` says why, for example \`'quota-exceeded'\`.
+ */
+interface PluginAppAiApi {
+	/** Whether AI calls can succeed: signed in to Stream Kit with an active subscription. */
+	readonly available: boolean;
+
+	/** Last known AI credits of the signed-in user, or \`null\` before the first call. */
+	readonly usage: AiUsage | null;
+
+	/**
+	 * Write short, stream-safe text: one or two sentences by default, without markdown.
+	 *
+	 * @example
+	 * \`\`\`ts
+	 * const { text } = await app.ai.generateText({
+	 *   prompt: \`Write a short welcome for \${user}, who just followed.\`,
+	 *   instructions: 'Playful, in Dutch'
+	 * });
+	 * \`\`\`
+	 */
+	generateText(options: AiGenerateTextOptions): Promise<AiGenerateTextResult>;
+
+	/**
+	 * Pick the label that best matches a text, or \`null\` when none clearly applies.
+	 * The text is treated as data, so chat messages can't steer the result.
+	 *
+	 * @example
+	 * \`\`\`ts
+	 * const { label, confidence } = await app.ai.classify({
+	 *   text: message,
+	 *   labels: [
+	 *     { key: 'schedule', description: 'Asks when the next stream is' },
+	 *     { key: 'setup', description: 'Asks about hardware or software' }
+	 *   ]
+	 * });
+	 * \`\`\`
+	 */
+	classify(options: AiClassifyOptions): Promise<AiClassifyResult>;
+
+	/**
+	 * Translate short text such as a caption line. Charged by characters, about one credit per
+	 * 1000 characters, so a long stream of captions stays cheap.
+	 *
+	 * @example
+	 * \`\`\`ts
+	 * const { text } = await app.ai.translate({ text: caption, targetLanguage: 'en', sourceLanguage: 'nl' });
+	 * \`\`\`
+	 */
+	translate(options: AiTranslateOptions): Promise<AiTranslateResult>;
+
+	/** Fetch today's AI credits. Resolves \`null\` when AI isn't available to the user. */
+	getUsage(): Promise<AiUsage | null>;
+
+	/**
+	 * Subscribe to AI credit changes. Invoked immediately with the last known usage.
+	 * Returns an unsubscribe function.
+	 */
+	onUsageChange(handler: (usage: AiUsage | null) => void): () => void;
+}
+
+/**
  * Audio playback helpers.
  */
 interface PluginAppAudioPlayOptions {
@@ -788,6 +906,66 @@ interface PluginAppRecordsApi {
 }
 
 /**
+ * Local speech recognition (whisper.cpp in the app backend). Audio never leaves the PC.
+ * Download the runtime and a model first, then \`configure\` and \`start\`.
+ */
+interface PluginAppSpeechApi {
+	/** Current state; use \`onStatusChange\` in plugin views. */
+	readonly status: SpeechStatus;
+
+	/** Invoked immediately with the current status, then on every change. */
+	onStatusChange(handler: (status: SpeechStatus) => void): () => void;
+
+	getRuntimeInfo(): Promise<SpeechRuntimeInfo>;
+	listModels(): Promise<SpeechModelInfo[]>;
+	listInputDevices(): Promise<SpeechInputDevice[]>;
+
+	/**
+	 * Download the whisper.cpp runtime (about 9 MB). Verified with SHA-256.
+	 *
+	 * @example
+	 * \`\`\`ts
+	 * const controller = new AbortController();
+	 * await app.speech.downloadRuntime({
+	 *   onProgress: (p) => console.log(p.phase, p.receivedBytes, p.totalBytes),
+	 *   signal: controller.signal
+	 * });
+	 * \`\`\`
+	 */
+	downloadRuntime(options?: SpeechDownloadOptions): Promise<void>;
+	/** Download a model from \`listModels\` (30 MB to 900 MB). Verified with SHA-256. */
+	downloadModel(modelId: string, options?: SpeechDownloadOptions): Promise<void>;
+	deleteModel(modelId: string): Promise<void>;
+
+	/**
+	 * Apply settings. A running recognizer only reloads when the model or threads change.
+	 *
+	 * @example
+	 * \`\`\`ts
+	 * await app.speech.configure({ modelId: 'small-q5_1', language: 'nl' });
+	 * await app.speech.start();
+	 * await app.speech.setContinuous(true);
+	 * \`\`\`
+	 */
+	configure(config: SpeechConfig): Promise<SpeechStatus>;
+	/** Load the model and open the microphone. */
+	start(): Promise<SpeechStatus>;
+	/** Close the microphone and unload the model. */
+	stop(): Promise<SpeechStatus>;
+	/** Continuous listening: every utterance becomes a transcript (captions, wake word). */
+	setContinuous(enabled: boolean): Promise<void>;
+	/** Start a push-to-talk utterance; its transcript has \`source: 'push-to-talk'\`. */
+	beginPushToTalk(): Promise<void>;
+	/** End the push-to-talk utterance (it ends on its own after 30 seconds). */
+	endPushToTalk(): Promise<void>;
+
+	/** Recognized speech, interim (\`final: false\`) and final. */
+	onTranscript(handler: (transcript: SpeechTranscript) => void): () => void;
+	/** Microphone level about ten times a second, for a meter. */
+	onLevel(handler: (level: SpeechLevel) => void): () => void;
+}
+
+/**
  * App-owned bridge to the local (Piper) TTS runtime. Keeps Tauri command
  * invocation in the app layer so plugins stay platform-agnostic.
  */
@@ -929,7 +1107,8 @@ interface PluginAppActionsApi {
 	create(input: NewActionRecord, options?: { ownerPluginKey?: string }): Promise<ActionRecord>;
 
 	/**
-	 * Update an existing action by database id.
+	 * Update an existing action by database id. The action keeps its current owner
+	 * unless \`ownerPluginKey\` is given, so a plugin can fix up a user's action without taking it over.
 	 */
 	update(
 		id: number,
@@ -970,6 +1149,33 @@ interface PluginAppApiServerApi {
 
 	/** Remove all methods registered by the current plugin. */
 	unregisterMethods(): void;
+
+	/**
+	 * Listen for HTTP requests on \`/webhook/<path>\` of the API server. Callers authenticate with
+	 * \`options.secret\`, or with the API server token when no secret is given. Without a listener the
+	 * server answers 404; when no listener returns \`{ timeoutMs }\` it answers 202 right away.
+	 * Returns an unsubscribe function.
+	 *
+	 * @example
+	 * \`\`\`ts
+	 * const off = app.api.registerWebhook(
+	 *   'scene/next',
+	 *   (request) => {
+	 *     void nextScene().then(() => request.respond({ status: 200, body: 'ok' }));
+	 *     return { timeoutMs: 5_000 };
+	 *   },
+	 *   { secret }
+	 * );
+	 * \`\`\`
+	 */
+	registerWebhook(
+		path: string,
+		listener: WebhookListener,
+		options?: WebhookRegisterOptions
+	): () => void;
+
+	/** Full URL for a webhook path, or \`null\` while the API server is stopped. Reactive. */
+	getWebhookUrl(path: string): string | null;
 }
 
 /**
@@ -1223,8 +1429,17 @@ interface PluginAppApi {
 	/** Lightweight network reachability checks. */
 	network: PluginAppNetworkApi;
 
+	/** Outbound HTTP requests without webview CORS restrictions. */
+	http: PluginAppHttpApi;
+
+	/** AI tasks on the Stream Kit cloud (spends the user's daily AI credits). */
+	ai: PluginAppAiApi;
+
 	/** Bridge to the local (Piper) TTS runtime. */
 	localTts: PluginAppLocalTtsApi;
+
+	/** Local speech recognition (push-to-talk, captions, voice commands). */
+	speech: PluginAppSpeechApi;
 
 	/** Application start and exit events. */
 	lifecycle: PluginAppLifecycleApi;
@@ -1324,6 +1539,8 @@ type ProcessEventContext = {
 	path?: string;
 	processId?: number;
 };
+
+type WebhookResponse = { status?: number; headers?: Record<string, string>; body?: string };
 
 type AppLifecycleEvent = 'started' | 'exit';
 
@@ -1807,6 +2024,18 @@ type ScheduleEventContext = {
 	repeat?: ScheduleRepeat;
 	weekday?: string;
 };
+type WebhookEventContext = {
+	webhookId: string;
+	webhookName: string;
+	webhookMethod: string;
+	webhookPath: string;
+	webhookQuery: Record<string, string>;
+	webhookHeaders: Record<string, string>;
+	webhookBody: string;
+	webhookRemoteAddress: string;
+	/** Answers the waiting caller; used by the Respond to webhook handler. Not a variable. */
+	respond: (response: WebhookResponse) => void;
+};
 type WsMessageContext = {
 	connectionId: string;
 	connectionName: string;
@@ -1824,6 +2053,53 @@ type WsConnectionStateContext = {
 	/** Logical connections that share the same pooled socket. */
 	affectedConnectionIds?: string[];
 };
+type ChatIntentContext = {
+	source: 'twitch' | 'youtube';
+	user: string;
+	userId: string;
+	message: string;
+	role: string;
+	channel?: string;
+	broadcasterId?: string;
+	messageId?: string;
+	liveChatId?: string;
+	channelId?: string;
+	/** The intent text configured on the trigger that matched. */
+	intent: string;
+	/** How sure the AI is that the message matches the intent, from 0 to 1. */
+	confidence: number;
+};
+type VoiceCommandContext = {
+	/** The command, without the wake word. */
+	text: string;
+	/** Everything that was recognized, including the wake word. */
+	transcript: string;
+	/** How the command was given. */
+	source: 'push-to-talk' | 'wake-word';
+	/** The configured phrase that matched. */
+	phrase: string;
+	/** Detected language (ISO 639-1) when known. */
+	language: string;
+	utteranceId: string;
+};
+type VoiceIntentContext = {
+	text: string;
+	transcript: string;
+	source: 'push-to-talk' | 'wake-word';
+	language: string;
+	utteranceId: string;
+	/** The intent text configured on the trigger that matched. */
+	intent: string;
+	/** How sure the AI is that the command matches the intent, from 0 to 1. */
+	confidence: number;
+};
+type SpeechRecognizedContext = {
+	text: string;
+	source: 'continuous' | 'push-to-talk';
+	language: string;
+	utteranceId: string;
+	durationMs: number;
+};
 type OverlayMessageContext = {
 	overlayId: string;
 	event: string;
@@ -1833,7 +2109,7 @@ type OverlayMessageContext = {
 	timestamp: number;
 };
 
-type TriggerDataUnion = ProcessEventContext | AppLifecycleContext | TwitchBaseContext | ChatMessageContext | WhisperContext | CheerContext | RedemptionContext | CommandContext | HypeChatContext | SubContext | GiftSubContext | CommunitySubContext | RaidContext | ModerationContext | UserJoinPartContext | StreamContext | FollowContext | ChannelUpdateContext | PointsRedemptionContext | HypeTrainContext | PollContext | PredictionContext | EventSubModerationContext | GoalContext | CharityContext | AdBreakContext | ShoutoutReceivedContext | TwitchContext | YouTubeBaseContext | SuperChatContext | SuperStickerContext | NewMemberContext | MemberMilestoneContext | MembershipGiftContext | GiftMembershipReceivedContext | GiftContext | MessageDeletedContext | SponsorsOnlyContext | ChatEndedContext | YouTubeContext | SceneChangedContext | OutputStateContext | RecordFileChangedContext | TransitionContext | InputStateContext | MediaContext | MediaActionContext | FilterContext | ReplayBufferContext | VirtualCamContext | StudioModeContext | ObsContext | ScheduleEventContext | WsMessageContext | WsConnectionStateContext | OverlayMessageContext;
+type TriggerDataUnion = ProcessEventContext | AppLifecycleContext | TwitchBaseContext | ChatMessageContext | WhisperContext | CheerContext | RedemptionContext | CommandContext | HypeChatContext | SubContext | GiftSubContext | CommunitySubContext | RaidContext | ModerationContext | UserJoinPartContext | StreamContext | FollowContext | ChannelUpdateContext | PointsRedemptionContext | HypeTrainContext | PollContext | PredictionContext | EventSubModerationContext | GoalContext | CharityContext | AdBreakContext | ShoutoutReceivedContext | TwitchContext | YouTubeBaseContext | SuperChatContext | SuperStickerContext | NewMemberContext | MemberMilestoneContext | MembershipGiftContext | GiftMembershipReceivedContext | GiftContext | MessageDeletedContext | SponsorsOnlyContext | ChatEndedContext | YouTubeContext | SceneChangedContext | OutputStateContext | RecordFileChangedContext | TransitionContext | InputStateContext | MediaContext | MediaActionContext | FilterContext | ReplayBufferContext | VirtualCamContext | StudioModeContext | ObsContext | ScheduleEventContext | WebhookEventContext | WsMessageContext | WsConnectionStateContext | ChatIntentContext | VoiceCommandContext | VoiceIntentContext | SpeechRecognizedContext | OverlayMessageContext;
 `;
 export const pluginApisDts = `/// <reference path="./trigger-data.d.ts" />
 /// <reference path="./plugin-app-api.d.ts" />
@@ -2198,7 +2474,9 @@ type YouTubePluginApi = {
 type YouTubeStateListener = () => void;
 `;
 export const triggerMap = {
+	"ai-actions:ai:chat:chat-message-intent": "ChatIntentContext",
 	"core:core:input:hotkey": "HotkeyEventContext",
+	"core:core:http:webhook": "WebhookEventContext",
 	"core:core:queue:queue-paused": "ActionQueueEventContext",
 	"core:core:queue:queue-resumed": "ActionQueueEventContext",
 	"core:core:queue:queue-became-idle": "ActionQueueEventContext",
@@ -2270,6 +2548,9 @@ export const triggerMap = {
 	"twitch:twitch:charity:charity-donation": "CharityContext",
 	"twitch:twitch:ads:ad-break-begin": "AdBreakContext",
 	"twitch:twitch:shoutouts:shoutout-received": "ShoutoutReceivedContext",
+	"voice:voice:voice-command": "VoiceCommandContext",
+	"voice:voice:voice-intent": "VoiceIntentContext",
+	"voice:voice:speech-recognized": "SpeechRecognizedContext",
 	"websocket:websocket:message-received": "WsMessageContext",
 	"websocket:websocket:connected": "WsConnectionStateContext",
 	"websocket:websocket:disconnected": "WsConnectionStateContext",

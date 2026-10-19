@@ -17,6 +17,9 @@
 		"check": "tsc --noEmit",
 		"dev": "vite build --config vite.build.config.js --watch"
 	},
+	"dependencies": {
+		"@stream-kit/core": "workspace:*"
+	},
 	"devDependencies": {
 		"@iconify/svelte": "^5.2.2",
 		"@stream-kit/app": "workspace:*",

@@ -1,5 +1,5 @@
 export { HotkeyManager } from './hotkey-manager';
-export type { HotkeyEventContext } from './types';
+export type { HotkeyEventContext, HotkeyRegisterOptions } from './types';
 export {
 	formatShortcutFromKeyboardEvent,
 	formatShortcutLabel,

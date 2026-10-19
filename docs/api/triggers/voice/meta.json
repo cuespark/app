@@ -1,0 +1,9 @@
+{
+  "title": "Voice",
+  "pages": [
+    "index",
+    "speech-recognized",
+    "voice-command",
+    "voice-intent"
+  ]
+}

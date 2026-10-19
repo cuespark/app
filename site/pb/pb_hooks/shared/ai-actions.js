@@ -2,20 +2,14 @@
 
 /**
  * Prompt, output schema and request builder for the AI action generator route
- * (`ai_actions.pb.js`). Handlers run in isolated runtimes, so they must
- * `require()` this module.
+ * (`ai_actions.pb.js`). Credits and the Anthropic call live in `ai-core.js`.
+ * Handlers run in isolated runtimes, so they must `require()` this module.
  */
-
-const DEFAULT_MODEL = 'claude-opus-5-5';
-const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
-const ANTHROPIC_VERSION = '2023-06-01';
-const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 
 const MAX_PROMPT_CHARS = 2000;
 const MAX_CATALOG_CHARS = 400000;
 const MAX_ATTEMPT_CHARS = 60000;
 const MAX_ERRORS = 50;
-const DAILY_LIMIT = 50;
 
 const SYSTEM_PROMPT = `You build automations ("actions") for Stream Kit, a desktop streaming toolkit.
 The user describes an automation in natural language (often Dutch or English). You return one action as JSON matching the output schema.
@@ -203,29 +197,7 @@ function buildRequest(model, input) {
 	};
 }
 
-/** Last text block of a Messages API response, or `null`. */
-function responseText(json) {
-	const content = json && Array.isArray(json.content) ? json.content : [];
-	for (let i = content.length - 1; i >= 0; i--) {
-		if (content[i] && content[i].type === 'text' && typeof content[i].text === 'string') {
-			return content[i].text;
-		}
-	}
-	return null;
-}
-
-function usageDay(nowMs) {
-	return new Date(nowMs || Date.now()).toISOString().slice(0, 10);
-}
-
 module.exports = {
-	DEFAULT_MODEL,
-	ANTHROPIC_URL,
-	ANTHROPIC_VERSION,
-	FALLBACK_BETA,
-	DAILY_LIMIT,
 	parseRequestBody,
-	buildRequest,
-	responseText,
-	usageDay
+	buildRequest
 };

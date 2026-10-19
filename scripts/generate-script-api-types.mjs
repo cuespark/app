@@ -73,6 +73,8 @@ type ProcessEventContext = {
 	processId?: number;
 };
 
+type WebhookResponse = { status?: number; headers?: Record<string, string>; body?: string };
+
 type AppLifecycleEvent = 'started' | 'exit';
 
 type AppLifecycleContext = {
@@ -540,6 +542,8 @@ function buildTriggerDataDts() {
 		path.join(pluginsDir, 'obs/src/contexts.ts'),
 		path.join(pluginsDir, 'core/src/contexts.ts'),
 		path.join(pluginsDir, 'websocket/src/contexts.ts'),
+		path.join(pluginsDir, 'ai-actions/src/contexts.ts'),
+		path.join(pluginsDir, 'voice/src/contexts.ts'),
 		appOverlayContexts
 	];
 
@@ -742,7 +746,76 @@ const PLUGIN_APP_API_STUBS = [
 		'ActionQueueStats',
 		'{ pending: number; active: number; paused: boolean; pendingActions: QueuedActionEntry[]; activeActions: QueuedActionEntry[] }'
 	],
-	['HotkeyEventContext', '{ shortcut: string; modifiers: string[]; key: string }'],
+	[
+		'HotkeyEventContext',
+		"{ shortcut: string; modifiers: string[]; key: string; state?: 'pressed' | 'released' }"
+	],
+	['HotkeyRegisterOptions', '{ onRelease?: (context: HotkeyEventContext) => void }'],
+	[
+		'SpeechStatus',
+		"{ state: 'stopped' | 'starting' | 'running' | 'error'; continuous: boolean; pushToTalk: boolean; modelId: string | null; deviceName: string | null; error: string | null; warning: 'mic-silent' | 'device-fallback' | 'server-restarted' | null }"
+	],
+	[
+		'SpeechRuntimeInfo',
+		'{ installed: boolean; version: string; missingDependencies: string[]; vcRedistUrl: string }'
+	],
+	[
+		'SpeechModelInfo',
+		'{ id: string; label: string; file: string; sizeBytes: number; tier: string; recommended: boolean; installed: boolean }'
+	],
+	['SpeechInputDevice', '{ id: string; name: string; isDefault: boolean }'],
+	[
+		'SpeechConfig',
+		"{ modelId: string; deviceId?: string | null; language?: string; threads?: number; vadSensitivity?: 'low' | 'medium' | 'high'; silenceMs?: number; maxUtteranceMs?: number; partials?: boolean; prompt?: string; pushToTalkPrompt?: string }"
+	],
+	[
+		'SpeechTranscript',
+		"{ id: string; text: string; final: boolean; source: 'continuous' | 'push-to-talk'; startedAt: number; durationMs: number; inferenceMs: number; language: string | null; confidence: number | null }"
+	],
+	['SpeechLevel', '{ level: number; peak: number; speaking: boolean }'],
+	[
+		'SpeechDownloadProgress',
+		"{ downloadId: string; phase: 'downloading' | 'verifying' | 'extracting' | 'done' | 'cancelled' | 'error'; receivedBytes: number; totalBytes: number; error: string | null }"
+	],
+	[
+		'SpeechDownloadOptions',
+		'{ onProgress?: (progress: SpeechDownloadProgress) => void; signal?: AbortSignal }'
+	],
+	[
+		'HttpRequestOptions',
+		'{ method?: string; url: string; headers?: Record<string, string>; body?: string; timeoutMs?: number }'
+	],
+	[
+		'HttpResponse',
+		'{ status: number; headers: Record<string, string>; body: string; truncated: boolean }'
+	],
+	[
+		'WebhookRequest',
+		'{ method: string; path: string; query: Record<string, string>; headers: Record<string, string>; body: string; remoteAddr: string; timestamp: number; respond(response: WebhookResponse): void }'
+	],
+	['WebhookListenerResult', '{ timeoutMs: number } | void'],
+	['WebhookListener', '(request: WebhookRequest) => WebhookListenerResult'],
+	['WebhookRegisterOptions', '{ secret?: string }'],
+	[
+		'AiUsage',
+		'{ used: number; limit: number; remaining: number; resetsAt: string }'
+	],
+	[
+		'AiGenerateTextOptions',
+		"{ prompt: string; instructions?: string; length?: 'short' | 'medium'; signal?: AbortSignal }"
+	],
+	['AiGenerateTextResult', '{ text: string; usage: AiUsage }'],
+	['AiClassifyLabel', '{ key: string; description?: string }'],
+	[
+		'AiClassifyOptions',
+		'{ text: string; labels: AiClassifyLabel[]; instructions?: string; signal?: AbortSignal }'
+	],
+	['AiClassifyResult', '{ label: string | null; confidence: number; usage: AiUsage }'],
+	[
+		'AiTranslateOptions',
+		'{ text: string; targetLanguage: string; sourceLanguage?: string; signal?: AbortSignal }'
+	],
+	['AiTranslateResult', '{ text: string; usage: AiUsage }'],
 	[
 		'ToolbarMetaItem',
 		'{ icon?: string; label: string }'

@@ -1,0 +1,40 @@
+---
+title: "Webhook"
+description: "Core trigger: core:core:http:webhook"
+---
+
+# Webhook
+
+| | |
+| --- | --- |
+| **Trigger ID** | `core:core:http:webhook` |
+| **Plugin** | Core |
+| **Category** | HTTP |
+
+## Variables
+
+Copy variables into handler fields using `{variableName}` syntax.
+
+<VariablesTable variables={[
+  { name: "webhookId", type: "string", description: "Webhook Id (string).", example: "testwebhook0001" },
+  { name: "webhookName", type: "string", description: "Webhook Name (string).", example: "Next scene" },
+  { name: "webhookMethod", type: "string", description: "Webhook Method (string).", example: "POST" },
+  { name: "webhookPath", type: "string", description: "Webhook Path (string).", example: "scene/next" },
+  { name: "webhookQuery", type: "string", description: "Webhook Query (Record<string, string>)." },
+  { name: "webhookHeaders", type: "string", description: "Webhook Headers (Record<string, string>)." },
+  { name: "webhookBody", type: "string", description: "Webhook Body (string).", example: "object" },
+  { name: "webhookRemoteAddress", type: "string", description: "Webhook Remote Address (string).", example: "127.0.0.1" }
+]} />
+
+## Conditions
+
+| Condition | Description |
+| --- | --- |
+| webhook Select | Filter on **webhook Select**. Configure in the trigger condition editor. |
+| webhook Method | Filter on **webhook Method**. Configure in the trigger condition editor. |
+| webhook Json Field | Filter on **webhook Json Field**. Configure in the trigger condition editor. |
+
+## Related
+
+- [Core plugin](/docs/plugins/core)
+- [Triggers guide](/docs/guide/triggers)

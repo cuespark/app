@@ -45,6 +45,8 @@ type ProcessEventContext = {
 	processId?: number;
 };
 
+type WebhookResponse = { status?: number; headers?: Record<string, string>; body?: string };
+
 type AppLifecycleEvent = 'started' | 'exit';
 
 type AppLifecycleContext = {
@@ -527,6 +529,18 @@ type ScheduleEventContext = {
 	repeat?: ScheduleRepeat;
 	weekday?: string;
 };
+type WebhookEventContext = {
+	webhookId: string;
+	webhookName: string;
+	webhookMethod: string;
+	webhookPath: string;
+	webhookQuery: Record<string, string>;
+	webhookHeaders: Record<string, string>;
+	webhookBody: string;
+	webhookRemoteAddress: string;
+	/** Answers the waiting caller; used by the Respond to webhook handler. Not a variable. */
+	respond: (response: WebhookResponse) => void;
+};
 type WsMessageContext = {
 	connectionId: string;
 	connectionName: string;
@@ -544,6 +558,53 @@ type WsConnectionStateContext = {
 	/** Logical connections that share the same pooled socket. */
 	affectedConnectionIds?: string[];
 };
+type ChatIntentContext = {
+	source: 'twitch' | 'youtube';
+	user: string;
+	userId: string;
+	message: string;
+	role: string;
+	channel?: string;
+	broadcasterId?: string;
+	messageId?: string;
+	liveChatId?: string;
+	channelId?: string;
+	/** The intent text configured on the trigger that matched. */
+	intent: string;
+	/** How sure the AI is that the message matches the intent, from 0 to 1. */
+	confidence: number;
+};
+type VoiceCommandContext = {
+	/** The command, without the wake word. */
+	text: string;
+	/** Everything that was recognized, including the wake word. */
+	transcript: string;
+	/** How the command was given. */
+	source: 'push-to-talk' | 'wake-word';
+	/** The configured phrase that matched. */
+	phrase: string;
+	/** Detected language (ISO 639-1) when known. */
+	language: string;
+	utteranceId: string;
+};
+type VoiceIntentContext = {
+	text: string;
+	transcript: string;
+	source: 'push-to-talk' | 'wake-word';
+	language: string;
+	utteranceId: string;
+	/** The intent text configured on the trigger that matched. */
+	intent: string;
+	/** How sure the AI is that the command matches the intent, from 0 to 1. */
+	confidence: number;
+};
+type SpeechRecognizedContext = {
+	text: string;
+	source: 'continuous' | 'push-to-talk';
+	language: string;
+	utteranceId: string;
+	durationMs: number;
+};
 type OverlayMessageContext = {
 	overlayId: string;
 	event: string;
@@ -553,4 +614,4 @@ type OverlayMessageContext = {
 	timestamp: number;
 };
 
-type TriggerDataUnion = ProcessEventContext | AppLifecycleContext | TwitchBaseContext | ChatMessageContext | WhisperContext | CheerContext | RedemptionContext | CommandContext | HypeChatContext | SubContext | GiftSubContext | CommunitySubContext | RaidContext | ModerationContext | UserJoinPartContext | StreamContext | FollowContext | ChannelUpdateContext | PointsRedemptionContext | HypeTrainContext | PollContext | PredictionContext | EventSubModerationContext | GoalContext | CharityContext | AdBreakContext | ShoutoutReceivedContext | TwitchContext | YouTubeBaseContext | SuperChatContext | SuperStickerContext | NewMemberContext | MemberMilestoneContext | MembershipGiftContext | GiftMembershipReceivedContext | GiftContext | MessageDeletedContext | SponsorsOnlyContext | ChatEndedContext | YouTubeContext | SceneChangedContext | OutputStateContext | RecordFileChangedContext | TransitionContext | InputStateContext | MediaContext | MediaActionContext | FilterContext | ReplayBufferContext | VirtualCamContext | StudioModeContext | ObsContext | ScheduleEventContext | WsMessageContext | WsConnectionStateContext | OverlayMessageContext;
+type TriggerDataUnion = ProcessEventContext | AppLifecycleContext | TwitchBaseContext | ChatMessageContext | WhisperContext | CheerContext | RedemptionContext | CommandContext | HypeChatContext | SubContext | GiftSubContext | CommunitySubContext | RaidContext | ModerationContext | UserJoinPartContext | StreamContext | FollowContext | ChannelUpdateContext | PointsRedemptionContext | HypeTrainContext | PollContext | PredictionContext | EventSubModerationContext | GoalContext | CharityContext | AdBreakContext | ShoutoutReceivedContext | TwitchContext | YouTubeBaseContext | SuperChatContext | SuperStickerContext | NewMemberContext | MemberMilestoneContext | MembershipGiftContext | GiftMembershipReceivedContext | GiftContext | MessageDeletedContext | SponsorsOnlyContext | ChatEndedContext | YouTubeContext | SceneChangedContext | OutputStateContext | RecordFileChangedContext | TransitionContext | InputStateContext | MediaContext | MediaActionContext | FilterContext | ReplayBufferContext | VirtualCamContext | StudioModeContext | ObsContext | ScheduleEventContext | WebhookEventContext | WsMessageContext | WsConnectionStateContext | ChatIntentContext | VoiceCommandContext | VoiceIntentContext | SpeechRecognizedContext | OverlayMessageContext;

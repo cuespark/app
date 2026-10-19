@@ -73,3 +73,48 @@ export function generateApiServerToken(): string {
 	crypto.getRandomValues(bytes);
 	return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
+
+/** Inbound webhook as emitted by the Rust API server (`api-server-webhook`). */
+export type ApiWebhookIncoming = {
+	requestId: string;
+	method: string;
+	path: string;
+	query: Record<string, string>;
+	headers: Record<string, string>;
+	body: string;
+	remoteAddr: string;
+	timestamp: number;
+};
+
+export type WebhookResponse = {
+	/** HTTP status code. Defaults to 200. */
+	status?: number;
+	headers?: Record<string, string>;
+	body?: string;
+};
+
+export type WebhookRequest = Omit<ApiWebhookIncoming, 'requestId'> & {
+	/** Answer the caller. Only the first response across all listeners is sent. */
+	respond(response: WebhookResponse): void;
+};
+
+/**
+ * Return `{ timeoutMs }` to keep the caller waiting until {@link WebhookRequest.respond} is called.
+ * Return nothing to let the server answer `202 Accepted` right away.
+ */
+export type WebhookListenerResult = { timeoutMs: number } | void;
+
+export type WebhookListener = (request: WebhookRequest) => WebhookListenerResult;
+
+export type WebhookRegisterOptions = {
+	/**
+	 * Secret callers must send (`Authorization: Bearer`, `X-Webhook-Secret` or `?secret=`).
+	 * Without one, callers authenticate with the API server token.
+	 */
+	secret?: string;
+};
+
+/** Lowercase, without leading/trailing slashes, so `/Foo/bar/` and `foo/bar` match. */
+export function normalizeWebhookPath(path: string): string {
+	return path.trim().replace(/^\/+|\/+$/g, '').toLowerCase();
+}

@@ -19,6 +19,7 @@ export const PLUGIN_HOST_UI_SUBPATHS = [
 	"log-viewer",
 	"logo",
 	"nav",
+	"pagination",
 	"popover",
 	"scroll-area",
 	"toggle-group",

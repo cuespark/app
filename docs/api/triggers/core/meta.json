@@ -11,6 +11,8 @@
     "---Core---",
     "cron",
     "scheduled",
+    "---HTTP---",
+    "http-webhook",
     "---Input---",
     "input-hotkey",
     "---Processes---",

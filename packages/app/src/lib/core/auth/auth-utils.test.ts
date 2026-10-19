@@ -30,7 +30,7 @@ describe('toPublicSubscription', () => {
 				maxFileBytes: 10,
 				maxStorageBytes: 100
 			}),
-			{ key: 'pro', name: 'Pro', maxFileBytes: 10, maxStorageBytes: 100 }
+			{ key: 'pro', name: 'Pro', maxFileBytes: 10, maxStorageBytes: 100, aiEnabled: true }
 		);
 	});
 
@@ -54,7 +54,7 @@ describe('toPublicSubscriptionFromMembership', () => {
 				status: 'active',
 				expand: { subscription: plan }
 			}),
-			{ key: 'pro', name: 'Pro', maxFileBytes: 10, maxStorageBytes: 100 }
+			{ key: 'pro', name: 'Pro', maxFileBytes: 10, maxStorageBytes: 100, aiEnabled: true }
 		);
 	});
 

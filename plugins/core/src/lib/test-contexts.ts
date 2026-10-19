@@ -1,6 +1,6 @@
 import type { AppLifecycleContext, AppLifecycleEvent, ProcessEventContext } from '../contexts';
 import type { ActionQueueEvent, ActionQueueEventContext, HotkeyEventContext } from '@stream-kit/plugin';
-import type { ScheduleEventContext } from '../contexts';
+import type { ScheduleEventContext, WebhookEventContext } from '../contexts';
 
 export function createTestAppLifecycleContext(
 	event: AppLifecycleEvent = 'started'
@@ -71,5 +71,19 @@ export function createTestScheduleEventContext(
 		date: '2026-06-11',
 		time: '09:00',
 		repeat: 'daily'
+	};
+}
+
+export function createTestWebhookContext(): WebhookEventContext {
+	return {
+		webhookId: 'testwebhook0001',
+		webhookName: 'Next scene',
+		webhookMethod: 'POST',
+		webhookPath: 'scene/next',
+		webhookQuery: { source: 'test' },
+		webhookHeaders: { 'content-type': 'application/json' },
+		webhookBody: '{"scene":"Gameplay"}',
+		webhookRemoteAddress: '127.0.0.1',
+		respond: () => undefined
 	};
 }

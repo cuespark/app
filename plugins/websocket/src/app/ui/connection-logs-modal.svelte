@@ -149,15 +149,7 @@
 </script>
 
 <div class="grid h-[calc(100dvh-18rem)] min-h-72 grid-rows-[auto_auto_minmax(0,1fr)] gap-4">
-	<!-- Header -->
-	<div class="flex items-center justify-between gap-3 border-b border-rule pb-2">
-		<div class="min-w-0 flex-1">
-			<h3 class="truncate text-base font-semibold text-dark-50">
-				{connection.name || t('WebSocket Logs')}
-			</h3>
-			<p class="mt-0.5 truncate font-mono text-xs text-dark-400">{connection.url}</p>
-		</div>
-	</div>
+	<p class="truncate font-mono text-[11px] text-dark-400">{connection.url}</p>
 
 	<!-- Toolbar -->
 	<div class="flex flex-col gap-3">
@@ -189,14 +181,14 @@
 	<!-- Scrollable Logs Content -->
 	<ScrollArea
 		orientation="vertical"
-		class="h-full min-h-0 overflow-hidden rounded-none border border-rule bg-dark-900 font-mono text-sm leading-normal"
+		class="h-full min-h-0 overflow-hidden rounded-xl border border-rule bg-dark-900 font-mono text-sm leading-normal"
 		viewportClasses="h-full"
 	>
 		{#if logs.length === 0}
 			<div
 				class="flex h-full min-h-64 flex-col items-center justify-center px-4 py-12 text-center"
 			>
-				<div class="mb-3 border border-rule bg-dark-800 p-3 text-dark-500">
+				<div class="mb-3 rounded-md border border-rule p-3 text-dark-500">
 					<Icon icon="ri:bubble-chart-line" class="size-8 animate-pulse" />
 				</div>
 				<h4 class="font-sans text-sm font-semibold text-dark-200">
@@ -210,7 +202,7 @@
 			<div
 				class="flex h-full min-h-64 flex-col items-center justify-center px-4 py-12 text-center"
 			>
-				<div class="mb-3 border border-rule bg-dark-800 p-3 text-dark-500">
+				<div class="mb-3 rounded-md border border-rule p-3 text-dark-500">
 					<Icon icon="ri:search-eye-line" class="size-8" />
 				</div>
 				<h4 class="font-sans text-sm font-semibold text-dark-200">
@@ -307,7 +299,7 @@
 								</summary>
 								{#if expandedIds.has(entry.id)}
 									<pre
-										class="m-0 mt-1.5 overflow-x-auto rounded-none border border-rule bg-dark-950/40 p-2.5 font-mono text-xs text-dark-200"><code
+										class="m-0 mt-1.5 overflow-x-auto rounded-md border border-rule bg-dark-950/40 p-2.5 font-mono text-xs text-dark-200"><code
 											>{formatted.getPretty()}</code
 										></pre>
 								{/if}

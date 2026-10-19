@@ -1,9 +1,12 @@
 import type { Plugin, PluginCustomViewProps, PluginPageDefinition } from '@stream-kit/plugin';
 import type { Component } from 'svelte';
 
+import type { BotChatMessage } from './lib/plugin-api';
+
 import { Commands } from './commands/app/lib/commands.svelte';
 import CommandsPage from './commands/app/ui/commands-page.svelte';
 import { createChatRuntime } from './lib/chat-runtime';
+import { subscribeBotChatMessages } from './lib/chat-message-hub';
 import { botSettings, commands, moderation, roles, timers } from './lib/instances';
 import { TimerScheduler } from './lib/timer-scheduler';
 import { ModerationRules } from './moderation/app/lib/moderation-rules.svelte';
@@ -23,7 +26,7 @@ import CommandsWidget from './widgets/commands-widget.svelte';
 import { createChatMessageTrigger } from './trigger/chat-message';
 import { createModerationRuleTrigger } from './trigger/moderation-rule';
 
-export type { BotPluginRegistrationApi } from './lib/plugin-api';
+export type { BotChatMessage, BotPluginRegistrationApi } from './lib/plugin-api';
 export { Commands } from './commands/app/lib/commands.svelte';
 export { Roles } from './roles/app/lib/roles.svelte';
 export { Timers } from './timers/app/lib/timers.svelte';
@@ -142,7 +145,16 @@ export function botPlugin(
 			timers: timersService,
 			moderation: moderationService,
 			roles: rolesService,
-			settings
+			settings,
+			subscribeChatMessages: (
+				filter: (message: BotChatMessage) => boolean,
+				handler: (message: BotChatMessage) => void
+			) =>
+				subscribeBotChatMessages(app, (message) => {
+					if (filter(message)) {
+						handler(message);
+					}
+				})
 		},
 		customViews: {
 			overview: overviewPageComponent,

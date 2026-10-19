@@ -10,6 +10,7 @@
 		"plugins/stream-deck",
 		"plugins/tts",
 		"plugins/twitch",
+		"plugins/voice",
 		"plugins/websocket",
 		"plugins/youtube"
 	]

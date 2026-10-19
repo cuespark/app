@@ -1,31 +1,40 @@
+import type { HotkeyEventContext, HotkeyRegisterOptions } from './types';
+
 import {
 	isRegistered as isShortcutRegistered,
 	register as registerGlobalShortcut,
 	unregister as unregisterGlobalShortcut
 } from '@tauri-apps/plugin-global-shortcut';
 
-import { getApp } from '../registry';
 import { translate } from '#lib/i18n.js';
 
+import { getApp } from '../registry';
 import { formatShortcutLabel, normalizeShortcut, parseShortcut } from './shortcut';
-import type { HotkeyEventContext } from './types';
 
-export type { HotkeyEventContext } from './types';
+export type { HotkeyEventContext, HotkeyRegisterOptions } from './types';
 
 type HotkeyHandler = (context: HotkeyEventContext) => void;
 
-type ShortcutEntry = {
-	handlers: Set<HotkeyHandler>;
-	registered: boolean;
+type HotkeyListener = {
+	onPress: HotkeyHandler;
+	onRelease?: HotkeyHandler;
 };
 
-function buildContext(shortcut: string): HotkeyEventContext {
+type ShortcutEntry = {
+	listeners: Set<HotkeyListener>;
+	registered: boolean;
+	/** Between the first `Pressed` and `Released`, so held keys don't re-trigger release listeners. */
+	pressed: boolean;
+};
+
+function buildContext(shortcut: string, state: 'pressed' | 'released'): HotkeyEventContext {
 	const { modifiers, key } = parseShortcut(shortcut);
 
 	return {
 		shortcut,
 		modifiers,
-		key
+		key,
+		state
 	};
 }
 
@@ -39,7 +48,15 @@ export class HotkeyManager {
 	/** Serializes register/unregister per shortcut so activate↔deactivate races cannot fight Tauri. */
 	private readonly chains = new Map<string, Promise<unknown>>();
 
-	register(shortcut: string, handler: HotkeyHandler): () => void {
+	/**
+	 * Calls `handler` when the shortcut is pressed. With `onRelease`, the press fires once per
+	 * hold and `onRelease` fires when the key is let go (push-to-talk).
+	 */
+	register(
+		shortcut: string,
+		handler: HotkeyHandler,
+		options: HotkeyRegisterOptions = {}
+	): () => void {
 		const normalized = normalizeShortcut(shortcut);
 
 		if (!normalized) {
@@ -49,11 +66,12 @@ export class HotkeyManager {
 		let entry = this.registry.get(normalized);
 
 		if (!entry) {
-			entry = { handlers: new Set(), registered: false };
+			entry = { listeners: new Set(), registered: false, pressed: false };
 			this.registry.set(normalized, entry);
 		}
 
-		entry.handlers.add(handler);
+		const listener: HotkeyListener = { onPress: handler, onRelease: options.onRelease };
+		entry.listeners.add(listener);
 		void this.enqueue(normalized, () => this.syncRegistration(normalized, entry));
 
 		return () => {
@@ -63,7 +81,7 @@ export class HotkeyManager {
 				return;
 			}
 
-			current.handlers.delete(handler);
+			current.listeners.delete(listener);
 			void this.enqueue(normalized, () => this.syncRegistration(normalized, current));
 		};
 	}
@@ -92,11 +110,14 @@ export class HotkeyManager {
 
 		const entry = this.registry.get(normalized);
 
-		if (!entry || entry.handlers.size === 0) {
+		if (!entry || entry.listeners.size === 0) {
 			return false;
 		}
 
-		this.emitHandlers(normalized, entry);
+		const context = buildContext(normalized, 'pressed');
+		for (const listener of entry.listeners) {
+			listener.onPress(context);
+		}
 		return true;
 	}
 
@@ -114,16 +135,34 @@ export class HotkeyManager {
 		return next;
 	}
 
-	private emitHandlers(shortcut: string, entry: ShortcutEntry): void {
-		const context = buildContext(shortcut);
+	private emitPressed(shortcut: string, entry: ShortcutEntry): void {
+		const repeat = entry.pressed;
+		entry.pressed = true;
+		const context = buildContext(shortcut, 'pressed');
 
-		for (const handler of entry.handlers) {
-			handler(context);
+		for (const listener of entry.listeners) {
+			// Key repeat while held: press-only listeners keep their old behaviour.
+			if (repeat && listener.onRelease) {
+				continue;
+			}
+			listener.onPress(context);
+		}
+	}
+
+	private emitReleased(shortcut: string, entry: ShortcutEntry): void {
+		if (!entry.pressed) {
+			return;
+		}
+		entry.pressed = false;
+		const context = buildContext(shortcut, 'released');
+
+		for (const listener of entry.listeners) {
+			listener.onRelease?.(context);
 		}
 	}
 
 	private async syncRegistration(shortcut: string, entry: ShortcutEntry): Promise<void> {
-		if (entry.handlers.size > 0) {
+		if (entry.listeners.size > 0) {
 			if (entry.registered) {
 				return;
 			}
@@ -141,7 +180,7 @@ export class HotkeyManager {
 
 		await this.unregisterWithTauri(shortcut, entry);
 
-		if (entry.handlers.size === 0 && this.registry.get(shortcut) === entry) {
+		if (entry.listeners.size === 0 && this.registry.get(shortcut) === entry) {
 			this.registry.delete(shortcut);
 		}
 	}
@@ -169,11 +208,11 @@ export class HotkeyManager {
 
 	private async bindShortcut(shortcut: string, entry: ShortcutEntry): Promise<void> {
 		await registerGlobalShortcut(shortcut, (event) => {
-			if (event.state !== 'Pressed') {
-				return;
+			if (event.state === 'Pressed') {
+				this.emitPressed(shortcut, entry);
+			} else {
+				this.emitReleased(shortcut, entry);
 			}
-
-			this.emitHandlers(shortcut, entry);
 		});
 	}
 

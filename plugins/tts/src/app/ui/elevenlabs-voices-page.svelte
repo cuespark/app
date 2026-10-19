@@ -13,6 +13,7 @@
 	import { CopyButton } from '@stream-kit/ui/copy-button';
 	import { EmptyState } from '@stream-kit/ui/empty-state';
 	import { InputText } from '@stream-kit/ui/input';
+	import { Pagination, Paginator } from '@stream-kit/ui/pagination';
 	import { ToggleGroup } from '@stream-kit/ui/toggle-group';
 
 	import {
@@ -28,6 +29,8 @@
 	type VoiceFilter = 'all' | 'mine';
 
 	const SETTINGS_PATH = '/plugins/tts';
+	/** Accounts can have thousands of voices; rendering them all at once makes the page sluggish. */
+	const PAGE_SIZE = 50;
 
 	let { app }: PluginCustomViewProps = $props();
 
@@ -37,6 +40,7 @@
 
 	let search = $state('');
 	let filter = $state<VoiceFilter>('all');
+	let listElement = $state<HTMLElement>();
 
 	const visibleVoices = $derived.by(() => {
 		const query = search.trim().toLowerCase();
@@ -61,6 +65,8 @@
 				.some((value) => String(value).toLowerCase().includes(query));
 		});
 	});
+
+	const pages = new Paginator(() => visibleVoices, { pageSize: PAGE_SIZE });
 
 	function voiceDetails(voice: ElevenLabsVoice): string {
 		const labels = voice.labels ?? {};
@@ -115,8 +121,10 @@
 						prependIcon="ri:search-line"
 						placeholder={t('Search by name, language, or id')}
 						value={search}
-						oninput={(event: Event & { currentTarget: HTMLInputElement }) =>
-							(search = event.currentTarget.value)}
+						oninput={(event: Event & { currentTarget: HTMLInputElement }) => {
+							search = event.currentTarget.value;
+							pages.reset();
+						}}
 					/>
 				</div>
 				<ToggleGroup
@@ -125,7 +133,13 @@
 						{ value: 'all', label: t('All voices') },
 						{ value: 'mine', label: t('My voices') }
 					]}
-					bind:value={filter}
+					bind:value={
+						() => filter,
+						(next) => {
+							filter = next;
+							pages.reset();
+						}
+					}
 				/>
 			</div>
 			<div class="flex items-center gap-2">
@@ -236,8 +250,11 @@
 				onAction={filter === 'mine' ? () => library.openClone() : undefined}
 			/>
 		{:else}
-			<ul class="grid overflow-hidden rounded-xl border border-rule">
-				{#each visibleVoices as voice (voice.id)}
+			<ul
+				bind:this={listElement}
+				class="grid scroll-mt-6 overflow-hidden rounded-xl border border-rule"
+			>
+				{#each pages.items as voice (voice.id)}
 					{@const previewing = library.previewingId === voice.id}
 					{@const details = voiceDetails(voice)}
 					<li
@@ -336,6 +353,21 @@
 					</li>
 				{/each}
 			</ul>
+			<Pagination
+				bind:page={pages.page}
+				pageCount={pages.pageCount}
+				summary={t('{from}–{to} of {total} voices', {
+					from: pages.start + 1,
+					to: pages.end,
+					total: pages.total
+				})}
+				label={t('Voice list pages')}
+				previousLabel={t('Previous page')}
+				nextLabel={t('Next page')}
+				pageLabel={(page) => t('Page {page}', { page })}
+				onPageChange={() =>
+					listElement?.scrollIntoView({ block: 'start', behavior: 'smooth' })}
+			/>
 		{/if}
 	{/if}
 </Container>

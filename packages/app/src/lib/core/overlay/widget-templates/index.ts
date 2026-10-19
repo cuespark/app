@@ -1,6 +1,7 @@
 import type { OverlayWidgetId, OverlayWidgetTemplate } from './types';
 
 import { alertsWidget } from './alerts';
+import { captionsWidget } from './captions';
 import { chatboxWidget } from './chatbox';
 import { counterWidget } from './counter';
 import { goalWidget } from './goal';
@@ -15,7 +16,8 @@ export const OVERLAY_WIDGET_TEMPLATES: OverlayWidgetTemplate[] = [
 	timerWidget,
 	counterWidget,
 	goalWidget,
-	leaderboardWidget
+	leaderboardWidget,
+	captionsWidget
 ];
 
 export function getOverlayWidgetTemplate(id: OverlayWidgetId): OverlayWidgetTemplate {

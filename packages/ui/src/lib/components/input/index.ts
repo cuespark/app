@@ -45,3 +45,4 @@ export {
 export type { CronPreset } from './cron-expression';
 export { DEFAULT_CRON_PRESETS } from './cron-expression';
 export type { KeyValueEntry } from './input-key-value-list.svelte';
+export type { InputTextAction } from './input-text-action';

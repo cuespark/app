@@ -3,7 +3,9 @@ mod api_server;
 mod audio;
 mod db_batch;
 mod dev;
+mod downloads;
 mod editor;
+mod http_client;
 mod local_tts;
 mod media;
 mod network;
@@ -12,6 +14,7 @@ mod plugins;
 mod process_watcher;
 mod run_program;
 mod scripts;
+mod speech;
 mod updater;
 
 use tauri::Manager;
@@ -82,12 +85,28 @@ pub fn run() {
             stop_audio,
             media::get_media_file_duration_ms,
             network::is_tcp_port_reachable,
+            http_client::http_request,
             local_tts::list_local_tts_voices,
             local_tts::get_local_tts_runtime_info,
             local_tts::download_local_tts_runtime,
             local_tts::download_local_tts_voice,
             local_tts::delete_local_tts_voice,
             local_tts::synthesize_local_speech,
+            speech::speech_get_runtime_info,
+            speech::speech_list_models,
+            speech::speech_list_input_devices,
+            speech::speech_download_runtime,
+            speech::speech_download_model,
+            speech::speech_cancel_download,
+            speech::speech_delete_model,
+            speech::speech_configure,
+            speech::speech_start,
+            speech::speech_stop,
+            speech::speech_set_continuous,
+            speech::speech_ptt_begin,
+            speech::speech_ptt_end,
+            speech::speech_set_level_events,
+            speech::speech_get_status,
             dev::watch_plugin_entry,
             dev::unwatch_plugin_entry,
             dev::open_devtools_if_needed,
@@ -116,6 +135,8 @@ pub fn run() {
             api_server::commands::api_server_status,
             api_server::commands::api_server_send,
             api_server::commands::api_server_broadcast,
+            api_server::commands::api_server_webhook_respond,
+            api_server::commands::api_server_set_webhooks,
             scripts::script_get_project_dir,
             scripts::script_get_scripts_dir,
             editor::resolve_editor_commands,
@@ -138,6 +159,8 @@ pub fn run() {
             app.manage(process_watcher::ProcessWatcherState::new());
             app.manage(overlay_server::OverlayServerState::new());
             app.manage(api_server::ApiServerState::new());
+            app.manage(downloads::DownloadRegistry::default());
+            app.manage(speech::SpeechState::new());
 
             #[cfg(debug_assertions)]
             if let Some(window) = app.get_webview_window("main") {
@@ -146,6 +169,11 @@ pub fn run() {
 
             Ok(())
         })
-        .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+        .build(tauri::generate_context!())
+        .expect("error while building tauri application")
+        .run(|app, event| {
+            if let tauri::RunEvent::Exit = event {
+                speech::shutdown(app);
+            }
+        });
 }

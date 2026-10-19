@@ -13,6 +13,7 @@ import { loadApiServerSettings, saveApiServerSettings } from './settings-store';
 import {
 	createDefaultApiServerSettings,
 	generateApiServerToken,
+	normalizeWebhookPath,
 	type ApiClientLifecycleEvent,
 	type ApiEventFrame,
 	type ApiIncomingRequest,
@@ -20,8 +21,22 @@ import {
 	type ApiRequestFrame,
 	type ApiResponseFrame,
 	type ApiServerSettings,
-	type ApiServerStatus
+	type ApiServerStatus,
+	type ApiWebhookIncoming,
+	type WebhookListener,
+	type WebhookRegisterOptions,
+	type WebhookResponse
 } from './types';
+
+/** Upper bound for listener timeouts; the Rust server gives up at 35 seconds. */
+const MAX_WEBHOOK_TIMEOUT_MS = 30_000;
+
+const JSON_HEADERS = { 'content-type': 'application/json' };
+
+type WebhookRegistration = {
+	listener: WebhookListener;
+	secret?: string;
+};
 
 const QUEUE_EVENTS: ActionQueueEvent[] = [
 	'paused',
@@ -70,6 +85,9 @@ export class ApiServerService {
 	private readonly subscriptions = new Map<string, Set<string>>();
 	private unlistenRequest: UnlistenFn | undefined;
 	private unlistenClient: UnlistenFn | undefined;
+	private unlistenWebhook: UnlistenFn | undefined;
+	private readonly webhooks = new Map<string, Set<WebhookRegistration>>();
+	private webhookSyncQueued = false;
 	private domainUnsubscribers: Array<() => void> = [];
 	private hasLoaded = false;
 	private builtinsRegistered = false;
@@ -140,6 +158,65 @@ export class ApiServerService {
 		this.router.unregisterByOwner(ownerPluginKey);
 	}
 
+	/**
+	 * Listen for HTTP requests on `/webhook/<path>`. Paths are matched case-insensitively and
+	 * without leading/trailing slashes. Returns an unsubscribe function.
+	 */
+	registerWebhook(
+		path: string,
+		listener: WebhookListener,
+		options: WebhookRegisterOptions = {}
+	): () => void {
+		const key = normalizeWebhookPath(path);
+		const registration: WebhookRegistration = {
+			listener,
+			secret: options.secret?.trim() || undefined
+		};
+		let registrations = this.webhooks.get(key);
+		if (!registrations) {
+			registrations = new Set();
+			this.webhooks.set(key, registrations);
+		}
+		registrations.add(registration);
+		this.queueWebhookRouteSync();
+
+		return () => {
+			registrations.delete(registration);
+			if (registrations.size === 0 && this.webhooks.get(key) === registrations) {
+				this.webhooks.delete(key);
+			}
+			this.queueWebhookRouteSync();
+		};
+	}
+
+	/** Full URL for a webhook path, or `null` while the server is stopped. */
+	getWebhookUrl(path: string): string | null {
+		if (!this.status.running || !this.status.baseUrl) {
+			return null;
+		}
+
+		return `${this.status.baseUrl}/webhook/${normalizeWebhookPath(path)}`;
+	}
+
+	/** Tells the Rust server which paths and secrets to accept; batched per tick. */
+	private queueWebhookRouteSync(): void {
+		if (this.webhookSyncQueued) {
+			return;
+		}
+		this.webhookSyncQueued = true;
+
+		queueMicrotask(() => {
+			this.webhookSyncQueued = false;
+			const routes = [...this.webhooks].flatMap(([path, registrations]) =>
+				[...registrations].map((registration) => ({ path, secret: registration.secret ?? null }))
+			);
+
+			void invoke('api_server_set_webhooks', { routes }).catch((error) => {
+				console.error('Failed to sync webhook routes', error);
+			});
+		});
+	}
+
 	async emit(event: string, payload?: unknown, clientIds?: string[]): Promise<void> {
 		const frame: ApiEventFrame = {
 			type: 'event',
@@ -190,6 +267,12 @@ export class ApiServerService {
 		if (!this.unlistenRequest) {
 			this.unlistenRequest = await listen<ApiIncomingRequest>('api-server-request', (event) => {
 				void this.handleIncoming(event.payload);
+			});
+		}
+
+		if (!this.unlistenWebhook) {
+			this.unlistenWebhook = await listen<ApiWebhookIncoming>('api-server-webhook', (event) => {
+				this.handleWebhook(event.payload);
 			});
 		}
 
@@ -308,6 +391,79 @@ export class ApiServerService {
 				}
 			});
 		}
+	}
+
+	/**
+	 * Hands the request to every listener on its path. Answers 404 without listeners, 202 when
+	 * no listener waits, otherwise the first `respond()` or 504 after the longest listener timeout.
+	 */
+	private handleWebhook(incoming: ApiWebhookIncoming): void {
+		const { requestId, ...request } = incoming;
+		const registrations = [...(this.webhooks.get(normalizeWebhookPath(request.path)) ?? [])];
+
+		if (registrations.length === 0) {
+			void this.sendWebhookResponse(requestId, {
+				status: 404,
+				headers: JSON_HEADERS,
+				body: JSON.stringify({ error: 'No webhook on this path.' })
+			});
+			return;
+		}
+
+		let answered = false;
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		const respond = (response: WebhookResponse): void => {
+			if (answered) {
+				return;
+			}
+			answered = true;
+			clearTimeout(timer);
+			void this.sendWebhookResponse(requestId, response);
+		};
+
+		let timeoutMs = 0;
+		for (const { listener } of registrations) {
+			try {
+				const result = listener({ ...request, respond });
+				if (result) {
+					timeoutMs = Math.max(timeoutMs, result.timeoutMs);
+				}
+			} catch (error) {
+				console.error('Webhook listener failed', error);
+			}
+		}
+
+		if (answered) {
+			return;
+		}
+
+		if (timeoutMs <= 0) {
+			respond({ status: 202, headers: JSON_HEADERS, body: JSON.stringify({ ok: true }) });
+			return;
+		}
+
+		timer = setTimeout(
+			() =>
+				respond({
+					status: 504,
+					headers: JSON_HEADERS,
+					body: JSON.stringify({ error: 'The action did not respond in time.' })
+				}),
+			Math.min(timeoutMs, MAX_WEBHOOK_TIMEOUT_MS)
+		);
+	}
+
+	private async sendWebhookResponse(requestId: string, response: WebhookResponse): Promise<void> {
+		await invoke('api_server_webhook_respond', {
+			requestId,
+			response: {
+				status: response.status ?? 200,
+				headers: response.headers ?? {},
+				body: response.body ?? ''
+			}
+		}).catch((error) => {
+			console.error('Failed to send webhook response', error);
+		});
 	}
 
 	private async sendResponse(clientId: string, frame: ApiResponseFrame): Promise<void> {

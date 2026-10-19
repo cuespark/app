@@ -1,7 +1,8 @@
-use std::sync::Arc;
+use std::collections::HashMap;
+use std::sync::{Arc, Mutex, RwLock as StdRwLock};
 
 use serde::{Deserialize, Serialize};
-use tokio::sync::{broadcast, RwLock};
+use tokio::sync::{broadcast, oneshot, RwLock};
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -35,6 +36,50 @@ pub struct ApiClientLifecycleEvent {
     pub client_id: String,
     pub event: String,
     pub timestamp: u64,
+}
+
+/// Inbound webhook forwarded to the frontend as `api-server-webhook`.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ApiWebhookRequest {
+    pub request_id: String,
+    pub method: String,
+    pub path: String,
+    pub query: HashMap<String, String>,
+    pub headers: HashMap<String, String>,
+    pub body: String,
+    pub remote_addr: String,
+    pub timestamp: u64,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ApiWebhookResponse {
+    pub status: u16,
+    #[serde(default)]
+    pub headers: HashMap<String, String>,
+    #[serde(default)]
+    pub body: String,
+}
+
+/// Webhook requests waiting for the frontend to answer, keyed by request id.
+pub type PendingWebhooks = Arc<Mutex<HashMap<String, oneshot::Sender<ApiWebhookResponse>>>>;
+
+/// A path the frontend listens on. Without a secret, callers use the API server token.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ApiWebhookRoute {
+    pub path: String,
+    pub secret: Option<String>,
+}
+
+/// Registered webhook paths (normalized) and the secrets that unlock them.
+/// Lives outside the running server so registrations survive restarts.
+pub type WebhookRoutes = Arc<StdRwLock<HashMap<String, Vec<Option<String>>>>>;
+
+/// Lowercase, without leading/trailing slashes; matches `normalizeWebhookPath` in the frontend.
+pub fn normalize_webhook_path(path: &str) -> String {
+    path.trim().trim_matches('/').to_lowercase()
 }
 
 #[derive(Debug, Deserialize)]
@@ -88,16 +133,19 @@ pub struct ApiServerInner {
     pub bind: String,
     pub broadcast_tx: broadcast::Sender<ApiOutboundMessage>,
     pub shutdown_tx: Option<tokio::sync::oneshot::Sender<()>>,
+    pub pending_webhooks: PendingWebhooks,
 }
 
 pub struct ApiServerState {
     inner: Arc<RwLock<Option<ApiServerInner>>>,
+    webhook_routes: WebhookRoutes,
 }
 
 impl Default for ApiServerState {
     fn default() -> Self {
         Self {
             inner: Arc::new(RwLock::new(None)),
+            webhook_routes: Arc::new(StdRwLock::new(HashMap::new())),
         }
     }
 }
@@ -105,6 +153,30 @@ impl Default for ApiServerState {
 impl ApiServerState {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    pub fn webhook_routes(&self) -> WebhookRoutes {
+        self.webhook_routes.clone()
+    }
+
+    pub fn set_webhook_routes(&self, routes: Vec<ApiWebhookRoute>) -> Result<(), String> {
+        let mut next: HashMap<String, Vec<Option<String>>> = HashMap::new();
+
+        for route in routes {
+            let path = normalize_webhook_path(&route.path);
+            if path.is_empty() {
+                continue;
+            }
+
+            let secret = route.secret.filter(|secret| !secret.trim().is_empty());
+            next.entry(path).or_default().push(secret);
+        }
+
+        *self
+            .webhook_routes
+            .write()
+            .map_err(|_| "webhook routes are poisoned".to_string())? = next;
+        Ok(())
     }
 
     pub async fn is_running(&self) -> bool {
@@ -133,6 +205,11 @@ impl ApiServerState {
             if let Some(shutdown_tx) = inner.shutdown_tx.take() {
                 let _ = shutdown_tx.send(());
             }
+
+            // Dropping the senders answers waiting webhook callers right away.
+            if let Ok(mut pending) = inner.pending_webhooks.lock() {
+                pending.clear();
+            }
         }
     }
 
@@ -143,6 +220,30 @@ impl ApiServerState {
             .ok_or_else(|| "API server is not running".to_string())?;
 
         let _ = inner.broadcast_tx.send(ApiOutboundMessage { client_ids, data });
+        Ok(())
+    }
+
+    pub async fn respond_webhook(
+        &self,
+        request_id: &str,
+        response: ApiWebhookResponse,
+    ) -> Result<(), String> {
+        let guard = self.inner.read().await;
+        let inner = guard
+            .as_ref()
+            .ok_or_else(|| "API server is not running".to_string())?;
+
+        let sender = inner
+            .pending_webhooks
+            .lock()
+            .map_err(|_| "webhook state is poisoned".to_string())?
+            .remove(request_id);
+
+        // A missing sender means the caller already timed out; nothing left to answer.
+        if let Some(sender) = sender {
+            let _ = sender.send(response);
+        }
+
         Ok(())
     }
 }

@@ -10,7 +10,8 @@ export const PLUGIN_KEYS = [
 	'twitch',
 	'websocket',
 	'youtube',
-	'ai-actions'
+	'ai-actions',
+	'voice'
 ];
 
 export const PLUGIN_DESCRIPTIONS = {
@@ -23,7 +24,8 @@ export const PLUGIN_DESCRIPTIONS = {
 	twitch: 'Stream Kit Twitch plugin distribution',
 	websocket: 'Stream Kit WebSocket plugin distribution',
 	youtube: 'Stream Kit YouTube plugin distribution',
-	'ai-actions': 'Stream Kit AI Actions plugin distribution'
+	'ai-actions': 'Stream Kit AI Actions plugin distribution',
+	voice: 'Stream Kit Voice plugin distribution'
 };
 
 export function getRepoName(key) {

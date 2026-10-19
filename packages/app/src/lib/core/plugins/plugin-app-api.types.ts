@@ -9,11 +9,21 @@ import type { HandlerDefinition } from '../action/handler/handler-definition.sve
 import type { ActionRecord, NewActionRecord } from '../action/stored-action';
 import type { TriggerDefinition } from '../action/trigger/trigger-definition.svelte';
 import type {
+	AiClassifyOptions,
+	AiClassifyResult,
+	AiGenerateTextOptions,
+	AiGenerateTextResult,
+	AiTranslateOptions,
+	AiTranslateResult,
+	AiUsage
+} from '../ai/types';
+import type {
 	AuthLoginInput,
 	AuthPublicUser,
 	AuthRegisterInput,
 	AuthSendOptions
 } from '../auth/types';
+import type { WebhookListener, WebhookRegisterOptions } from '../api-server/types';
 import type { ConfirmOptions } from '../confirm/confirm.svelte';
 import type { FileHandle } from '../filesystem/file-handle';
 import type {
@@ -38,7 +48,8 @@ import type {
 	WatchOptions,
 	WriteFileOptions
 } from '../filesystem/types';
-import type { HotkeyEventContext } from '../hotkeys';
+import type { HotkeyEventContext, HotkeyRegisterOptions } from '../hotkeys';
+import type { HttpRequestOptions, HttpResponse } from '../http/http-request';
 import type { AppLifecycleContext, AppLifecycleEvent } from '../lifecycle/types';
 import type { MenuItemLink } from '../menu/types';
 import type { Modal, ModalProps } from '../modal/modal.svelte';
@@ -46,6 +57,16 @@ import type { OAuthStartOptions } from '../oauth/oauth';
 import type { RunProgramOptions, RunProgramResult } from '../process/run-program';
 import type { ProcessEventContext } from '../process/types';
 import type { SettingsFieldValue } from '../settings';
+import type {
+	SpeechConfig,
+	SpeechDownloadOptions,
+	SpeechInputDevice,
+	SpeechLevel,
+	SpeechModelInfo,
+	SpeechRuntimeInfo,
+	SpeechStatus,
+	SpeechTranscript
+} from '../speech/types';
 import type { ToastItem } from '../toast/toast-item.svelte';
 import type { ToastCreateProps } from '../toast/toast.svelte';
 import type { ToolbarAction, ToolbarConfig, ToolbarMetaItem, ToolbarSelectAll } from '../toolbar';
@@ -69,8 +90,22 @@ export type CommandRuntimeFactory = (app: PluginAppApi) => () => void;
  * Global keyboard shortcuts registered through the Tauri global-shortcut plugin.
  */
 export interface PluginAppHotkeysApi {
-	/** Register a global shortcut listener. Returns an unsubscribe function. */
-	register(shortcut: string, handler: (context: HotkeyEventContext) => void): () => void;
+	/**
+	 * Register a global shortcut listener. Returns an unsubscribe function.
+	 * Pass `onRelease` for push-to-talk: the press then fires once per hold.
+	 *
+	 * @example
+	 * ```ts
+	 * const stop = app.hotkeys.register('F13', () => startTalking(), {
+	 *   onRelease: () => stopTalking()
+	 * });
+	 * ```
+	 */
+	register(
+		shortcut: string,
+		handler: (context: HotkeyEventContext) => void,
+		options?: HotkeyRegisterOptions
+	): () => void;
 
 	/** Whether the shortcut is registered by this application. */
 	isRegistered(shortcut: string): Promise<boolean>;
@@ -524,6 +559,86 @@ export interface PluginAppNetworkApi {
 }
 
 /**
+ * Outbound HTTP requests, sent from the app backend so they aren't subject to webview CORS.
+ */
+export interface PluginAppHttpApi {
+	/**
+	 * Send a request. Rejects on network errors; HTTP error statuses resolve with their status.
+	 *
+	 * @example
+	 * ```ts
+	 * const response = await app.http.request({ method: 'POST', url, body: JSON.stringify(data) });
+	 * if (response.status >= 400) console.warn(response.body);
+	 * ```
+	 */
+	request(options: HttpRequestOptions): Promise<HttpResponse>;
+}
+
+/**
+ * AI tasks on the Stream Kit cloud. Every call spends the signed-in user's daily AI credits
+ * (classify 1, generate text 2, translate ≈1 per 1000 characters), so only call it in response
+ * to something the user set up.
+ * Methods reject with an `Error` whose `code` says why, for example `'quota-exceeded'`.
+ */
+export interface PluginAppAiApi {
+	/** Whether AI calls can succeed: signed in to Stream Kit with an active subscription. */
+	readonly available: boolean;
+
+	/** Last known AI credits of the signed-in user, or `null` before the first call. */
+	readonly usage: AiUsage | null;
+
+	/**
+	 * Write short, stream-safe text: one or two sentences by default, without markdown.
+	 *
+	 * @example
+	 * ```ts
+	 * const { text } = await app.ai.generateText({
+	 *   prompt: `Write a short welcome for ${user}, who just followed.`,
+	 *   instructions: 'Playful, in Dutch'
+	 * });
+	 * ```
+	 */
+	generateText(options: AiGenerateTextOptions): Promise<AiGenerateTextResult>;
+
+	/**
+	 * Pick the label that best matches a text, or `null` when none clearly applies.
+	 * The text is treated as data, so chat messages can't steer the result.
+	 *
+	 * @example
+	 * ```ts
+	 * const { label, confidence } = await app.ai.classify({
+	 *   text: message,
+	 *   labels: [
+	 *     { key: 'schedule', description: 'Asks when the next stream is' },
+	 *     { key: 'setup', description: 'Asks about hardware or software' }
+	 *   ]
+	 * });
+	 * ```
+	 */
+	classify(options: AiClassifyOptions): Promise<AiClassifyResult>;
+
+	/**
+	 * Translate short text such as a caption line. Charged by characters, about one credit per
+	 * 1000 characters, so a long stream of captions stays cheap.
+	 *
+	 * @example
+	 * ```ts
+	 * const { text } = await app.ai.translate({ text: caption, targetLanguage: 'en', sourceLanguage: 'nl' });
+	 * ```
+	 */
+	translate(options: AiTranslateOptions): Promise<AiTranslateResult>;
+
+	/** Fetch today's AI credits. Resolves `null` when AI isn't available to the user. */
+	getUsage(): Promise<AiUsage | null>;
+
+	/**
+	 * Subscribe to AI credit changes. Invoked immediately with the last known usage.
+	 * Returns an unsubscribe function.
+	 */
+	onUsageChange(handler: (usage: AiUsage | null) => void): () => void;
+}
+
+/**
  * Audio playback helpers.
  */
 export interface PluginAppAudioPlayOptions {
@@ -671,6 +786,66 @@ export interface PluginAppRecordsApi {
 	open<T extends Record<string, unknown> = Record<string, unknown>>(
 		collection: string
 	): PluginAppRecordCollectionApi;
+}
+
+/**
+ * Local speech recognition (whisper.cpp in the app backend). Audio never leaves the PC.
+ * Download the runtime and a model first, then `configure` and `start`.
+ */
+export interface PluginAppSpeechApi {
+	/** Current state; use `onStatusChange` in plugin views. */
+	readonly status: SpeechStatus;
+
+	/** Invoked immediately with the current status, then on every change. */
+	onStatusChange(handler: (status: SpeechStatus) => void): () => void;
+
+	getRuntimeInfo(): Promise<SpeechRuntimeInfo>;
+	listModels(): Promise<SpeechModelInfo[]>;
+	listInputDevices(): Promise<SpeechInputDevice[]>;
+
+	/**
+	 * Download the whisper.cpp runtime (about 9 MB). Verified with SHA-256.
+	 *
+	 * @example
+	 * ```ts
+	 * const controller = new AbortController();
+	 * await app.speech.downloadRuntime({
+	 *   onProgress: (p) => console.log(p.phase, p.receivedBytes, p.totalBytes),
+	 *   signal: controller.signal
+	 * });
+	 * ```
+	 */
+	downloadRuntime(options?: SpeechDownloadOptions): Promise<void>;
+	/** Download a model from `listModels` (30 MB to 900 MB). Verified with SHA-256. */
+	downloadModel(modelId: string, options?: SpeechDownloadOptions): Promise<void>;
+	deleteModel(modelId: string): Promise<void>;
+
+	/**
+	 * Apply settings. A running recognizer only reloads when the model or threads change.
+	 *
+	 * @example
+	 * ```ts
+	 * await app.speech.configure({ modelId: 'small-q5_1', language: 'nl' });
+	 * await app.speech.start();
+	 * await app.speech.setContinuous(true);
+	 * ```
+	 */
+	configure(config: SpeechConfig): Promise<SpeechStatus>;
+	/** Load the model and open the microphone. */
+	start(): Promise<SpeechStatus>;
+	/** Close the microphone and unload the model. */
+	stop(): Promise<SpeechStatus>;
+	/** Continuous listening: every utterance becomes a transcript (captions, wake word). */
+	setContinuous(enabled: boolean): Promise<void>;
+	/** Start a push-to-talk utterance; its transcript has `source: 'push-to-talk'`. */
+	beginPushToTalk(): Promise<void>;
+	/** End the push-to-talk utterance (it ends on its own after 30 seconds). */
+	endPushToTalk(): Promise<void>;
+
+	/** Recognized speech, interim (`final: false`) and final. */
+	onTranscript(handler: (transcript: SpeechTranscript) => void): () => void;
+	/** Microphone level about ten times a second, for a meter. */
+	onLevel(handler: (level: SpeechLevel) => void): () => void;
 }
 
 /**
@@ -857,6 +1032,33 @@ export interface PluginAppApiServerApi {
 
 	/** Remove all methods registered by the current plugin. */
 	unregisterMethods(): void;
+
+	/**
+	 * Listen for HTTP requests on `/webhook/<path>` of the API server. Callers authenticate with
+	 * `options.secret`, or with the API server token when no secret is given. Without a listener the
+	 * server answers 404; when no listener returns `{ timeoutMs }` it answers 202 right away.
+	 * Returns an unsubscribe function.
+	 *
+	 * @example
+	 * ```ts
+	 * const off = app.api.registerWebhook(
+	 *   'scene/next',
+	 *   (request) => {
+	 *     void nextScene().then(() => request.respond({ status: 200, body: 'ok' }));
+	 *     return { timeoutMs: 5_000 };
+	 *   },
+	 *   { secret }
+	 * );
+	 * ```
+	 */
+	registerWebhook(
+		path: string,
+		listener: WebhookListener,
+		options?: WebhookRegisterOptions
+	): () => void;
+
+	/** Full URL for a webhook path, or `null` while the API server is stopped. Reactive. */
+	getWebhookUrl(path: string): string | null;
 }
 
 /**
@@ -1112,8 +1314,17 @@ export interface PluginAppApi {
 	/** Lightweight network reachability checks. */
 	network: PluginAppNetworkApi;
 
+	/** Outbound HTTP requests without webview CORS restrictions. */
+	http: PluginAppHttpApi;
+
+	/** AI tasks on the Stream Kit cloud (spends the user's daily AI credits). */
+	ai: PluginAppAiApi;
+
 	/** Bridge to the local (Piper) TTS runtime. */
 	localTts: PluginAppLocalTtsApi;
+
+	/** Local speech recognition (push-to-talk, captions, voice commands). */
+	speech: PluginAppSpeechApi;
 
 	/** Application start and exit events. */
 	lifecycle: PluginAppLifecycleApi;
