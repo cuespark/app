@@ -1,7 +1,7 @@
 {
 	"key": "voice",
 	"name": "Voice",
-	"version": "0.1.0-alpha.1",
+	"version": "0.1.0-alpha.2",
 	"description": "Voice commands, push-to-talk and live captions with local speech recognition.",
 	"icon": "ri:mic-line",
 	"entry": "dist/index.js",

@@ -1,5 +1,13 @@
 # @stream-kit/plugin-voice
 
+## 0.1.0-alpha.2
+
+### Patch Changes
+
+- [#40](https://github.com/stream-kit-app/app/pull/40) [`c265c0f`](https://github.com/stream-kit-app/app/commit/c265c0f36e975dfd6b8d2aa9846741b75c18acc6) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - Plugin updates now respect `streamKitVersion`. The update check skips a release that needs a newer Stream Kit instead of offering one that fails to load (for example `Failed to resolve module specifier "@stream-kit/ui/pagination"`), and the install check no longer lets every `0.1.0` prerelease satisfy a constraint such as `>=0.1.0-alpha.25`. TTS, Voice and AI now require Stream Kit `0.1.0-alpha.25` or newer.
+- Updated dependencies []:
+    - @stream-kit/core@0.2.0-alpha.11
+
 ## 0.1.0-alpha.1
 
 ### Minor Changes
