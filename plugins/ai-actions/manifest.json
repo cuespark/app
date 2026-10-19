@@ -1,7 +1,7 @@
 {
 	"key": "ai-actions",
 	"name": "AI",
-	"version": "0.1.0-alpha.3",
+	"version": "0.1.0-alpha.4",
 	"description": "Build actions with AI, generate text, classify chat and react to chat intents.",
 	"icon": "ri:sparkling-2-line",
 	"entry": "dist/index.js",
