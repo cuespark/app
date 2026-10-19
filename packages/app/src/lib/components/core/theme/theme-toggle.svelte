@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Button } from '@stream-kit/ui/button';
+	import { tooltip } from '@cuespark/ui/attachments';
+	import { Button } from '@cuespark/ui/button';
 
 	import { app } from '#lib/core/index.js';
 	import { useI18n } from '#lib/i18n.js';

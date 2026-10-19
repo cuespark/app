@@ -1,18 +1,18 @@
-import type { MonacoExtraLib } from '@stream-kit/ui/monaco';
+import type { MonacoExtraLib } from '@cuespark/ui/monaco';
 
 import {
 	pluginApisDts,
 	pluginAppApiDts,
 	triggerDataDts,
 	triggerMap
-} from '@stream-kit/script-api/runtime';
+} from '@cuespark/script-api/runtime';
 
 /** Virtual project root — model URI and extra libs must share this prefix for Monaco IntelliSense. */
 export const SCRIPT_PROJECT_ROOT = 'file:///project';
 
 export const SCRIPT_HANDLER_URI = `${SCRIPT_PROJECT_ROOT}/src/handler.ts`;
 
-export const SCRIPT_API_ROOT = `${SCRIPT_PROJECT_ROOT}/node_modules/@stream-kit/script-api`;
+export const SCRIPT_API_ROOT = `${SCRIPT_PROJECT_ROOT}/node_modules/@cuespark/script-api`;
 
 function projectLibPath(relativePath: string): string {
 	return `${SCRIPT_PROJECT_ROOT}/${relativePath}`;
@@ -36,7 +36,7 @@ const SCRIPT_TSCONFIG = {
 		esModuleInterop: true,
 		baseUrl: '.'
 	},
-	include: ['src/**/*.ts', 'node_modules/@stream-kit/script-api/**/*.d.ts']
+	include: ['src/**/*.ts', 'node_modules/@cuespark/script-api/**/*.d.ts']
 } as const;
 
 export type BuildScriptExtraLibsOptions = {
@@ -80,7 +80,7 @@ type HandlerTriggerContext = {
 function buildScriptIndexDts(): string {
 	return `/** Arguments passed to Run script handler user code. */
 type ScriptContext = {
-	/** Full Stream Kit application API (same as plugin handlers). */
+	/** Full Cuespark application API (same as plugin handlers). */
 	app: PluginAppApi;
 	/** Trigger contexts for this action run (usually one entry). */
 	context: HandlerTriggerContext[];
@@ -146,7 +146,7 @@ export function buildScriptReferenceDirective(modelUri: string): string {
 	const relativePath = modelUri.slice(prefix.length);
 	const depth = relativePath.split('/').length - 1;
 
-	return `/// <reference path="${'../'.repeat(depth)}node_modules/@stream-kit/script-api/index.d.ts" />\n`;
+	return `/// <reference path="${'../'.repeat(depth)}node_modules/@cuespark/script-api/index.d.ts" />\n`;
 }
 
 export function withScriptReferenceDirective(source: string, modelUri: string): string {

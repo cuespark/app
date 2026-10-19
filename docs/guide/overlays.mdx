@@ -5,7 +5,7 @@ description: Browser source overlays for OBS — choose a widget or build from a
 
 # Overlays
 
-Overlays are **browser-based scenes** served locally by Stream Kit. Add them to OBS as a **Browser Source** and drive them from actions with the **Send to Overlay** handler.
+Overlays are **browser-based scenes** served locally by Cuespark. Add them to OBS as a **Browser Source** and drive them from actions with the **Send to Overlay** handler.
 
 ## Create an overlay
 
@@ -16,7 +16,7 @@ Overlays are **browser-based scenes** served locally by Stream Kit. Add them to 
    - **Build an overlay** — pick a framework starter (Vanilla, React, Svelte, etc.) and customize the project yourself.
 4. Name the overlay and create the project.
 
-Stream Kit copies the project into your overlays folder and registers it in the app.
+Cuespark copies the project into your overlays folder and registers it in the app.
 
 ### Ready-made widgets
 
@@ -49,11 +49,11 @@ The overlay server runs inside the desktop app on `127.0.0.1`. The port is shown
 
 ### Cloud browser source
 
-With a signed-in Stream Kit account and an active plan, **built overlays publish to the cloud automatically**. You get a public URL on the overlays list and configure page:
+With a signed-in Cuespark account and an active plan, **built overlays publish to the cloud automatically**. You get a public URL on the overlays list and configure page:
 
-`https://stream-kit.app/app/overlays/{overlayId}`
+`https://cuespark.app/app/overlays/{overlayId}`
 
-Use that URL in OBS the same way as the local URL. **Keep the desktop app running** while you stream — live Send-to-Overlay events and settings updates are forwarded from Stream Kit to the cloud page over a WebSocket bridge. When the app is offline, the page still loads but events pause until you reconnect.
+Use that URL in OBS the same way as the local URL. **Keep the desktop app running** while you stream — live Send-to-Overlay events and settings updates are forwarded from Cuespark to the cloud page over a WebSocket bridge. When the app is offline, the page still loads but events pause until you reconnect.
 
 Published bundles are capped at **100MB** (zip of the overlay `dist/` folder).
 
@@ -79,7 +79,7 @@ The overlay JavaScript receives events on its WebSocket connection and updates t
 
 ## Receive events in actions
 
-Overlays can send messages back to Stream Kit over the same WebSocket. Add trigger **Overlay → Message Received** (`overlay:overlay:message-received`) to run actions when an overlay sends an event.
+Overlays can send messages back to Cuespark over the same WebSocket. Add trigger **Overlay → Message Received** (`overlay:overlay:message-received`) to run actions when an overlay sends an event.
 
 | Condition | Description |
 | --- | --- |

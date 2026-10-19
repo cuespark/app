@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { SelectValuesPicker } from './select-values-picker.svelte';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { useI18n } from '#lib/i18n.js';
 

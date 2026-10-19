@@ -8,15 +8,15 @@ globs:
 
 # Design system (blueprint)
 
-The Stream Kit app and `@stream-kit/ui` use a **blueprint** visual language inspired by Cloudflare product pages: hairline rules, crosshair intersections, and collapsed-border schematic grids.
+The Cuespark app and `@cuespark/ui` use a **blueprint** visual language inspired by Cloudflare product pages: hairline rules, crosshair intersections, and collapsed-border schematic grids.
 
 The marketing site (`site/`) shares tokens, radius, item states and components, but uses a calmer layout without blueprint chrome — see `marketing-site.mdc`; where the two rules differ for `site/`, `marketing-site.mdc` wins.
 
-Use `@stream-kit/ui/blueprint` primitives — do not reinvent rails, crosshairs, or cell grids with one-off markup.
+Use `@cuespark/ui/blueprint` primitives — do not reinvent rails, crosshairs, or cell grids with one-off markup.
 
 ## Primitives
 
-| Import from `@stream-kit/ui/blueprint` | Use for |
+| Import from `@cuespark/ui/blueprint` | Use for |
 | --- | --- |
 | `GridFrame` | Page shell with content column + vertical rails + hatched gutters |
 | `SectionRule` | Full-width horizontal hairline between sections (optional crosshairs) |
@@ -41,7 +41,7 @@ Utilities (from `packages/ui/src/styles/blueprint.css`, imported via app/site `l
 
 ## Item states
 
-Interactive items (nav, dropdown, select/command, handler rows) share one recipe from `@stream-kit/ui` (`itemBase`, `itemHover`, `itemHighlighted`, `itemActive` in `packages/ui/src/lib/utils.ts`):
+Interactive items (nav, dropdown, select/command, handler rows) share one recipe from `@cuespark/ui` (`itemBase`, `itemHover`, `itemHighlighted`, `itemActive` in `packages/ui/src/lib/utils.ts`):
 
 - Hover / keyboard highlight: `bg-item-hover text-dark-50` (translucent white lift)
 - Active / selected: `bg-item-active text-item-active-foreground` (neutral translucent grey, stronger than hover) — no primary rails or borders

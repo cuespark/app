@@ -1,0 +1,40 @@
+---
+description: What Cuespark is — a general automation platform, not a streaming tool. Read before designing any feature.
+alwaysApply: true
+---
+
+# Product vision
+
+Cuespark is an **event-driven automation platform**: _when X happens → (if condition) → do Y_. Every external service — Twitch, YouTube, Discord, OBS, Stream Deck, HTTP, the OS — is a **plugin**. Live streaming is the first vertical we serve, not the product.
+
+The core model is `trigger → condition → handler`, composed into actions and run through queues. Nothing in that model knows what a "stream", "viewer" or "chat" is.
+
+## Where things live
+
+| Layer                                           | Knows about                              | Must NOT know about                      |
+| ----------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| `packages/core`, `packages/app` core UI         | actions, triggers, handlers, queues, variables, plugins | Twitch, YouTube, chat, viewers, streams |
+| `plugins/core`                                  | generic I/O: webhooks, hotkeys, timers, HTTP, processes, app lifecycle | any specific service |
+| `plugins/<service>`                             | one service's API, events and settings   | other services (use `app.plugins.get()`) |
+
+## Designing a feature
+
+Before building, answer these in order:
+
+1. **Is this generic or service-specific?** If a Discord admin, an OBS-only user, or a home-automation user could want it, it is core. Otherwise it is a plugin.
+2. **If service-specific: can core provide the extension point instead?** Prefer a generic primitive in core (e.g. "message target", "user identity", "media source") that the plugin fills in, over a hardcoded Twitch path.
+3. **Does the copy, naming and iconography stay neutral?** Core UI says "event", "source", "action", "channel" — never "stream", "viewer", "chat" unless it is inside a service plugin.
+
+Sanity check: _"Would this make sense for someone who never streams?"_ If no, it does not belong in core.
+
+## Examples and docs
+
+- Use **core** triggers/handlers in examples: webhook received, hotkey pressed, timer fired, HTTP request, process started. Only use Twitch/YouTube when the example is about that plugin.
+- Marketing and README position the product as an automation platform first, with streaming as a featured use case — not as "an app for streamers".
+
+## Anti-patterns
+
+- A `stream`/`viewer`/`chat` field, type or i18n key in `packages/core` or `packages/app` core code.
+- A core feature that only works when a Twitch/YouTube account is connected.
+- A generic concept named after its first consumer (e.g. `chatMessageTemplate` when it is really `messageTemplate`).
+- Assuming "the user is live" as a default state anywhere outside a streaming plugin.

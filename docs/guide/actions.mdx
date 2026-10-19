@@ -1,11 +1,11 @@
 ---
 title: Actions
-description: Create actions, build handler chains, and test automations in Stream Kit.
+description: Create actions, build handler chains, and test automations in Cuespark.
 ---
 
 # Actions
 
-Actions are the main unit of automation in Stream Kit. Each action has a **handler chain** (sub-actions) and one or more **triggers**.
+Actions are the main unit of automation in Cuespark. Each action has a **handler chain** (sub-actions) and one or more **triggers**.
 
 ## Actions page
 
@@ -96,7 +96,7 @@ See [Variables](/docs/guide/variables).
 
 Add **Run script** from Core handlers to run custom TypeScript in the chain. Scripts receive:
 
-- **`app`** — full Stream Kit API (toast, filesystem, plugins, actions, …)
+- **`app`** — full Cuespark API (toast, filesystem, plugins, actions, …)
 - **`context`** — trigger payload(s) for the run, including mutable `actionVariables`
 
 Return a plain object (for example `return { greeting: 'hi' }`) to expose values as `{greeting}` for later handlers. You can also mutate `actionVariables` or trigger `data` in place.

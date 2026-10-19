@@ -1,5 +1,5 @@
 import type { LocalTtsVoiceInfo } from './types';
-import type { PluginAppApi, PluginStore } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginStore } from '@cuespark/plugin';
 
 import { TtsPlayer } from '../player';
 import { TTS_SESSION_IDS } from '../session-ids';

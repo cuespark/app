@@ -44,7 +44,7 @@ export default defineConfig(async ({ mode }) => {
 			}
 		},
 		ssr: {
-			noExternal: ['@stream-kit/ui', 'bits-ui', 'runed', 'svelte-toolbelt', '@iconify/svelte']
+			noExternal: ['@cuespark/ui', 'bits-ui', 'runed', 'svelte-toolbelt', '@iconify/svelte']
 		}
 	};
 });

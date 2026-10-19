@@ -110,13 +110,13 @@ function verifyPublishAccess() {
 
 	if (!token) {
 		throw new Error(
-			'PLUGIN_PUBLISH_TOKEN is required. The default GITHUB_TOKEN cannot write to stream-kit-app/plugin-* distribution repositories.'
+			'PLUGIN_PUBLISH_TOKEN is required. The default GITHUB_TOKEN cannot write to cuespark/plugin-* distribution repositories.'
 		);
 	}
 
 	if (process.env.GITHUB_ACTIONS === 'true' && !process.env.PLUGIN_PUBLISH_TOKEN) {
 		throw new Error(
-			'Set the PLUGIN_PUBLISH_TOKEN repository secret to a PAT with contents:write on all stream-kit-app/plugin-* distribution repositories.'
+			'Set the PLUGIN_PUBLISH_TOKEN repository secret to a PAT with contents:write on all cuespark/plugin-* distribution repositories.'
 		);
 	}
 
@@ -135,13 +135,13 @@ function verifyPublishAccess() {
 		canPush = runCapture(`gh api repos/${sampleSlug} --jq .permissions.push`) === 'true';
 	} catch (error) {
 		throw new Error(
-			`Failed to read permissions for ${sampleSlug}. Ensure the token can access stream-kit-app distribution repositories: ${error.message}`
+			`Failed to read permissions for ${sampleSlug}. Ensure the token can access cuespark distribution repositories: ${error.message}`
 		);
 	}
 
 	if (!canPush) {
 		throw new Error(
-			`GitHub account "${login}" cannot push to ${sampleSlug}. Grant this account contents:write on every stream-kit-app/plugin-* repository, or create PLUGIN_PUBLISH_TOKEN from an account that already has org access.`
+			`GitHub account "${login}" cannot push to ${sampleSlug}. Grant this account contents:write on every cuespark/plugin-* repository, or create PLUGIN_PUBLISH_TOKEN from an account that already has org access.`
 		);
 	}
 
@@ -175,7 +175,7 @@ function buildDistributionManifest(manifest, key, sha256) {
 		icon: manifest.icon,
 		entry: manifest.entry,
 		dependencies: manifest.dependencies ?? [],
-		streamKitVersion: manifest.streamKitVersion ?? '>=0.1.0',
+		cuesparkVersion: manifest.cuesparkVersion ?? '>=0.1.0',
 		updateManifestUrl: getUpdateManifestUrl(key),
 		downloadUrl: getDownloadUrl(key, version),
 		sha256
@@ -234,7 +234,7 @@ function ensureRepoExists(key) {
 		return;
 	}
 
-	const description = PLUGIN_DESCRIPTIONS[key] ?? `Stream Kit ${key} plugin distribution`;
+	const description = PLUGIN_DESCRIPTIONS[key] ?? `Cuespark ${key} plugin distribution`;
 
 	console.log(`Distribution repository ${slug} does not exist, creating it.`);
 
@@ -285,7 +285,7 @@ function publishPlugin(key, options) {
 	);
 	const tag = `v${distributionManifest.version}`;
 	const readme = renderReadme(sourceManifest, key);
-	const workDir = mkdtempSync(path.join(tmpdir(), `stream-kit-plugin-${key}-`));
+	const workDir = mkdtempSync(path.join(tmpdir(), `cuespark-plugin-${key}-`));
 
 	try {
 		if (options.dryRun) {
@@ -313,7 +313,7 @@ function publishPlugin(key, options) {
 		}
 
 		if (!releaseExists(slug, tag)) {
-			run(`gh release create ${tag} --repo ${slug} --title "${sourceManifest.name} ${tag}" --notes "Stream Kit ${sourceManifest.name} plugin release."`, workDir);
+			run(`gh release create ${tag} --repo ${slug} --title "${sourceManifest.name} ${tag}" --notes "Cuespark ${sourceManifest.name} plugin release."`, workDir);
 		} else {
 			console.log(`Release ${tag} already exists for ${slug}, uploading asset only.`);
 		}
@@ -325,7 +325,7 @@ function publishPlugin(key, options) {
 			`${JSON.stringify(
 				{
 					...sourceManifest,
-					streamKitVersion: distributionManifest.streamKitVersion,
+					cuesparkVersion: distributionManifest.cuesparkVersion,
 					updateManifestUrl: distributionManifest.updateManifestUrl,
 					downloadUrl: distributionManifest.downloadUrl,
 					sha256: distributionManifest.sha256

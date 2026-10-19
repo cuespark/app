@@ -1,4 +1,4 @@
-import type { Action, ActionTrigger, ConditionGroupNode, FieldValue, TriggerTestFn } from '@stream-kit/plugin';
+import type { Action, ActionTrigger, ConditionGroupNode, FieldValue, TriggerTestFn } from '@cuespark/plugin';
 
 import { evaluateConditionTree } from './evaluate-conditions';
 import { resolveConditionValue } from '../resolve-condition-value';

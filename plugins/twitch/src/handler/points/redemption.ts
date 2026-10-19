@@ -1,5 +1,5 @@
-import type { ActionHandler, PluginAppApi } from '@stream-kit/plugin';
-import type { HandlerDefinitionProps } from '@stream-kit/plugin';
+import type { ActionHandler, PluginAppApi } from '@cuespark/plugin';
+import type { HandlerDefinitionProps } from '@cuespark/plugin';
 
 import type { PointsRedemptionContext } from '../../contexts';
 import { getFieldValue } from '../../get-field-value';

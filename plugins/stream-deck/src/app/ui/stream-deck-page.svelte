@@ -1,14 +1,14 @@
 <script lang="ts">
 	import type { RegisteredButton } from '../../lib/types';
-	import type { PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { PluginCustomViewProps } from '@cuespark/plugin';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
-	import { Eyebrow, Panel } from '@stream-kit/ui/blueprint';
-	import { Container } from '@stream-kit/ui/container';
-	import { DataTable } from '@stream-kit/ui/data-table';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
+	import { Eyebrow, Panel } from '@cuespark/ui/blueprint';
+	import { Container } from '@cuespark/ui/container';
+	import { DataTable } from '@cuespark/ui/data-table';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import { getStreamDeckService } from '../lib/get-stream-deck';
 
@@ -112,7 +112,7 @@
 		</div>
 		<p class="text-sm text-dark-300">
 			{t(
-				'Install the Stream Kit Stream Deck plugin in the Elgato Stream Deck app (dev: link the package under integrations/stream-deck). Assign Run Action, Toggle Action, or Dial Control keys and optionally set a button Alias for feedback handlers.'
+				'Install the Cuespark Stream Deck plugin in the Elgato Stream Deck app (dev: link the package under integrations/stream-deck). Assign Run Action, Toggle Action, or Dial Control keys and optionally set a button Alias for feedback handlers.'
 			)}
 		</p>
 	</section>
@@ -147,7 +147,7 @@
 				icon="ri:keyboard-box-line"
 				title={t('No buttons registered yet')}
 				description={t(
-					'Place a Stream Kit action on your Stream Deck and open the profile so keys call willAppear / registerButton.'
+					'Place a Cuespark action on your Stream Deck and open the profile so keys call willAppear / registerButton.'
 				)}
 			/>
 		{:else}

@@ -1,5 +1,5 @@
-import type { PluginAppApi, PluginStore } from '@stream-kit/plugin';
-import { migrateStoreArrayToRecords } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginStore } from '@cuespark/plugin';
+import { migrateStoreArrayToRecords } from '@cuespark/plugin';
 import type { TimerRecord } from '../timers/app/lib/stored-timer';
 
 export const TIMERS_STORE_KEY = 'timers';

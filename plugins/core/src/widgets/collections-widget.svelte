@@ -1,12 +1,12 @@
 <script lang="ts">
 	import type { CollectionSummary } from '../lib/collections/types';
 	import type { CorePluginApi } from '../lib/plugin-api';
-	import type { PluginWidgetProps } from '@stream-kit/plugin';
+	import type { PluginWidgetProps } from '@cuespark/plugin';
 
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { WidgetList, WidgetRow } from '@stream-kit/ui/widget';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { WidgetList, WidgetRow } from '@cuespark/ui/widget';
 
 	import CollectionCreateFormFooter from './collection-create-form-footer.svelte';
 	import CollectionCreateForm from './collection-create-form.svelte';

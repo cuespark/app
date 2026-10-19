@@ -10,7 +10,7 @@
 <section id="how-it-works" class="scroll-mt-16 border-y border-rule bg-sidebar px-6 py-24 sm:py-32">
 	<div class="mx-auto max-w-6xl">
 		<SectionHeading label="How it works" title="When this happens, do that">
-			Every automation in Stream Kit is an <strong class="font-medium text-foreground"
+			Every automation in Cuespark is an <strong class="font-medium text-foreground"
 				>action</strong
 			>. You choose what starts it, when it should run and which steps it takes.
 		</SectionHeading>

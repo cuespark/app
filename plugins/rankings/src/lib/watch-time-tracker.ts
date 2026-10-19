@@ -1,4 +1,4 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import type { RankingsService } from '../app/lib/rankings.svelte';
 import { formatPlatformUserId } from './extract-user';

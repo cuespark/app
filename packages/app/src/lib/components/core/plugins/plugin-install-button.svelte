@@ -2,7 +2,7 @@
 	import { open } from '@tauri-apps/plugin-dialog';
 	import { isString } from 'es-toolkit';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 	import { app } from '#lib/core/index.js';
 	import { linkPluginDev } from '#lib/core/plugins/plugin-dev-link.js';
 	import { installPluginFromZip } from '#lib/core/plugins/plugin-loader.js';
@@ -38,7 +38,7 @@
 		const trusted = await app.confirm.ask({
 			title: t('Install third-party plugin?'),
 			description: t(
-				'Installed plugins run with full access to Stream Kit and your system. Only install plugins from sources you trust.'
+				'Installed plugins run with full access to Cuespark and your system. Only install plugins from sources you trust.'
 			),
 			confirmLabel: t('Install'),
 			cancelLabel: t('Cancel')

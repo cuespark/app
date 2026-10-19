@@ -55,7 +55,7 @@ export async function configureMonacoTypescript(
 	const typescript = (monaco.languages as unknown as { typescript: MonacoTsLanguage }).typescript;
 	const mappedLibs = extraLibs.map((lib) => ({
 		content: lib.content,
-		filePath: lib.filePath ?? 'file:///project/node_modules/@stream-kit/script-api/index.d.ts'
+		filePath: lib.filePath ?? 'file:///project/node_modules/@cuespark/script-api/index.d.ts'
 	}));
 
 	for (const defaults of [typescript.typescriptDefaults, typescript.javascriptDefaults]) {

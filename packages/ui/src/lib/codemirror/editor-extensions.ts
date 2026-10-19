@@ -7,8 +7,8 @@ import { highlightActiveLine, highlightActiveLineGutter, keymap } from '@codemir
 
 import { formatEditorDocument } from './format-document';
 
-/** Shared CodeMirror extensions for all Stream Kit editors. */
-export const streamKitEditorExtensions: Extension[] = [
+/** Shared CodeMirror extensions for all Cuespark editors. */
+export const cuesparkEditorExtensions: Extension[] = [
 	highlightActiveLine(),
 	highlightActiveLineGutter(),
 	lintGutter(),

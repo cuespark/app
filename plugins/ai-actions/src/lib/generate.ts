@@ -4,7 +4,7 @@ import type {
 	HandlerFieldInstance,
 	HandlerFieldValue,
 	PluginAppApi
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
 import {
 	buildCatalog,

@@ -22,6 +22,7 @@ De rules hieronder komen uit `.cursor/rules` (daar staat de bron). Bewerk ze daa
 - @../.cursor/rules/plugin-host-runtime.mdc
 - @../.cursor/rules/plugin-triggers-handlers.mdc
 - @../.cursor/rules/pocketbase.mdc
+- @../.cursor/rules/product-vision.mdc
 - @../.cursor/rules/reactive-state.mdc
 - @../.cursor/rules/svelte-5.mdc
 - @../.cursor/rules/tauri-boundaries.mdc

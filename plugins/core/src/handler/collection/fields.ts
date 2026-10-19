@@ -1,5 +1,5 @@
-import type { HandlerFieldDefinition, HandlerOutputsSource } from '@stream-kit/plugin';
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { HandlerFieldDefinition, HandlerOutputsSource } from '@cuespark/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import type { CollectionStore } from '../../lib/collections/collection-store';
 import type { CollectionLifetime } from '../../lib/collections/types';

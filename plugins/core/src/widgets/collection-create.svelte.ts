@@ -1,6 +1,6 @@
 import type { CorePluginApi } from '../lib/plugin-api';
 import type { CollectionLifetime } from '../lib/collections/types';
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 export class CollectionCreateForm {
 	collectionName = $state('');

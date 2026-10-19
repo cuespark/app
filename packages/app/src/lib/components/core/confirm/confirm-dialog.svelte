@@ -3,7 +3,7 @@
 
 	import { AlertDialog } from 'bits-ui';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 	import { cn } from '#lib/utils.js';
 
 	type Props = {

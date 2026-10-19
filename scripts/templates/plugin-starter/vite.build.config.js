@@ -5,9 +5,9 @@ import { defineConfig } from 'vite';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 
 const PLUGIN_HOST_EXTERNALS = new Set([
-	'@stream-kit/plugin',
-	'@stream-kit/plugin/action',
-	'@stream-kit/core',
+	'@cuespark/plugin',
+	'@cuespark/plugin/action',
+	'@cuespark/core',
 	'svelte',
 	'bits-ui',
 	'runed',
@@ -15,8 +15,8 @@ const PLUGIN_HOST_EXTERNALS = new Set([
 ]);
 
 const PLUGIN_HOST_EXTERNAL_PREFIXES = [
-	'@stream-kit/core',
-	'@stream-kit/ui',
+	'@cuespark/core',
+	'@cuespark/ui',
 	'svelte',
 	'bits-ui',
 	'runed',

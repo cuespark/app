@@ -1,4 +1,4 @@
-import type { TwitchChatMessage } from '@stream-kit/core';
+import type { TwitchChatMessage } from '@cuespark/core';
 
 export type TwitchBaseContext = {
 	broadcasterId: string;

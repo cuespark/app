@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { CollectionCreateForm } from './collection-create.svelte';
 
-	import { InputSelect, InputText } from '@stream-kit/ui/input';
+	import { InputSelect, InputText } from '@cuespark/ui/input';
 
 	type Props = {
 		form: CollectionCreateForm;

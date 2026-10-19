@@ -1,4 +1,4 @@
-import type { ConditionDefinition, FieldValue } from '@stream-kit/plugin';
+import type { ConditionDefinition, FieldValue } from '@cuespark/plugin';
 
 import type { CollectionChangedContext, CollectionCreatedContext, CollectionLifetime } from './collections/types';
 import { matchText } from './match-text';

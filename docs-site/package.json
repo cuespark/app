@@ -1,5 +1,5 @@
 {
-  "name": "@stream-kit/docs",
+  "name": "@cuespark/docs",
   "version": "0.0.1-alpha.1",
   "private": true,
   "scripts": {
@@ -8,7 +8,7 @@
     "dev": "next dev",
     "preview": "serve out",
     "start": "serve out",
-    "deploy": "pnpm build && wrangler pages deploy out --project-name=stream-kit-docs",
+    "deploy": "pnpm build && wrangler pages deploy out --project-name=cuespark-docs",
     "types:check": "fumadocs-mdx && next typegen && tsc --noEmit",
     "postinstall": "fumadocs-mdx",
     "lint": "biome check",

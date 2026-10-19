@@ -1,5 +1,5 @@
 import type { PointsRedemptionContext } from '../../contexts';
-import type { PluginAppApi, TriggerDefinitionProps } from '@stream-kit/plugin';
+import type { PluginAppApi, TriggerDefinitionProps } from '@cuespark/plugin';
 
 import { evaluateRewardId, evaluateUserMatch, userMatchCondition } from '../../lib/conditions';
 import { subscribeRedemptionAdd } from '../../lib/eventsub-setup';

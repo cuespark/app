@@ -1,1 +1,1 @@
-export { tooltip, type TooltipAttachmentOptions } from '@stream-kit/ui/attachments';
+export { tooltip, type TooltipAttachmentOptions } from '@cuespark/ui/attachments';

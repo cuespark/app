@@ -1,4 +1,4 @@
-import type { Plugin, PluginPageDefinition } from '@stream-kit/plugin';
+import type { Plugin, PluginPageDefinition } from '@cuespark/plugin';
 
 import AiActionsPage from './app/ui/ai-actions-page.svelte';
 import { configureFieldValueResolver } from './get-field-value';

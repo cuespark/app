@@ -1,14 +1,14 @@
 <script lang="ts">
 	import type { CorePluginApi } from '../lib/plugin-api';
 	import type { CollectionLifetime } from '../lib/collections/types';
-	import type { PluginAppApi } from '@stream-kit/plugin';
+	import type { PluginAppApi } from '@cuespark/plugin';
 
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
-	import { DataTable } from '@stream-kit/ui/data-table';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { InputText } from '@stream-kit/ui/input';
-	import { cn } from '@stream-kit/plugin/utils';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
+	import { DataTable } from '@cuespark/ui/data-table';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { InputText } from '@cuespark/ui/input';
+	import { cn } from '@cuespark/plugin/utils';
 
 	type Props = {
 		app: PluginAppApi;

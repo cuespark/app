@@ -1,5 +1,5 @@
 {
-	"name": "stream-kit-plugin",
+	"name": "cuespark-plugin",
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
@@ -11,10 +11,10 @@
 		"package": "pnpm build && node scripts/package.mjs"
 	},
 	"dependencies": {
-		"@stream-kit/core": "^{{SDK_CORE_VERSION}}"
+		"@cuespark/core": "^{{SDK_CORE_VERSION}}"
 	},
 	"devDependencies": {
-		"@stream-kit/plugin": "^{{SDK_PLUGIN_VERSION}}",
+		"@cuespark/plugin": "^{{SDK_PLUGIN_VERSION}}",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"svelte": "^5.57.1",
 		"typescript": "~6.0.3",

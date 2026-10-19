@@ -1,9 +1,9 @@
-import type { HandlerFieldFormErrors } from '@stream-kit/plugin/action';
+import type { HandlerFieldFormErrors } from '@cuespark/plugin/action';
 
 import {
 	extractCommandArgNames,
 	RESERVED_COMMAND_ARG_NAMES
-} from '@stream-kit/core';
+} from '@cuespark/core';
 
 import type { CommandSource } from './stored-command';
 

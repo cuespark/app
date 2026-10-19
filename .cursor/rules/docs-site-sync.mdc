@@ -1,5 +1,5 @@
 ---
-description: Keep docs.stream-kit.app in sync when changing plugins, app features, or overlays
+description: Keep docs.cuespark.app in sync when changing plugins, app features, or overlays
 globs:
   - plugins/**/*
   - packages/app/src/lib/core/**/*
@@ -15,7 +15,7 @@ alwaysApply: false
 
 When you change behavior, APIs, or UX in the monorepo, update the **public documentation** in `/docs` in the same task. Do not leave docs out of date.
 
-Internal monorepo notes (build, packages, release) belong in `/contributing` — not on docs.stream-kit.app.
+Internal monorepo notes (build, packages, release) belong in `/contributing` — not on docs.cuespark.app.
 
 ## What to update
 

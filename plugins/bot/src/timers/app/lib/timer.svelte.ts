@@ -1,6 +1,6 @@
-import type { HandlerTriggerContext, PluginAppApi } from '@stream-kit/plugin';
-import type { Action, Modal } from '@stream-kit/plugin/action';
-import type { StoredActionHandler } from '@stream-kit/plugin/action';
+import type { HandlerTriggerContext, PluginAppApi } from '@cuespark/plugin';
+import type { Action, Modal } from '@cuespark/plugin/action';
+import type { StoredActionHandler } from '@cuespark/plugin/action';
 import {
 	ActionHandler,
 	HandlerDefinition,
@@ -16,7 +16,7 @@ import {
 	type HandlerBranch,
 	type HandlerInsertTarget,
 	validateHandlerFields
-} from '@stream-kit/plugin/action';
+} from '@cuespark/plugin/action';
 import type { TimerPlatform, TimerRecord } from './stored-timer';
 import { DEFAULT_TIMER_PLATFORMS } from './stored-timer';
 

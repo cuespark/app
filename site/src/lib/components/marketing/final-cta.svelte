@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { docsUrl, DOWNLOAD_URL } from '#lib/marketing/links.js';
 </script>
@@ -12,7 +12,7 @@
 			Ready to put your stream on autopilot?
 		</h2>
 		<p class="text-lg text-balance text-muted-foreground">
-			Download Stream Kit, connect your accounts and build your first action in minutes.
+			Download Cuespark, connect your accounts and build your first action in minutes.
 		</p>
 		<div class="flex flex-wrap items-center justify-center gap-3">
 			<Button href={DOWNLOAD_URL} size="lg" icon="ri:download-2-line" class="px-7">

@@ -14,7 +14,7 @@
 	import type { TranslateFn } from './resolve-translate';
 	import type { ActionHandler } from '#lib/core/action/action-handler.svelte.js';
 
-	import { tooltip } from '@stream-kit/ui/attachments';
+	import { tooltip } from '@cuespark/ui/attachments';
 
 	import { getHandlerChainDndContext } from './handler-chain-dnd-context.svelte';
 	import { resolveTranslate } from './resolve-translate';

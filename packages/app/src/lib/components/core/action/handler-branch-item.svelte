@@ -4,7 +4,7 @@
 
 	import { useSortable } from '@dnd-kit-svelte/svelte/sortable';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { isIfHandler } from '#lib/core/action/if-condition.js';
 	import { cn } from '#lib/utils.js';

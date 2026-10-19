@@ -36,7 +36,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			description: plugin.description,
 			icon: plugin.icon,
 			version: version.version,
-			streamKitVersion: version.streamKitVersion,
+			cuesparkVersion: version.cuesparkVersion,
 			downloadUrl: file?.id && file.file ? pocketbaseFileUrl(file) : undefined,
 			sha256: file?.sha256,
 			category: plugin.category ?? null,

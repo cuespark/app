@@ -1,4 +1,4 @@
-import type { ConditionDefinition, ConditionGroupNode, FieldValue } from '@stream-kit/plugin';
+import type { ConditionDefinition, ConditionGroupNode, FieldValue } from '@cuespark/plugin';
 
 import { matchText } from './match-text';
 import { evaluateWith } from './trigger-helpers';
@@ -25,7 +25,7 @@ export function actionCondition(): ConditionDefinition {
 	return {
 		type: 'select-text',
 		name: 'Action UUID',
-		placeholder: 'app.stream-kit.streamdeck.run-action',
+		placeholder: 'app.cuespark.streamdeck.run-action',
 		defaultValue: { type: 'equals', value: '' },
 		items: [...textMatchOperators]
 	};

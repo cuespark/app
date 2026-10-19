@@ -15,8 +15,8 @@
 	} from '#lib/core/settings/settings-field.js';
 	import { validateSettingsFields, type SettingsFormErrors } from '#lib/core/settings/validate-settings.js';
 	import { useI18n } from '#lib/i18n.js';
-	import { Button } from '@stream-kit/ui/button';
-	import { Heading } from '@stream-kit/ui/heading';
+	import { Button } from '@cuespark/ui/button';
+	import { Heading } from '@cuespark/ui/heading';
 
 	type Props = {
 		plugin: RegisteredPlugin;

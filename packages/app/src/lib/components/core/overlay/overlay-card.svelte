@@ -13,11 +13,11 @@
 	import { useId } from 'bits-ui';
 	import { tick } from 'svelte';
 
-	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
-	import * as Dropdown from '@stream-kit/ui/dropdown';
-	import { InputText } from '@stream-kit/ui/input';
+	import { tooltip } from '@cuespark/ui/attachments';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
+	import * as Dropdown from '@cuespark/ui/dropdown';
+	import { InputText } from '@cuespark/ui/input';
 
 	import { app } from '#lib/core/index.js';
 	import { getOverlayFrameworkIcon } from '#lib/core/overlay/index.js';

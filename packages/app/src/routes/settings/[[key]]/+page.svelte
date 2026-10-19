@@ -6,9 +6,9 @@
 	import { watch } from 'runed';
 	import { untrack } from 'svelte';
 
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { CopyButton } from '@stream-kit/ui/copy-button';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { CopyButton } from '@cuespark/ui/copy-button';
 
 	import { SettingsFieldGroup } from '#lib/components/core/settings/index.js';
 	import { app } from '#lib/core/index.js';
@@ -112,7 +112,7 @@
 					type: 'alert',
 					key: 'apiServerHelp',
 					name: t(
-						'Remote clients can connect to control Stream Kit. A token is required. Prefer localhost unless you need LAN access.'
+						'Remote clients can connect to control Cuespark. A token is required. Prefer localhost unless you need LAN access.'
 					),
 					variant: 'warning',
 					visible: (context) => Boolean(context.getValue('apiServerEnabled'))

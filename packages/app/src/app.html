@@ -8,7 +8,7 @@
 		<script>
 			// Apply the saved theme before first paint (mirrored by #lib/core/theme).
 			try {
-				var savedTheme = localStorage.getItem('stream-kit.theme') === 'light' ? 'light' : 'dark';
+				var savedTheme = localStorage.getItem('cuespark.theme') === 'light' ? 'light' : 'dark';
 				document.documentElement.dataset.theme = savedTheme;
 				document.querySelector('meta[name="color-scheme"]').setAttribute('content', savedTheme);
 			} catch (error) {
@@ -32,7 +32,7 @@
 				--boot-bg: oklch(0.25 0.014 275); /* dark-800 */
 				--boot-fg: oklch(0.98 0.003 275); /* foreground */
 				--boot-muted: oklch(0.66 0.012 275); /* dark-300 */
-				--boot-brand: #fffa00;
+				--boot-brand: #ffb400;
 				--boot-track: oklch(1 0 0 / 0.06);
 
 				position: fixed;
@@ -202,7 +202,7 @@
 			</div>
 			<div class="boot-text">
 				<p class="boot-title">Loading…</p>
-				<p class="boot-subtitle">Stream Kit</p>
+				<p class="boot-subtitle">Cuespark</p>
 			</div>
 		</div>
 		<script>

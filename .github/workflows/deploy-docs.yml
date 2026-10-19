@@ -58,4 +58,4 @@ jobs:
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           packageManager: pnpm
           workingDirectory: docs-site
-          command: pages deploy out --project-name=stream-kit-docs --branch=${{ github.ref_name }}
+          command: pages deploy out --project-name=cuespark-docs --branch=${{ github.ref_name }}

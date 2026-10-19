@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import { useI18n } from '#lib/i18n.js';
 

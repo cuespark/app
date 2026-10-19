@@ -1,16 +1,16 @@
-# Stream Kit Architecture
+# Cuespark Architecture
 
-This document describes how the Stream Kit monorepo is organized and how the main runtime pieces fit together.
+This document describes how the Cuespark monorepo is organized and how the main runtime pieces fit together.
 
 ## Monorepo layout
 
 | Package | Role |
 | --- | --- |
-| `@stream-kit/app` | SvelteKit + Tauri host, SQLite/Drizzle, app kernel |
-| `@stream-kit/ui` | App-agnostic Svelte 5 UI primitives and declarative page blocks |
-| `@stream-kit/core` | Shared plugin utilities (`parseCommand`, `interpolateVariables`, `getFieldValue`) |
-| `@stream-kit/app-types` | Type-only re-exports of `@stream-kit/plugin` for plugin authors |
-| `@stream-kit/plugin-*` | Built-in platform and feature plugins |
+| `@cuespark/app` | SvelteKit + Tauri host, SQLite/Drizzle, app kernel |
+| `@cuespark/ui` | App-agnostic Svelte 5 UI primitives and declarative page blocks |
+| `@cuespark/core` | Shared plugin utilities (`parseCommand`, `interpolateVariables`, `getFieldValue`) |
+| `@cuespark/app-types` | Type-only re-exports of `@cuespark/plugin` for plugin authors |
+| `@cuespark/plugin-*` | Built-in platform and feature plugins |
 
 ## Boot sequence
 
@@ -67,7 +67,7 @@ Installed plugins can self-update when their manifest includes `updateManifestUr
 ## Actions vs Commands
 
 - **Actions** — first-party app feature. Trigger → condition → handler rules stored in the `actions` table.
-- **Bot / Commands** — owned by `@stream-kit/plugin-bot` (DB schema, domain, UI, chat runtime). Chat commands reuse the action handler system for execution but manage their own `commands` table. Timers and moderation rules use `bot_timers` and `bot_mod_rules`.
+- **Bot / Commands** — owned by `@cuespark/plugin-bot` (DB schema, domain, UI, chat runtime). Chat commands reuse the action handler system for execution but manage their own `commands` table. Timers and moderation rules use `bot_timers` and `bot_mod_rules`.
 
 Chat messages matching `{prefix}{command}` are handled by the Bot plugin runtime. Platform plugins no longer expose a separate "Chat Command" action trigger.
 
@@ -95,8 +95,8 @@ Migrations for bot tables live in the plugin (`migrateBotTables`) and are invoke
 ## Type surface for plugin authors
 
 - Runtime API: passed as the factory argument (`PluginAppApi`)
-- Types: `@stream-kit/plugin` or `@stream-kit/app-types`
-- Shared utilities: `@stream-kit/core`
-- Svelte UI (custom views/widgets): `@stream-kit/ui` as a dev dependency; runtime from plugin host
+- Types: `@cuespark/plugin` or `@cuespark/app-types`
+- Shared utilities: `@cuespark/core`
+- Svelte UI (custom views/widgets): `@cuespark/ui` as a dev dependency; runtime from plugin host
 
-Value imports from `@stream-kit/plugin` in external plugin bundles resolve to the empty plugin-host shim — use `import type` only in zip plugins.
+Value imports from `@cuespark/plugin` in external plugin bundles resolve to the empty plugin-host shim — use `import type` only in zip plugins.

@@ -10,7 +10,7 @@ alwaysApply: false
 
 # Package boundaries
 
-## `@stream-kit/ui`
+## `@cuespark/ui`
 
 App-agnostic Svelte primitives. **Do not** import from `packages/app`, `#lib`, SvelteKit routes, app stores, app i18n, or Tauri. Keep exports theme-token based; the app supplies Tailwind tokens.
 
@@ -18,15 +18,15 @@ App-agnostic Svelte primitives. **Do not** import from `packages/app`, `#lib`, S
 
 | Import from | For |
 | --- | --- |
-| `@stream-kit/plugin` | Types (`Plugin`, `PluginAppApi`, `HandlerDefinitionProps`, …) — prefer `import type` |
-| `@stream-kit/core` | Runtime helpers (`getFieldValue` patterns, interpolate, conditions) |
-| `@stream-kit/ui/<subpath>` | Shared UI components |
+| `@cuespark/plugin` | Types (`Plugin`, `PluginAppApi`, `HandlerDefinitionProps`, …) — prefer `import type` |
+| `@cuespark/core` | Runtime helpers (`getFieldValue` patterns, interpolate, conditions) |
+| `@cuespark/ui/<subpath>` | Shared UI components |
 
 Do not import other first-party plugin packages as hard dependencies for cross-plugin features — use `app.plugins.get` / `tryGet` helpers.
 
 ## First-party `$lib` alias
 
-The app itself uses `#lib` / `#db` subpath imports (SvelteKit 3). For monorepo plugins only, Vite still resolves `$lib` → `packages/app/src/lib` (`create-vite-build-config.js`), and `$app/env` / `$app/env/public` → stubs in `packages/plugin/stubs`. Treat that as **monorepo-only**. Prefer `@stream-kit/ui` or plugin-local code for anything that should stay portable; don’t grow new `$lib` couplings for shared UI.
+The app itself uses `#lib` / `#db` subpath imports (SvelteKit 3). For monorepo plugins only, Vite still resolves `$lib` → `packages/app/src/lib` (`create-vite-build-config.js`), and `$app/env` / `$app/env/public` → stubs in `packages/plugin/stubs`. Treat that as **monorepo-only**. Prefer `@cuespark/ui` or plugin-local code for anything that should stay portable; don’t grow new `$lib` couplings for shared UI.
 
 ## App
 

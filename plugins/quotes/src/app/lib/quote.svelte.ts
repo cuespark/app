@@ -1,4 +1,4 @@
-import type { Modal } from '@stream-kit/plugin/action';
+import type { Modal } from '@cuespark/plugin/action';
 
 import type { QuoteRecord } from '../../lib/types';
 import QuoteForm from '../ui/quote-form.svelte';

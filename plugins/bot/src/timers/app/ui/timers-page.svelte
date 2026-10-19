@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { PluginCustomViewProps } from '@cuespark/plugin';
 
 	import { SvelteSet } from 'svelte/reactivity';
 
-	import { Container } from '@stream-kit/ui/container';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { Container } from '@cuespark/ui/container';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import { tryGetTimersService } from '../lib/get-timers';
 	import { Timer } from '../lib/timer.svelte';

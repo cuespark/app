@@ -1,6 +1,6 @@
 import type { ActionHandler } from './action-handler.svelte';
 import type { VariableDefinition } from './handler/field';
-import type { HandlerFieldVariable } from '@stream-kit/ui/types';
+import type { HandlerFieldVariable } from '@cuespark/ui/types';
 
 import { getHandlerFieldValue } from './handler-field';
 

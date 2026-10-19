@@ -1,4 +1,4 @@
-import { contextToVariables as contextToVariablesCore } from '@stream-kit/core';
+import { contextToVariables as contextToVariablesCore } from '@cuespark/core';
 
 import type { ProcessEventContext } from '../contexts';
 

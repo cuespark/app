@@ -5,10 +5,10 @@
 
 	import { getActionGroups } from '#db/repositories/actions.js';
 
-	import { Button } from '@stream-kit/ui/button';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { InputSelect, InputText, InputTextSelect, Label } from '@stream-kit/ui/input';
-	import { VariablePopover } from '@stream-kit/ui/variable-popover';
+	import { Button } from '@cuespark/ui/button';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { InputSelect, InputText, InputTextSelect, Label } from '@cuespark/ui/input';
+	import { VariablePopover } from '@cuespark/ui/variable-popover';
 
 	import { tooltip } from '#lib/attachments/index.js';
 	import {

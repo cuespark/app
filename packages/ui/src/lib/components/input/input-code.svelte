@@ -10,10 +10,10 @@
 
 	import {
 		configureMonacoTypescript,
-		defineStreamKitMonacoThemes,
+		defineCuesparkMonacoThemes,
 		ensureMonacoEnvironment,
 		registerModelVariables,
-		STREAM_KIT_MONACO_THEMES,
+		CUESPARK_MONACO_THEMES,
 		warmupMonacoTypescript,
 		withMonacoProjectReference
 	} from '../../monaco';
@@ -100,7 +100,7 @@
 	function createOverflowWidgetsHost(): HTMLDivElement {
 		const host = document.createElement('div');
 		// Monaco scopes suggest/hover CSS under `.monaco-editor` — same pattern as Monaco's multiDiffEditor.
-		host.className = 'monaco-editor stream-kit-monaco-overflow-host';
+		host.className = 'monaco-editor cuespark-monaco-overflow-host';
 		document.body.appendChild(host);
 		return host;
 	}
@@ -213,11 +213,11 @@
 			}
 
 			monaco = monacoModule;
-			defineStreamKitMonacoThemes(monaco);
+			defineCuesparkMonacoThemes(monaco);
 			// Monaco themes are global; every editor follows the host's data-theme.
 			stopColorSchemeSync?.();
 			stopColorSchemeSync = onColorSchemeChange((scheme) => {
-				monaco?.editor.setTheme(STREAM_KIT_MONACO_THEMES[scheme]);
+				monaco?.editor.setTheme(CUESPARK_MONACO_THEMES[scheme]);
 			});
 
 			const editorLanguage = language === 'json' ? 'json' : 'typescript';
@@ -232,7 +232,7 @@
 				model,
 				value: model ? undefined : source,
 				language: model ? undefined : editorLanguage,
-				theme: STREAM_KIT_MONACO_THEMES[getColorScheme()],
+				theme: CUESPARK_MONACO_THEMES[getColorScheme()],
 				automaticLayout: true,
 				...(useOverflowHost && overflowWidgetsHost
 					? {

@@ -4,7 +4,7 @@ import "./disclose-version-CI8I6yeK.js";
 import { C as P, D as F, d as I, g as L, n as R, o as z, r as B, x as V } from "./animations-complete-2GhqX7WL.js";
 import { a as te, i as H, n as U } from "./use-id-BW6hjw-g.js";
 import { a as ne, d as re, i as ie, o as ae, p as oe, r as se, s as ce, t as le } from "./dom-9pAGmv2P.js";
-import { t as ue } from "./scroll-area-DXaKUX2U.js";
+import { t as ue } from "./scroll-area-an0D3CnW.js";
 //#region ../../node_modules/.pnpm/svelte-toolbelt@0.10.6_@sve_61a373d23e0427b3790b60c19a185d1b/node_modules/svelte-toolbelt/dist/utils/sr-only-styles.js
 var W = {
 	position: "absolute",

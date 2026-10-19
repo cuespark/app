@@ -5,8 +5,8 @@ import { DatabaseSync } from 'node:sqlite';
 
 const appData =
 	process.platform === 'win32'
-		? join(process.env.APPDATA, 'app.stream-kit')
-		: join(homedir(), '.local', 'share', 'app.stream-kit');
+		? join(process.env.APPDATA, 'app.cuespark')
+		: join(homedir(), '.local', 'share', 'app.cuespark');
 
 const db = new DatabaseSync(join(appData, 'app.db'));
 const rows = db.prepare('SELECT id, name, handlers, triggers FROM actions').all();

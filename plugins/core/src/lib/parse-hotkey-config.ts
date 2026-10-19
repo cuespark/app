@@ -1,4 +1,4 @@
-import type { ConditionGroupNode } from '@stream-kit/plugin';
+import type { ConditionGroupNode } from '@cuespark/plugin';
 
 import { findConditionTextValue } from './trigger-condition';
 

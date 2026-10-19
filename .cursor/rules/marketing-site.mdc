@@ -1,14 +1,14 @@
 ---
-description: Conventions for the Stream Kit marketing site (site/)
+description: Conventions for the Cuespark marketing site (site/)
 globs:
   - site/**
 ---
 
 # Marketing site
 
-The public marketing site lives in `site/` (`@stream-kit/site`). Dark-only. English copy for now.
+The public marketing site lives in `site/` (`@cuespark/site`). Dark-only. English copy for now.
 
-The site is **calm**: lots of whitespace, large Outfit headings, few lines. It shares the app's tokens, fonts, radius scale and `@stream-kit/ui` components, but **not** the blueprint chrome (no `GridFrame`, `SectionRule`, `Crosshair`, `CellGrid`, numbered `Eyebrow`s or `blueprint-*` backgrounds).
+The site is **calm**: lots of whitespace, large Outfit headings, few lines. It shares the app's tokens, fonts, radius scale and `@cuespark/ui` components, but **not** the blueprint chrome (no `GridFrame`, `SectionRule`, `Crosshair`, `CellGrid`, numbered `Eyebrow`s or `blueprint-*` backgrounds).
 
 ## Route groups
 
@@ -41,7 +41,7 @@ Every public page must set `<svelte:head>` with a unique `title` and `meta name=
 
 - Same radius scale as the app: surfaces `rounded-xl`, controls `rounded-lg`, icon tiles/items `rounded-md`–`rounded-lg`.
 - Lines `border-rule`; cards and lists `Panel tone="solid"` or `bg-surface` + `border-rule`.
-- Controls: `@stream-kit/ui/button`, `@stream-kit/ui/input`, `Badge` — no hand-rolled fields or chips.
+- Controls: `@cuespark/ui/button`, `@cuespark/ui/input`, `Badge` — no hand-rolled fields or chips.
 - No decorative gradients or glow blobs; depth comes from `bg-surface` and `shadow-2xl shadow-black/40` on mocks only.
 - Mono only for code-like content (variables, file names, timestamps), not for labels or nav.
 
@@ -54,7 +54,7 @@ Every public page must set `<svelte:head>` with a unique `title` and `meta name=
 
 ## Stack reminders
 
-- SvelteKit + Tailwind v4 + `@stream-kit/ui`
+- SvelteKit + Tailwind v4 + `@cuespark/ui`
 - PocketBase for plugin catalog (see `pocketbase.mdc`)
 - Do not import Tauri APIs in `site/`
-- `@stream-kit/ui/input` needs `bits-ui`, `runed` and `svelte-toolbelt` in `ssr.noExternal` (`site/vite.config.ts`)
+- `@cuespark/ui/input` needs `bits-ui`, `runed` and `svelte-toolbelt` in `ssr.noExternal` (`site/vite.config.ts`)

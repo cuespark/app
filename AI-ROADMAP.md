@@ -1,13 +1,13 @@
-# Stream Kit — AI-roadmap
+# Cuespark — AI-roadmap
 
 > Laatst bijgewerkt: 19 oktober 2026 (AI-fundament op branch `feat/ai-foundation`, nog niet gemerged)
-> Doel: AI-features die Stream Kit onderscheiden van StreamElements en Streamer.bot, gebouwd op één gedeeld fundament.
+> Doel: AI-features die Cuespark onderscheiden van StreamElements en Streamer.bot, gebouwd op één gedeeld fundament.
 
 Legenda: `[x]` klaar · `[~]` deels klaar · `[ ]` nog open
 
 ## Visie
 
-Stream Kit ziet elk event van de stream (chat, follows, raids, OBS, hotkeys) en kan op alles reageren via acties. Een losse AI-chatbot heeft die context en die handen niet. De beste AI-features combineren dus **begrijpen** (wat gebeurt er, wat bedoelt de kijker) met **doen** (acties, OBS, TTS, overlays).
+Cuespark ziet elk event van de stream (chat, follows, raids, OBS, hotkeys) en kan op alles reageren via acties. Een losse AI-chatbot heeft die context en die handen niet. De beste AI-features combineren dus **begrijpen** (wat gebeurt er, wat bedoelt de kijker) met **doen** (acties, OBS, TTS, overlays).
 
 Volgorde van waarde:
 

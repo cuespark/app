@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { app } from '#lib/core/index.js';
 	import { useI18n } from '#lib/i18n.js';

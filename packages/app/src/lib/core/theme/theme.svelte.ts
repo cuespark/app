@@ -4,7 +4,7 @@ import { getSavedTheme, saveTheme } from '../settings/settings-store';
 import { setWindowBackground } from '../window';
 
 /** Mirrors the saved mode so app.html can apply it before first paint (Tauri store is async). */
-export const THEME_STORAGE_KEY = 'stream-kit.theme';
+export const THEME_STORAGE_KEY = 'cuespark.theme';
 export const DEFAULT_THEME: ThemeMode = 'dark';
 
 export class Theme {

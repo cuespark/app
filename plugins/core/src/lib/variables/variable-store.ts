@@ -3,7 +3,7 @@ import type {
 	PluginAppApi,
 	PluginAppRecordCollectionApi,
 	PluginStore
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 import { createSubscriber } from 'svelte/reactivity';
 
 import { extractUsername } from './extract-username';

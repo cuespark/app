@@ -4,9 +4,9 @@ export type {
 	CommandRecord,
 	CommandSource,
 	NewCommandRecord
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
-import type { CommandPermissions, CommandSource } from '@stream-kit/plugin';
+import type { CommandPermissions, CommandSource } from '@cuespark/plugin';
 
 export const DEFAULT_COMMAND_GROUP = 'default';
 

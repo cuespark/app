@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { PluginCustomViewProps } from '@cuespark/plugin';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Container } from '@stream-kit/ui/container';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Container } from '@cuespark/ui/container';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import { webhooks } from '../../lib/webhooks/webhooks.svelte';
 	import { Webhook } from './webhook.svelte';
@@ -40,7 +40,7 @@
 	<EmptyState
 		icon="ri:webhook-line"
 		title={t('No webhooks yet')}
-		description={t('Create a webhook to let other apps and devices start actions in Stream Kit.')}
+		description={t('Create a webhook to let other apps and devices start actions in Cuespark.')}
 		actionLabel={t('Add Webhook')}
 		onAction={() => Webhook.createDraft().open()}
 	/>

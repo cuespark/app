@@ -3,7 +3,7 @@ import {
 	interpolateVariables,
 	type HandlerFieldInstance,
 	type HandlerTriggerContext
-} from '@stream-kit/core';
+} from '@cuespark/core';
 
 import type { VariableStore } from './lib/variables/variable-store';
 

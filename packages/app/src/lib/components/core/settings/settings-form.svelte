@@ -4,7 +4,7 @@
 	import type { SettingsFormErrors } from '#lib/core/settings/validate-settings.js';
 
 	import SettingsFieldGroup from '#lib/components/core/settings/settings-field-group.svelte';
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	type Props = {
 		context: SettingsContext;

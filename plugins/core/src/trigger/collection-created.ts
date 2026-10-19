@@ -1,4 +1,4 @@
-import type { TriggerDefinitionProps } from '@stream-kit/plugin';
+import type { TriggerDefinitionProps } from '@cuespark/plugin';
 
 import type { CollectionStore } from '../lib/collections/collection-store';
 import type { CollectionCreatedContext } from '../lib/collections/types';

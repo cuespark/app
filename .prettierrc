@@ -16,7 +16,7 @@
 		"",
 		"<THIRD_PARTY_MODULES>",
 		"",
-		"^@stream-kit/(.*)$",
+		"^@cuespark/(.*)$",
 		"",
 		"^#(lib|db)(/.*)?$",
 		"",

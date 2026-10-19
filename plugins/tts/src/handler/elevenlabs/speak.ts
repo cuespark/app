@@ -2,7 +2,7 @@ import type {
 	ElevenLabsNumericVoiceSetting,
 	ElevenLabsVoiceSettings
 } from '../../lib/elevenlabs/types';
-import type { HandlerDefinitionProps, PluginAppApi } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps, PluginAppApi } from '@cuespark/plugin';
 
 import { resolveFieldText, resolveNumberField, resolveVoiceFieldText } from '../../get-field-value';
 import { elevenlabs } from '../../lib/elevenlabs';

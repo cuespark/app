@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { Cell, CellGrid } from '@stream-kit/ui/blueprint';
-	import { Container } from '@stream-kit/ui/container';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { Cell, CellGrid } from '@cuespark/ui/blueprint';
+	import { Container } from '@cuespark/ui/container';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
-	import type { PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { PluginCustomViewProps } from '@cuespark/plugin';
 
 	import { Connection } from '../lib/connection.svelte';
 	import { tryGetConnectionsService } from '../lib/get-connections';

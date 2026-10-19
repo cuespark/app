@@ -6,7 +6,7 @@ import { createOverlayWsHub, resolvePocketBaseUrl } from '../overlay-ws/hub.mjs'
  */
 export function overlayWsPlugin(options = {}) {
 	return {
-		name: 'stream-kit-overlay-ws',
+		name: 'cuespark-overlay-ws',
 		configureServer(server) {
 			const httpServer = server.httpServer;
 			if (!httpServer) {

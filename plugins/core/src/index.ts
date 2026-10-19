@@ -10,7 +10,7 @@ import type {
 
 	SettingsVisibilityContext
 
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
 
 

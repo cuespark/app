@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Connection } from '../lib/connection.svelte';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { InputSwitch, InputText } from '@stream-kit/ui/input';
+	import { Alert } from '@cuespark/ui/alert';
+	import { InputSwitch, InputText } from '@cuespark/ui/input';
 
 	import { getConnectionsService } from '../lib/get-connections';
 

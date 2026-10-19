@@ -5,7 +5,7 @@ import type {
 	SelectItem,
 	SettingsContext,
 	SettingsVisibilityContext
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
 import { getTrimmedValue } from '../settings-helpers';
 import { createVoiceOneOfField } from '../voice-one-of-field';

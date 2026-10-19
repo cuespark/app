@@ -20,7 +20,7 @@ mod updater;
 use tauri::Manager;
 
 #[cfg(windows)]
-const WINDOWS_APP_USER_MODEL_ID: &str = "StreamKit.App";
+const WINDOWS_APP_USER_MODEL_ID: &str = "Cuespark.App";
 
 #[cfg(windows)]
 fn configure_windows_app_identity() -> windows::core::Result<()> {

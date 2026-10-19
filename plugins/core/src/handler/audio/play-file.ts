@@ -1,5 +1,5 @@
-import type { HandlerDefinitionProps } from '@stream-kit/plugin';
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps } from '@cuespark/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import { getFieldValue } from '../../get-field-value';
 import { playAudioFile } from '../../lib/audio';

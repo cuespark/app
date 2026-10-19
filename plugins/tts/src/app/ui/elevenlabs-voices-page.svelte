@@ -1,20 +1,20 @@
 <script lang="ts">
 	import type { ElevenLabsVoice } from '../../lib/elevenlabs/types';
-	import type { PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { PluginCustomViewProps } from '@cuespark/plugin';
 
 	import Icon from '@iconify/svelte';
 	import { onDestroy, onMount } from 'svelte';
 
-	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { CopyButton } from '@stream-kit/ui/copy-button';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { InputText } from '@stream-kit/ui/input';
-	import { Pagination, Paginator } from '@stream-kit/ui/pagination';
-	import { ToggleGroup } from '@stream-kit/ui/toggle-group';
+	import { tooltip } from '@cuespark/ui/attachments';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { CopyButton } from '@cuespark/ui/copy-button';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { InputText } from '@cuespark/ui/input';
+	import { Pagination, Paginator } from '@cuespark/ui/pagination';
+	import { ToggleGroup } from '@cuespark/ui/toggle-group';
 
 	import {
 		canBackUpVoice,

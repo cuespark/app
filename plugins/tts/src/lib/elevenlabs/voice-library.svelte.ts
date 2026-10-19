@@ -1,6 +1,6 @@
 import type { ElevenLabsVoice, ElevenLabsVoiceTuning } from './types';
 import type { ElevenLabsVoiceBackup } from './voice-backups.svelte';
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import VoiceCloneFormFooter from '../../app/ui/voice-clone-form-footer.svelte';
 import VoiceCloneForm from '../../app/ui/voice-clone-form.svelte';
@@ -273,7 +273,7 @@ export class ElevenLabsVoiceLibrary {
 	}
 }
 
-/** Modal model for tuning one voice. Saving stores it in Stream Kit, not at ElevenLabs. */
+/** Modal model for tuning one voice. Saving stores it in Cuespark, not at ElevenLabs. */
 export class VoiceTuningEditor {
 	values = $state<ElevenLabsVoiceTuning>(defaultVoiceTuning());
 	/** Audio tags placed before every message, e.g. `[heavy german accent]`. */

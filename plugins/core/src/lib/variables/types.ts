@@ -1,1 +1,1 @@
-export type { VariableScope } from '@stream-kit/plugin';
+export type { VariableScope } from '@cuespark/plugin';

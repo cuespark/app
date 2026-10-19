@@ -5,7 +5,7 @@
 
 	import { useSortable } from '@dnd-kit-svelte/svelte/sortable';
 
-	import { cn } from '@stream-kit/plugin/utils';
+	import { cn } from '@cuespark/plugin/utils';
 
 	import { getCommandsService } from '../lib/get-commands';
 	import CommandCard from './command-card.svelte';

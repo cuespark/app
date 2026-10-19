@@ -1,6 +1,6 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
-import type { ActionTrigger, TriggerDefinitionProps } from '@stream-kit/plugin';
-import type { ConditionGroupNode } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
+import type { ActionTrigger, TriggerDefinitionProps } from '@cuespark/plugin';
+import type { ConditionGroupNode } from '@cuespark/plugin';
 
 import type { ChatModerationContext } from '../lib/moderation-engine';
 import {

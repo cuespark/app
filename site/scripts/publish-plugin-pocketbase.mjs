@@ -1,5 +1,5 @@
 /**
- * Publish built plugin zips to PocketBase so https://stream-kit.app/api/plugins/<key>/manifest.json
+ * Publish built plugin zips to PocketBase so https://cuespark.app/api/plugins/<key>/manifest.json
  * (the update feed installed plugins poll) serves the same version as the GitHub distribution repos.
  *
  * Runs after `scripts/publish-plugin-distribution.mjs` in the Publish Plugins workflow, which leaves
@@ -188,7 +188,7 @@ async function publishRelease(pb, release, dryRun) {
 		plugin: plugin.id,
 		file: file.id,
 		version: manifest.version,
-		streamKitVersion: manifest.streamKitVersion ?? '',
+		cuesparkVersion: manifest.cuesparkVersion ?? '',
 		entry: manifest.entry ?? '',
 		downloadUrl: getDownloadUrl(key, manifest.version),
 		sha256,
@@ -235,7 +235,7 @@ async function main() {
 	}
 
 	if (!POCKETBASE_URL) {
-		throw new Error('Set PUBLIC_POCKETBASE_URL (e.g. https://api.stream-kit.app).');
+		throw new Error('Set PUBLIC_POCKETBASE_URL (e.g. https://api.cuespark.app).');
 	}
 
 	if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {

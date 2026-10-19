@@ -28,9 +28,9 @@ function createMockMessage(
 			liveChatId: 'test-live-chat-id',
 			authorChannelId: 'test-author-id',
 			publishedAt: new Date().toISOString(),
-			displayMessage: 'Test message from Stream Kit',
+			displayMessage: 'Test message from Cuespark',
 			textMessageDetails: {
-				messageText: 'Test message from Stream Kit'
+				messageText: 'Test message from Cuespark'
 			}
 		},
 		authorDetails: {
@@ -63,7 +63,7 @@ export function createTestChatMessageContext(): ChatMessageContext {
 		...createBase(),
 		user: 'TestUser',
 		userId: 'test-author-id',
-		message: 'Test message from Stream Kit',
+		message: 'Test message from Cuespark',
 		role: 'everyone',
 		raw
 	};

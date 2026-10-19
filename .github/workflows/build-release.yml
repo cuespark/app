@@ -21,8 +21,8 @@ concurrency:
 env:
     RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
     # Match packages/app/.env.production (baked into the frontend at build time).
-    PUBLIC_POCKETBASE_URL: https://api.stream-kit.app
-    PUBLIC_SITE_URL: https://stream-kit.app
+    PUBLIC_POCKETBASE_URL: https://api.cuespark.app
+    PUBLIC_SITE_URL: https://cuespark.app
     TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
     TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
 
@@ -69,7 +69,7 @@ jobs:
               with:
                   projectPath: packages/app
                   tagName: ${{ env.RELEASE_TAG }}
-                  releaseName: Stream Kit ${{ env.RELEASE_TAG }}
+                  releaseName: Cuespark ${{ env.RELEASE_TAG }}
                   releaseBody: 'See the assets to download and install this version.'
                   # Published right away: no manual "publish draft" step before updates roll out.
                   releaseDraft: false
@@ -132,7 +132,7 @@ jobs:
               run: cargo install msixbundle-cli
 
             - name: Build MSIX bundle
-              run: pnpm --filter @stream-kit/app tauri:windows:build -- --arch x64 --runner pnpm
+              run: pnpm --filter @cuespark/app tauri:windows:build -- --arch x64 --runner pnpm
 
             - name: Upload MSIX to GitHub Release
               uses: softprops/action-gh-release@v2

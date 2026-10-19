@@ -11,13 +11,13 @@ The Voice plugin turns what you say into actions and captions:
 - **Voice intents**: let AI recognize what you mean, however you word it.
 - **Live captions** in an OBS browser source, optionally **translated**.
 
-Speech is recognized **on your PC** with Whisper (whisper.cpp). Audio never leaves your computer. Only text goes to the Stream Kit cloud, and only for AI intents and translation.
+Speech is recognized **on your PC** with Whisper (whisper.cpp). Audio never leaves your computer. Only text goes to the Cuespark cloud, and only for AI intents and translation.
 
 ## Requirements
 
 - Windows x64 with a microphone
 - The [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe); most PCs already have it, and Voice → Settings tells you when it's missing
-- For voice intents and translation: a Stream Kit account on a plan that includes AI ([AI credits](/docs/plugins/ai-actions#ai-credits))
+- For voice intents and translation: a Cuespark account on a plan that includes AI ([AI credits](/docs/plugins/ai-actions#ai-credits))
 
 ## Setup
 
@@ -37,7 +37,7 @@ To get started:
 | Large v3 Turbo | 870 MB | Most accurate, slow on most CPUs                                              |
 
 3. **Start listening**. The level meter shows that your microphone works; **Hold to talk** tests push-to-talk.
-4. Optional: **Add example actions** creates a few actions in the group **Voice examples**: one that logs everything you say (see **Logs**), a voice command ("hallo Stream Kit"), an AI intent for taking a break, an OBS BRB scene and a Twitch greeting. The OBS and Twitch examples start disabled; set your scene or channel and enable them.
+4. Optional: **Add example actions** creates a few actions in the group **Voice examples**: one that logs everything you say (see **Logs**), a voice command ("hallo Cuespark"), an AI intent for taking a break, an OBS BRB scene and a Twitch greeting. The OBS and Twitch examples start disabled; set your scene or channel and enable them.
 
 Downloads are verified with a checksum and can be cancelled. The same page has the microphone, language, captions, voice command and advanced settings. **Plugins → Voice → Configure** only points to this page.
 
@@ -47,7 +47,7 @@ Downloads are verified with a checksum and can be cancelled. The same page has t
 
 Hold a key, say a command, release. Three ways to set it up:
 
-- **Hotkey**: set **Push-to-talk hotkey** on Voice → Settings. The key is captured by Stream Kit, so your game won't see it. Pick a key you don't use otherwise.
+- **Hotkey**: set **Push-to-talk hotkey** on Voice → Settings. The key is captured by Cuespark, so your game won't see it. Pick a key you don't use otherwise.
 - **Stream Deck**: create one action with the Stream Deck **Key Down** trigger and the **Start push-to-talk** handler, and one with **Key Up** and **Stop push-to-talk**.
 - **Voice → Settings**: hold **Hold to talk** to test.
 
@@ -89,7 +89,7 @@ Phrases, intents and cooldowns are settings of the trigger: negating them or com
 | ---------------------------------------------- | ------------------------------------------- |
 | **Start listening** / **Stop listening**       | Load or unload speech recognition           |
 | **Start push-to-talk** / **Stop push-to-talk** | For Stream Deck Key Down / Key Up           |
-| **Turn captions on or off**                    | On, off or toggle until Stream Kit restarts |
+| **Turn captions on or off**                    | On, off or toggle until Cuespark restarts |
 | **Set caption translation**                    | Change the translation language             |
 | **Clear captions**                             | Remove all lines from the Captions overlay  |
 

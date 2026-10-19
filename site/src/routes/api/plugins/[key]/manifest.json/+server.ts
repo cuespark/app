@@ -40,7 +40,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			icon: plugin.icon,
 			entry: version.entry,
 			dependencies: PLUGIN_DEPENDENCIES[plugin.key] ?? [],
-			streamKitVersion: version.streamKitVersion,
+			cuesparkVersion: version.cuesparkVersion,
 			downloadUrl: pocketbaseFileUrl(file),
 			sha256: file.sha256
 		},

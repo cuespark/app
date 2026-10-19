@@ -10,7 +10,7 @@ const SVELTE_EXAMPLE_TEST_HANDLERS: OverlayTestHandlerDefinition[] = [
 	{
 		label: 'Sample event',
 		event: 'test:sample',
-		payload: { message: 'Hello from Stream Kit' }
+		payload: { message: 'Hello from Cuespark' }
 	}
 ];
 
@@ -26,7 +26,7 @@ const SVELTE_EXAMPLE_ACTIONS: OverlayActionPresetJson[] = [
 				fields: [
 					{ key: 'overlay', value: OVERLAY_SELF_FIELD_TOKEN },
 					{ key: 'event', value: 'test:sample' },
-					{ key: 'payload', value: '{"message":"Hello from Stream Kit"}' }
+					{ key: 'payload', value: '{"message":"Hello from Cuespark"}' }
 				]
 			}
 		]

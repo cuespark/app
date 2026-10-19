@@ -1,41 +1,41 @@
 ---
-title: "@stream-kit/app-types"
-description: "Thin compatibility package that re-exports all types from `@stream-kit/plugin`."
+title: "@cuespark/app-types"
+description: "Thin compatibility package that re-exports all types from `@cuespark/plugin`."
 ---
 
-# @stream-kit/app-types
+# @cuespark/app-types
 
-Thin compatibility package that re-exports all types from `@stream-kit/plugin`.
+Thin compatibility package that re-exports all types from `@cuespark/plugin`.
 
 **Location:** `packages/app-types/`  
-**NPM name:** `@stream-kit/app-types`
+**NPM name:** `@cuespark/app-types`
 
 ## Purpose
 
-Some tooling and older references expect types under an `@stream-kit/app-types` package name. This package avoids duplicating definitions:
+Some tooling and older references expect types under an `@cuespark/app-types` package name. This package avoids duplicating definitions:
 
 ```ts
 // packages/app-types/src/index.ts
-export type * from '@stream-kit/plugin';
+export type * from '@cuespark/plugin';
 ```
 
 ## Usage
 
 ```ts
-import type { Plugin, PluginAppApi } from '@stream-kit/app-types';
+import type { Plugin, PluginAppApi } from '@cuespark/app-types';
 ```
 
-For new code, prefer importing directly from `@stream-kit/plugin`:
+For new code, prefer importing directly from `@cuespark/plugin`:
 
 ```ts
-import type { Plugin, PluginAppApi } from '@stream-kit/plugin';
+import type { Plugin, PluginAppApi } from '@cuespark/plugin';
 ```
 
 ## Dependencies
 
 | Package | Role |
 |---------|------|
-| `@stream-kit/plugin` | Source of all exported types |
+| `@cuespark/plugin` | Source of all exported types |
 
 There is no build step. TypeScript resolves types from source via the `exports` field in `package.json`.
 
@@ -44,7 +44,7 @@ There is no build step. TypeScript resolves types from source via the `exports` 
 The app package also exposes a runtime alias:
 
 ```ts
-import type { Plugin } from '@stream-kit/app/api';
+import type { Plugin } from '@cuespark/app/api';
 ```
 
-That entry re-exports `@stream-kit/plugin` as well. Use `@stream-kit/plugin` as the canonical import path for plugin development.
+That entry re-exports `@cuespark/plugin` as well. Use `@cuespark/plugin` as the canonical import path for plugin development.

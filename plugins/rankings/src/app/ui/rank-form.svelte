@@ -2,9 +2,9 @@
 	import type { UserRankingRecord } from '../../lib/types';
 	import type { Rank } from '../lib/rank.svelte';
 
-	import { Eyebrow } from '@stream-kit/ui/blueprint';
-	import { DataTable } from '@stream-kit/ui/data-table';
-	import { InputFile, InputOneOf, InputText } from '@stream-kit/ui/input';
+	import { Eyebrow } from '@cuespark/ui/blueprint';
+	import { DataTable } from '@cuespark/ui/data-table';
+	import { InputFile, InputOneOf, InputText } from '@cuespark/ui/input';
 	import { watch } from 'runed';
 
 	import { formatWatchTime } from '../../lib/extract-user';

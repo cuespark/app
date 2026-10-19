@@ -1,4 +1,4 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 import type { ChatMessage } from '@twurple/chat';
 
 import type {
@@ -81,7 +81,7 @@ function createMockChatMessage(overrides: Partial<ChatMessage> = {}): ChatMessag
 
 export function createTestChatMessageContext(app: PluginAppApi): ChatMessageContext {
 	const base = createBase(app);
-	const message = '!test hello from stream kit';
+	const message = '!test hello from cuespark';
 
 	setBadgeUrl('subscriber', '12', 'https://static-cdn.jtvnw.net/badges/v1/5d9f2208-5dd8-11e7-8513-2ff4adfae661/3');
 	setBadgeUrl('premium', '1', 'https://static-cdn.jtvnw.net/badges/v1/bbbe0db0-a598-423e-86d0-f9fb98ca1933/3');

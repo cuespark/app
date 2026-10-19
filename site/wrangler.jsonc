@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "stream-kit-site",
+	"name": "cuespark-site",
 	"main": ".svelte-kit/cloudflare/_worker.js",
 	"compatibility_date": "2026-07-31",
 	"compatibility_flags": ["nodejs_compat"],
@@ -9,7 +9,7 @@
 		"directory": ".svelte-kit/cloudflare"
 	},
 	"vars": {
-		"PUBLIC_POCKETBASE_URL": "https://api.stream-kit.app"
+		"PUBLIC_POCKETBASE_URL": "https://api.cuespark.app"
 	},
 	"durable_objects": {
 		"bindings": [

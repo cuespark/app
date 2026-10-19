@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { Role } from '../lib/role.svelte';
 
-	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Button } from '@stream-kit/ui/button';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { InputText, Label } from '@stream-kit/ui/input';
+	import { tooltip } from '@cuespark/ui/attachments';
+	import { Button } from '@cuespark/ui/button';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { InputText, Label } from '@cuespark/ui/input';
 
 	import { getRolesService } from '../lib/get-roles';
 

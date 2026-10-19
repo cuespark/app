@@ -6,7 +6,7 @@ import type {
 	FeedbackPayload,
 	GlobalConnectionSettings,
 	ReportEventInput,
-	StreamKitActionSummary
+	CuesparkActionSummary
 } from './types';
 
 type PendingRequest = {
@@ -43,7 +43,7 @@ function settingsEqual(a: GlobalConnectionSettings, b: GlobalConnectionSettings)
 	);
 }
 
-export class StreamKitClient {
+export class CuesparkClient {
 	#socket: WebSocket | null = null;
 	#nextId = 1;
 	#pending = new Map<string, PendingRequest>();
@@ -116,7 +116,7 @@ export class StreamKitClient {
 		await this.request('plugin:stream-deck:unregisterButton', { context });
 	}
 
-	async listActions(): Promise<StreamKitActionSummary[]> {
+	async listActions(): Promise<CuesparkActionSummary[]> {
 		const snapshot = await this.request<Array<{ id: number; name: string }>>('actions.getSnapshot');
 		return snapshot.map((action) => ({ id: action.id, name: action.name }));
 	}
@@ -146,7 +146,7 @@ export class StreamKitClient {
 		const socket = this.#socket;
 
 		if (!socket || socket.readyState !== WebSocket.OPEN) {
-			throw new Error('Not connected to Stream Kit API Server');
+			throw new Error('Not connected to Cuespark API Server');
 		}
 
 		const id = String(this.#nextId++);
@@ -154,7 +154,7 @@ export class StreamKitClient {
 		return new Promise<T>((resolve, reject) => {
 			const timer = setTimeout(() => {
 				this.#pending.delete(id);
-				reject(new Error(`Stream Kit request timed out: ${method}`));
+				reject(new Error(`Cuespark request timed out: ${method}`));
 			}, REQUEST_TIMEOUT_MS);
 
 			this.#pending.set(id, {
@@ -201,7 +201,7 @@ export class StreamKitClient {
 		const { host, port, token } = normalizeSettings(this.#settings);
 
 		if (!token) {
-			streamDeck.logger.warn('Stream Kit API token is not configured');
+			streamDeck.logger.warn('Cuespark API token is not configured');
 			this.#scheduleReconnect();
 			return;
 		}
@@ -209,7 +209,7 @@ export class StreamKitClient {
 		this.#closeSocket();
 
 		const url = `ws://${host}:${port}/ws?token=${encodeURIComponent(token)}`;
-		streamDeck.logger.info(`Connecting to Stream Kit API at ws://${host}:${port}/ws`);
+		streamDeck.logger.info(`Connecting to Cuespark API at ws://${host}:${port}/ws`);
 
 		await new Promise<void>((resolve) => {
 			const socket = new WebSocket(url);
@@ -265,7 +265,7 @@ export class StreamKitClient {
 				const wasConnected = this.#connected;
 				this.#connected = false;
 				this.#socket = null;
-				this.#rejectAll(new Error('Stream Kit connection closed'));
+				this.#rejectAll(new Error('Cuespark connection closed'));
 				if (wasConnected) {
 					void this.#emitLocal('disconnected', {});
 				}
@@ -279,7 +279,7 @@ export class StreamKitClient {
 					return;
 				}
 
-				fail(`Stream Kit WebSocket error: ${error.message}`);
+				fail(`Cuespark WebSocket error: ${error.message}`);
 			});
 		});
 	}
@@ -299,13 +299,13 @@ export class StreamKitClient {
 		}
 
 		this.#connected = true;
-		streamDeck.logger.info('Connected to Stream Kit API');
+		streamDeck.logger.info('Connected to Cuespark API');
 
 		try {
 			await this.#sendRequest('plugin:stream-deck:reportEvent', { type: 'connected' });
 		} catch (error) {
 			streamDeck.logger.warn(
-				`Stream Deck plugin methods unavailable (${String(error)}). Enable the Stream Deck plugin in Stream Kit.`
+				`Stream Deck plugin methods unavailable (${String(error)}). Enable the Stream Deck plugin in Cuespark.`
 			);
 		}
 	}
@@ -347,7 +347,7 @@ export class StreamKitClient {
 			if (frame.ok) {
 				pending.resolve(frame.result);
 			} else {
-				pending.reject(new Error(frame.error?.message || 'Stream Kit request failed'));
+				pending.reject(new Error(frame.error?.message || 'Cuespark request failed'));
 			}
 
 			return;
@@ -369,7 +369,7 @@ export class StreamKitClient {
 		await this.#connect();
 
 		if (!this.#socket || this.#socket.readyState !== WebSocket.OPEN || !this.#connected) {
-			throw new Error('Not connected to Stream Kit API Server');
+			throw new Error('Not connected to Cuespark API Server');
 		}
 	}
 
@@ -438,7 +438,7 @@ export class StreamKitClient {
 	}
 }
 
-export const streamKitClient = new StreamKitClient();
+export const cuesparkClient = new CuesparkClient();
 
 export function isFeedbackEvent(name: string): name is FeedbackEventName {
 	return (

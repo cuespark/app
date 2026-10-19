@@ -30,7 +30,7 @@ async function runBoot(): Promise<void> {
 	await app.auth.boot();
 
 	if (import.meta.env.DEV) {
-		await linkWorkspaceDevPlugins(import.meta.env.VITE_STREAM_KIT_WORKSPACE_ROOT);
+		await linkWorkspaceDevPlugins(import.meta.env.VITE_CUESPARK_WORKSPACE_ROOT);
 	}
 
 	await discoverAndLoadInstalledPlugins(app);

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { AiUsage, PluginWidgetProps } from '@stream-kit/plugin';
+	import type { AiUsage, PluginWidgetProps } from '@cuespark/plugin';
 
-	import { WidgetStat } from '@stream-kit/ui/widget';
+	import { WidgetStat } from '@cuespark/ui/widget';
 
 	let { app }: PluginWidgetProps = $props();
 
@@ -34,7 +34,7 @@
 </script>
 
 {#if !available}
-	<WidgetStat label={t('AI credits')} value="—" hint={t('Requires a Stream Kit plan with AI')} />
+	<WidgetStat label={t('AI credits')} value="—" hint={t('Requires a Cuespark plan with AI')} />
 {:else if usage}
 	<WidgetStat
 		label={t('AI credits')}

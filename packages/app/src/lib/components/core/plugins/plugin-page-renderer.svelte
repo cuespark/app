@@ -2,7 +2,7 @@
 	import type { PluginPageFormBlock } from '#lib/core/plugins/index.js';
 	import type { PluginMenuPageEntry } from '#lib/core/plugins/plugin-menu-pages.svelte.js';
 
-	import { PageBlocks } from '@stream-kit/ui/blocks';
+	import { PageBlocks } from '@cuespark/ui/blocks';
 
 	import { app } from '#lib/core/app-init.js';
 	import {

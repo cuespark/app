@@ -3,8 +3,8 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { Eyebrow } from '@stream-kit/ui/blueprint';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { Eyebrow } from '@cuespark/ui/blueprint';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import { getApp } from '#lib/core/registry.js';
 	import { cn } from '#lib/utils.js';

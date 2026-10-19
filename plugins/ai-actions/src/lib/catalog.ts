@@ -1,4 +1,4 @@
-import type { PluginAppApi, SelectItem } from '@stream-kit/plugin';
+import type { PluginAppApi, SelectItem } from '@cuespark/plugin';
 
 type HandlerDefinition = ReturnType<PluginAppApi['actions']['getHandlers']>[number];
 type TriggerDefinition = ReturnType<PluginAppApi['actions']['getTriggers']>[number];

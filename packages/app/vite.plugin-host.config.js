@@ -27,7 +27,7 @@ export default defineConfig({
 	],
 	resolve: {
 		alias: {
-			'@stream-kit/ui-internal': path.resolve(root, '../ui/src/lib')
+			'@cuespark/ui-internal': path.resolve(root, '../ui/src/lib')
 		}
 	},
 	build: {

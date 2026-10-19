@@ -1,5 +1,5 @@
 import type { VoiceSettings } from './settings';
-import type { PluginAppApi, SpeechStatus } from '@stream-kit/plugin';
+import type { PluginAppApi, SpeechStatus } from '@cuespark/plugin';
 
 import { currentSettings, toSpeechConfig } from './settings';
 

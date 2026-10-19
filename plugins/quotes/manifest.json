@@ -6,6 +6,6 @@
 	"icon": "ri:double-quotes-l",
 	"entry": "dist/index.js",
 	"dependencies": ["core", "bot", "twitch"],
-	"streamKitVersion": ">=0.1.0",
-	"updateManifestUrl": "https://stream-kit.app/api/plugins/quotes/manifest.json"
+	"cuesparkVersion": ">=0.1.0",
+	"updateManifestUrl": "https://cuespark.app/api/plugins/quotes/manifest.json"
 }

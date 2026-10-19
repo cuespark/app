@@ -2,7 +2,7 @@ import type { Window } from '@tauri-apps/api/window';
 
 import { availableMonitors } from '@tauri-apps/api/window';
 
-const WINDOW_BOUNDS_STORAGE_KEY = 'stream-kit:main-window-bounds';
+const WINDOW_BOUNDS_STORAGE_KEY = 'cuespark:main-window-bounds';
 const SAVE_DEBOUNCE_MS = 300;
 // Minimum visible strip (physical px) so the title bar stays reachable.
 const MIN_VISIBLE_PX = 64;

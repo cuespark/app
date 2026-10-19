@@ -1,17 +1,17 @@
 <script lang="ts">
 	import type { CorePluginApi } from '#lib/types/core-plugin-api.js';
-	import type { PluginAppApi } from '@stream-kit/plugin';
+	import type { PluginAppApi } from '@cuespark/plugin';
 
 	import Icon from '@iconify/svelte';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 	import {
 		Content as PopoverContent,
 		Root as PopoverRoot,
 		Trigger as PopoverTrigger
-	} from '@stream-kit/ui/popover';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { ScrollArea } from '@stream-kit/ui/scroll-area';
+	} from '@cuespark/ui/popover';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { ScrollArea } from '@cuespark/ui/scroll-area';
 
 	import { resolveApp } from '#lib/components/core/action/resolve-app.js';
 	import { resolveTranslate, type TranslateFn } from '#lib/components/core/action/resolve-translate.js';

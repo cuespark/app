@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Badge } from '@stream-kit/ui/badge';
-	import { WidgetList, WidgetRow } from '@stream-kit/ui/widget';
+	import { Badge } from '@cuespark/ui/badge';
+	import { WidgetList, WidgetRow } from '@cuespark/ui/widget';
 
 	import { useI18n } from '#lib/i18n.js';
 

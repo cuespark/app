@@ -1,24 +1,24 @@
 ---
-title: "@stream-kit/ui"
-description: "App-agnostic Svelte 5 UI primitives for Stream Kit. Used by the main app and provided to plugins through the plugin host import map."
+title: "@cuespark/ui"
+description: "App-agnostic Svelte 5 UI primitives for Cuespark. Used by the main app and provided to plugins through the plugin host import map."
 ---
 
-# @stream-kit/ui
+# @cuespark/ui
 
-App-agnostic Svelte 5 UI primitives for Stream Kit. Used by the main app and provided to plugins through the plugin host import map.
+App-agnostic Svelte 5 UI primitives for Cuespark. Used by the main app and provided to plugins through the plugin host import map.
 
 **Location:** `packages/ui/`  
-**NPM name:** `@stream-kit/ui` (public npm registry)
+**NPM name:** `@cuespark/ui` (public npm registry)
 
 ## Installation (plugin authors)
 
 Zip plugins that use declarative page blocks do not need this package. Add it as a **dev dependency** when you build custom Svelte views or dashboard widgets:
 
 ```bash
-npm install --save-dev @stream-kit/ui
+npm install --save-dev @cuespark/ui
 ```
 
-At runtime the app resolves `@stream-kit/ui/*` from `static/plugin-host/` via the import map. **Do not bundle** `@stream-kit/ui` into your plugin entry. Match the npm version to the Stream Kit app version you target.
+At runtime the app resolves `@cuespark/ui/*` from `static/plugin-host/` via the import map. **Do not bundle** `@cuespark/ui` into your plugin entry. Match the npm version to the Cuespark app version you target.
 
 ## Design rules
 
@@ -27,54 +27,54 @@ At runtime the app resolves `@stream-kit/ui/*` from `static/plugin-host/` via th
 - **Stable exports** — subpath exports are part of the public contract for the plugin host
 - **Svelte 5** — snippets, runes, and typed props throughout
 
-Plugin authors define declarative menu pages through `@stream-kit/plugin` page schemas. They should **not** import Svelte components from this package for menu pages; the app renderer maps blocks to these components.
+Plugin authors define declarative menu pages through `@cuespark/plugin` page schemas. They should **not** import Svelte components from this package for menu pages; the app renderer maps blocks to these components.
 
 ## Usage in the app
 
 ```svelte
 <script lang="ts">
-	import { Button } from '@stream-kit/ui/button';
-	import { Alert } from '@stream-kit/ui/alert';
+	import { Button } from '@cuespark/ui/button';
+	import { Alert } from '@cuespark/ui/alert';
 </script>
 ```
 
 Or from the barrel export:
 
 ```ts
-import { Button, Alert, tooltipSnippet } from '@stream-kit/ui';
+import { Button, Alert, tooltipSnippet } from '@cuespark/ui';
 ```
 
 ## Subpath exports
 
 | Subpath | Contents |
 |---------|----------|
-| `@stream-kit/ui` | Barrel: attachments, blocks, common components |
-| `@stream-kit/ui/alert` | Alert component |
-| `@stream-kit/ui/attachments` | Tooltip and other DOM attachments |
-| `@stream-kit/ui/badge` | Badge |
-| `@stream-kit/ui/blocks` | `PageBlocks`, `PageBlockRenderer` |
-| `@stream-kit/ui/blocks/types` | Page block schema types |
-| `@stream-kit/ui/button` | Button |
-| `@stream-kit/ui/codemirror` | CodeMirror editor helpers |
-| `@stream-kit/ui/command` | Command palette primitives |
-| `@stream-kit/ui/container` | Layout container |
-| `@stream-kit/ui/copy-button` | `CopyButton`, `CopyFeedback`, shared copy/copied icons |
-| `@stream-kit/ui/dialog` | Dialog |
-| `@stream-kit/ui/dropdown` | Dropdown menu |
-| `@stream-kit/ui/heading` | Heading |
-| `@stream-kit/ui/input` | Input fields |
-| `@stream-kit/ui/log-viewer` | Log viewer component |
-| `@stream-kit/ui/logo` | Stream Kit logo |
-| `@stream-kit/ui/nav` | Navigation helpers |
-| `@stream-kit/ui/popover` | Popover |
-| `@stream-kit/ui/scroll-area` | Scroll area |
-| `@stream-kit/ui/tooltip` | Tooltip |
-| `@stream-kit/ui/variable-popover` | Variable insertion popover |
-| `@stream-kit/ui/types` | Shared UI types |
+| `@cuespark/ui` | Barrel: attachments, blocks, common components |
+| `@cuespark/ui/alert` | Alert component |
+| `@cuespark/ui/attachments` | Tooltip and other DOM attachments |
+| `@cuespark/ui/badge` | Badge |
+| `@cuespark/ui/blocks` | `PageBlocks`, `PageBlockRenderer` |
+| `@cuespark/ui/blocks/types` | Page block schema types |
+| `@cuespark/ui/button` | Button |
+| `@cuespark/ui/codemirror` | CodeMirror editor helpers |
+| `@cuespark/ui/command` | Command palette primitives |
+| `@cuespark/ui/container` | Layout container |
+| `@cuespark/ui/copy-button` | `CopyButton`, `CopyFeedback`, shared copy/copied icons |
+| `@cuespark/ui/dialog` | Dialog |
+| `@cuespark/ui/dropdown` | Dropdown menu |
+| `@cuespark/ui/heading` | Heading |
+| `@cuespark/ui/input` | Input fields |
+| `@cuespark/ui/log-viewer` | Log viewer component |
+| `@cuespark/ui/logo` | Cuespark logo |
+| `@cuespark/ui/nav` | Navigation helpers |
+| `@cuespark/ui/popover` | Popover |
+| `@cuespark/ui/scroll-area` | Scroll area |
+| `@cuespark/ui/tooltip` | Tooltip |
+| `@cuespark/ui/variable-popover` | Variable insertion popover |
+| `@cuespark/ui/types` | Shared UI types |
 
 ## Page blocks
 
-`@stream-kit/ui/blocks` renders declarative plugin pages. Block types include:
+`@cuespark/ui/blocks` renders declarative plugin pages. Block types include:
 
 - `heading`, `text`, `alert`
 - `stack`, `grid` — layout containers
@@ -82,21 +82,21 @@ import { Button, Alert, tooltipSnippet } from '@stream-kit/ui';
 - `form` — settings-style fields inside a page
 - `table`, `log`, `code`, `separator`
 
-Plugins describe pages with `PluginPageDefinition` from `@stream-kit/plugin`; the app passes those blocks to `PageBlockRenderer`.
+Plugins describe pages with `PluginPageDefinition` from `@cuespark/plugin`; the app passes those blocks to `PageBlockRenderer`.
 
 ## Tooltips
 
 Prefer Svelte snippets for rich tooltip content:
 
 ```ts
-import { tooltipSnippet } from '@stream-kit/ui/attachments';
+import { tooltipSnippet } from '@cuespark/ui/attachments';
 ```
 
 Pass `tooltipSnippet(snippet, arg)` rather than building HTML strings in JavaScript. Use string tooltips only for trivial one-line text.
 
 ## Copy to clipboard
 
-All copy actions use `CopyButton` (or `CopyFeedback` + `COPY_ICON` / `COPIED_ICON` for custom triggers) from `@stream-kit/ui/copy-button`, so they share one icon pair, the green copied state, and the 2 second feedback window. `InputText copyable` uses the same helpers.
+All copy actions use `CopyButton` (or `CopyFeedback` + `COPY_ICON` / `COPIED_ICON` for custom triggers) from `@cuespark/ui/copy-button`, so they share one icon pair, the green copied state, and the 2 second feedback window. `InputText copyable` uses the same helpers.
 
 ## Peer dependencies
 
@@ -113,12 +113,12 @@ Consumers must provide:
 This package ships **source** (`src/`) directly. There is no separate dist bundle:
 
 ```bash
-pnpm --filter @stream-kit/ui check   # svelte-check
-pnpm --filter @stream-kit/ui dev     # watch mode
+pnpm --filter @cuespark/ui check   # svelte-check
+pnpm --filter @cuespark/ui dev     # watch mode
 ```
 
-The app plugin host resolves `@stream-kit/ui/*` subpaths through a generated import map (`build-plugin-host.mjs`).
+The app plugin host resolves `@cuespark/ui/*` subpaths through a generated import map (`build-plugin-host.mjs`).
 
 ## CodeMirror
 
-`@stream-kit/ui/codemirror` bundles editor setup for JSON, JavaScript, and Svelte with optional LSP integration (`codemirror-languageserver`, `svelte-language-server-web`). Used for script editors and structured config fields in the app.
+`@cuespark/ui/codemirror` bundles editor setup for JSON, JavaScript, and Svelte with optional LSP integration (`codemirror-languageserver`, `svelte-language-server-web`). Used for script editors and structured config fields in the app.

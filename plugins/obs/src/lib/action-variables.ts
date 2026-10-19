@@ -1,4 +1,4 @@
-import type { HandlerTriggerContext } from '@stream-kit/plugin';
+import type { HandlerTriggerContext } from '@cuespark/plugin';
 
 export function setActionVariables(
 	context: HandlerTriggerContext,

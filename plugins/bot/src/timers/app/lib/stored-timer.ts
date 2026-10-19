@@ -1,4 +1,4 @@
-import type { StoredActionHandler } from '@stream-kit/plugin/action';
+import type { StoredActionHandler } from '@cuespark/plugin/action';
 
 export type TimerPlatform = 'twitch' | 'youtube';
 

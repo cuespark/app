@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { app } from '#lib/core/index.js';
 	import { pluginUpdates } from '#lib/core/plugins/plugin-updates.svelte.js';

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { ActionQueueDefinition } from '#lib/core/action-queue/action-queues.svelte.js';
 
-	import { Cell, CellGrid } from '@stream-kit/ui/blueprint';
-	import { Container } from '@stream-kit/ui/container';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { Cell, CellGrid } from '@cuespark/ui/blueprint';
+	import { Container } from '@cuespark/ui/container';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import QueueCard from '#lib/components/core/queue/queue-card.svelte';
 	import { QueueEditForm } from '#lib/components/core/queue/queue-edit.svelte.js';

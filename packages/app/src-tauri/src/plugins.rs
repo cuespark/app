@@ -29,7 +29,7 @@ struct PluginManifest {
     pub dependencies: Vec<String>,
     #[serde(default)]
     pub optional_dependencies: Vec<String>,
-    pub stream_kit_version: Option<String>,
+    pub cuespark_version: Option<String>,
     pub update_manifest_url: Option<String>,
     pub download_url: Option<String>,
     pub sha256: Option<String>,
@@ -53,7 +53,7 @@ pub struct InstalledPluginManifest {
     pub entry: String,
     pub dependencies: Vec<String>,
     pub optional_dependencies: Vec<String>,
-    pub stream_kit_version: Option<String>,
+    pub cuespark_version: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub update_manifest_url: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -76,7 +76,7 @@ impl From<PluginManifest> for InstalledPluginManifest {
             entry: manifest.entry,
             dependencies: manifest.dependencies,
             optional_dependencies: manifest.optional_dependencies,
-            stream_kit_version: manifest.stream_kit_version,
+            cuespark_version: manifest.cuespark_version,
             update_manifest_url: manifest.update_manifest_url,
             download_url: manifest.download_url,
             sha256: manifest.sha256,
@@ -99,7 +99,7 @@ pub struct RemotePluginManifest {
     pub dependencies: Vec<String>,
     #[serde(default)]
     pub optional_dependencies: Vec<String>,
-    pub stream_kit_version: Option<String>,
+    pub cuespark_version: Option<String>,
     pub update_manifest_url: Option<String>,
     pub download_url: Option<String>,
     pub sha256: Option<String>,
@@ -116,7 +116,7 @@ impl From<PluginManifest> for RemotePluginManifest {
             entry: manifest.entry,
             dependencies: manifest.dependencies,
             optional_dependencies: manifest.optional_dependencies,
-            stream_kit_version: manifest.stream_kit_version,
+            cuespark_version: manifest.cuespark_version,
             update_manifest_url: manifest.update_manifest_url,
             download_url: manifest.download_url,
             sha256: manifest.sha256,
@@ -152,7 +152,7 @@ fn version_matches_requirement(app: &Version, requirement: &VersionReq) -> bool 
     false
 }
 
-fn validate_stream_kit_version(constraint: &str) -> Result<(), String> {
+fn validate_cuespark_version(constraint: &str) -> Result<(), String> {
     let trimmed = constraint.trim();
 
     if trimmed.is_empty() {
@@ -164,11 +164,11 @@ fn validate_stream_kit_version(constraint: &str) -> Result<(), String> {
     } else {
         VersionReq::parse(&format!(">={trimmed}"))
     }
-    .map_err(|error| format!("invalid streamKitVersion constraint '{trimmed}': {error}"))?;
+    .map_err(|error| format!("invalid cuesparkVersion constraint '{trimmed}': {error}"))?;
 
     if !version_matches_requirement(&app_version(), &requirement) {
         return Err(format!(
-            "plugin requires Stream Kit {trimmed}, but this app is {}",
+            "plugin requires Cuespark {trimmed}, but this app is {}",
             app_version()
         ));
     }
@@ -177,8 +177,8 @@ fn validate_stream_kit_version(constraint: &str) -> Result<(), String> {
 }
 
 fn validate_manifest_compatibility(manifest: &PluginManifest) -> Result<(), String> {
-    if let Some(stream_kit_version) = manifest.stream_kit_version.as_deref() {
-        validate_stream_kit_version(stream_kit_version)?;
+    if let Some(cuespark_version) = manifest.cuespark_version.as_deref() {
+        validate_cuespark_version(cuespark_version)?;
     }
 
     Ok(())
@@ -186,7 +186,7 @@ fn validate_manifest_compatibility(manifest: &PluginManifest) -> Result<(), Stri
 
 fn http_client() -> Result<Client, String> {
     Client::builder()
-        .user_agent(format!("StreamKit/{}", app_version()))
+        .user_agent(format!("Cuespark/{}", app_version()))
         .timeout(HTTP_TIMEOUT)
         .connect_timeout(HTTP_CONNECT_TIMEOUT)
         .build()
@@ -1022,9 +1022,9 @@ fn manifest_fetch_url(manifest_url: &str) -> String {
         .unwrap_or(0);
 
     if manifest_url.contains('?') {
-        format!("{manifest_url}&streamKitManifestCheck={cache_key}")
+        format!("{manifest_url}&cuesparkManifestCheck={cache_key}")
     } else {
-        format!("{manifest_url}?streamKitManifestCheck={cache_key}")
+        format!("{manifest_url}?cuesparkManifestCheck={cache_key}")
     }
 }
 

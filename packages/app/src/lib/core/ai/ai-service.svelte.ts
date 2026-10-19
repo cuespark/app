@@ -37,7 +37,7 @@ export type AiAccessCheck = (origin: string) => Promise<boolean>;
 
 /**
  * AI tasks (generate text, classify, translate) for the app and plugins.
- * Calls are metered in daily AI credits of the signed-in Stream Kit account.
+ * Calls are metered in daily AI credits of the signed-in Cuespark account.
  */
 export class AiService {
 	#auth: Auth;
@@ -149,7 +149,7 @@ export class AiService {
 		if (!this.#auth.user.subscription.aiEnabled) {
 			throw createAiError(
 				'subscription-required',
-				translate('Your Stream Kit plan does not include AI.')
+				translate('Your Cuespark plan does not include AI.')
 			);
 		}
 

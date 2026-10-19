@@ -57,7 +57,7 @@ class PluginUpdates {
 		if (!canApplyPluginUpdates()) {
 			throw new Error(
 				translate(
-					'Plugin updates cannot be installed while Stream Kit is running in development mode.'
+					'Plugin updates cannot be installed while Cuespark is running in development mode.'
 				)
 			);
 		}

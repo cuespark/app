@@ -1,6 +1,6 @@
 {
-  "publisher": "CN=Stream Kit B.V.",
-  "publisherDisplayName": "Stream Kit B.V.",
+  "publisher": "CN=Cuespark B.V.",
+  "publisherDisplayName": "Cuespark B.V.",
   "capabilities": {
     "general": [
       "internetClient"

@@ -1,5 +1,5 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
-import type { TriggerDefinitionProps } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
+import type { TriggerDefinitionProps } from '@cuespark/plugin';
 
 import type { ModerationContext } from '../../contexts';
 import { subscribeYouTubeEvent } from '../../lib/chat-setup';

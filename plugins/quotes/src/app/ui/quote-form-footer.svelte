@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Quote } from '../lib/quote.svelte';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { getQuotesService } from '../lib/get-quotes';
 

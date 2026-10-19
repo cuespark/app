@@ -1,6 +1,6 @@
 import type { editor } from 'monaco-editor';
 
-export const streamKitMonacoTheme: editor.IStandaloneThemeData = {
+export const cuesparkMonacoTheme: editor.IStandaloneThemeData = {
 	base: 'vs-dark',
 	inherit: true,
 	rules: [
@@ -53,7 +53,7 @@ export const streamKitMonacoTheme: editor.IStandaloneThemeData = {
 	}
 };
 
-export const streamKitMonacoLightTheme: editor.IStandaloneThemeData = {
+export const cuesparkMonacoLightTheme: editor.IStandaloneThemeData = {
 	base: 'vs',
 	inherit: true,
 	rules: [
@@ -106,13 +106,13 @@ export const streamKitMonacoLightTheme: editor.IStandaloneThemeData = {
 	}
 };
 
-export const STREAM_KIT_MONACO_THEMES = {
-	dark: 'stream-kit-dark',
-	light: 'stream-kit-light'
+export const CUESPARK_MONACO_THEMES = {
+	dark: 'cuespark-dark',
+	light: 'cuespark-light'
 } as const;
 
-/** Register both Stream Kit themes on a Monaco instance (idempotent). */
-export function defineStreamKitMonacoThemes(monaco: { editor: typeof editor }): void {
-	monaco.editor.defineTheme(STREAM_KIT_MONACO_THEMES.dark, streamKitMonacoTheme);
-	monaco.editor.defineTheme(STREAM_KIT_MONACO_THEMES.light, streamKitMonacoLightTheme);
+/** Register both Cuespark themes on a Monaco instance (idempotent). */
+export function defineCuesparkMonacoThemes(monaco: { editor: typeof editor }): void {
+	monaco.editor.defineTheme(CUESPARK_MONACO_THEMES.dark, cuesparkMonacoTheme);
+	monaco.editor.defineTheme(CUESPARK_MONACO_THEMES.light, cuesparkMonacoLightTheme);
 }

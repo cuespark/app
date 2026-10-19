@@ -3,9 +3,9 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { panelVariants } from '@stream-kit/ui/blueprint';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { InputText } from '@stream-kit/ui/input';
+	import { panelVariants } from '@cuespark/ui/blueprint';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { InputText } from '@cuespark/ui/input';
 
 	import { app } from '#lib/core/index.js';
 	import { isWideWidget } from '#lib/core/dashboard/dashboard-layout.js';

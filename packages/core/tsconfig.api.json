@@ -12,7 +12,7 @@
 		"skipLibCheck": true,
 		"strict": true,
 		"paths": {
-			"@stream-kit/core": ["./src/index.ts"],
+			"@cuespark/core": ["./src/index.ts"],
 			"#lib/locales/en.json": ["./stubs/locale-en.d.ts"],
 			"#lib/locales/nl.json": ["./stubs/locale-nl.d.ts"]
 		}

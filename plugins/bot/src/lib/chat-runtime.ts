@@ -1,9 +1,9 @@
 import type { BotSettings } from '../settings/bot-settings';
 import type { ChatModerationContext } from './moderation-engine';
 import type { TimerScheduler } from './timer-scheduler';
-import type { CommandRecord, PluginAppApi } from '@stream-kit/plugin';
+import type { CommandRecord, PluginAppApi } from '@cuespark/plugin';
 
-import { parseCommand } from '@stream-kit/core';
+import { parseCommand } from '@cuespark/core';
 
 import { createCooldownTracker } from '../commands/lib/cooldown';
 import { executeCommand } from '../commands/lib/execute-command';

@@ -1,5 +1,5 @@
-import type { ConditionGroupNode, ConditionLeafNode } from '@stream-kit/plugin';
-import { isFieldValueEmpty } from '@stream-kit/plugin/action';
+import type { ConditionGroupNode, ConditionLeafNode } from '@cuespark/plugin';
+import { isFieldValueEmpty } from '@cuespark/plugin/action';
 
 import { moderationConditionDefinitions } from '../../../lib/moderation-conditions';
 import { modRuleConditionEditor } from './mod-rule-condition-editor';

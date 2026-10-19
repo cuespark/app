@@ -1,6 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import { buildScriptProjectTypeFiles } from './build-script-extra-libs';
 import { openProjectInEditor } from '../opener/open-in-editor';
@@ -10,7 +10,7 @@ import type { UnwatchFn } from '../filesystem/types';
 
 const HANDLER_FILE = 'handler.ts';
 const POLL_INTERVAL_MS = 1_000;
-const SCRIPT_API_DIR = 'node_modules/@stream-kit/script-api';
+const SCRIPT_API_DIR = 'node_modules/@cuespark/script-api';
 
 const preparedProjectDirs = new Set<string>();
 const lastTypesFingerprint = new Map<string, string>();
@@ -26,7 +26,7 @@ function stripEditorReferenceDirectives(source: string): string {
 }
 
 const PACKAGE_JSON = {
-	name: 'stream-kit-action-script',
+	name: 'cuespark-action-script',
 	private: true,
 	type: 'module'
 } as const;
@@ -42,11 +42,11 @@ const TSCONFIG = {
 		isolatedModules: true,
 		noEmit: true
 	},
-	include: ['handler.ts', 'node_modules/@stream-kit/script-api/**/*.d.ts']
+	include: ['handler.ts', 'node_modules/@cuespark/script-api/**/*.d.ts']
 } as const;
 
 const SCRIPT_API_PACKAGE_JSON = {
-	name: '@stream-kit/script-api',
+	name: '@cuespark/script-api',
 	version: '0.0.0',
 	exports: {
 		'.': {

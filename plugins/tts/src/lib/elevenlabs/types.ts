@@ -29,7 +29,7 @@ export function isOwnedVoice(voice: ElevenLabsVoice): boolean {
 	return (ELEVENLABS_OWNED_VOICE_CATEGORIES as readonly string[]).includes(voice.category ?? '');
 }
 
-/** Stream Kit's own tuning for one voice (overrides the global defaults). */
+/** Cuespark's own tuning for one voice (overrides the global defaults). */
 export type ElevenLabsVoiceTuning = Required<
 	Pick<
 		ElevenLabsVoiceSettings,

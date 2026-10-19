@@ -4,8 +4,8 @@ import streamDeck from '@elgato/streamdeck';
 import {
 	asFeedbackPayload,
 	isFeedbackEvent,
-	streamKitClient
-} from './stream-kit-client';
+	cuesparkClient
+} from './cuespark-client';
 import type { ActionSettings, FeedbackPayload } from './types';
 
 type AnyAction = KeyAction<ActionSettings> | DialAction<ActionSettings>;
@@ -102,7 +102,7 @@ async function applyFeedback(name: string, payload: FeedbackPayload): Promise<vo
 }
 
 export function bindFeedbackHandlers(): void {
-	streamKitClient.onEvent((event, payload) => {
+	cuesparkClient.onEvent((event, payload) => {
 		if (!isFeedbackEvent(event)) {
 			return;
 		}

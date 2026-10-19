@@ -27,7 +27,7 @@ export {
 	resolveOneOfFieldText,
 	splitCronParts,
 	withActionVariables
-} from '@stream-kit/core';
+} from '@cuespark/core';
 
 export type {
 	CommandMatch,
@@ -41,4 +41,4 @@ export type {
 	OneOfFieldValue,
 	ParsedCommandMessage,
 	TextSelectTextFieldValue
-} from '@stream-kit/core';
+} from '@cuespark/core';

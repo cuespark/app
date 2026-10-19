@@ -11,11 +11,11 @@ The AI plugin adds AI to your [actions](/docs/guide/actions):
 - **Generate text** and **Classify** handlers: write a reply or pick a category inside any action.
 - **Chat message intent** trigger: start an action when a chat message means something, however it is worded.
 
-All AI runs on the Stream Kit cloud with Claude (Anthropic) and spends your daily [AI credits](#ai-credits).
+All AI runs on the Cuespark cloud with Claude (Anthropic) and spends your daily [AI credits](#ai-credits).
 
 ## Requirements
 
-- A signed-in Stream Kit account on a plan that includes AI
+- A signed-in Cuespark account on a plan that includes AI
 - The plugins whose triggers and handlers you want to use (for example [Twitch](/docs/plugins/twitch) for chat, [OBS](/docs/plugins/obs) for scenes)
 - For **Chat message intent**: the [Bot](/docs/plugins/bot) plugin with Twitch and/or YouTube connected. If the Bot plugin starts later than your actions, intent triggers connect as soon as it is running.
 
@@ -29,12 +29,12 @@ All AI runs on the Stream Kit cloud with Claude (Anthropic) and spends your dail
 ## Create action with AI
 
 1. The plugin collects the triggers and handlers of your **enabled** plugins, including field options such as OBS scenes.
-2. Your description and that list are sent to the Stream Kit cloud, which asks Claude to build the action.
+2. Your description and that list are sent to the Cuespark cloud, which asks Claude to build the action.
 3. The result is checked against your installed triggers and handlers. When something does not match, the AI gets one chance to correct it.
 4. The draft is stored under **Drafts** and opens in the action editor.
 5. When you save it in the editor, the action is published to your actions and removed from **Drafts**.
 
-Every generated action is kept as a draft until you publish it, so you can close the editor and come back later. From the **Drafts** list you can open a draft again or delete it. Drafts sync with your Stream Kit account like other plugin data. Anything the AI could not build (for example a handler from a plugin you have not enabled) is listed under **Check the draft**.
+Every generated action is kept as a draft until you publish it, so you can close the editor and come back later. From the **Drafts** list you can open a draft again or delete it. Drafts sync with your Cuespark account like other plugin data. Anything the AI could not build (for example a handler from a plugin you have not enabled) is listed under **Check the draft**.
 
 Example prompts:
 
@@ -106,8 +106,8 @@ AI credits are a daily budget per account that resets at midnight UTC. Your subs
 | Translation ([Voice](/docs/plugins/voice) captions, `app.ai.translate`) | ≈1 per 1000 characters |
 | Create action with AI (each attempt; a correction round counts as another) | 10 |
 
-The **Create action with AI** page and the **AI credits** widget show how many are left. Calls that fail on the Stream Kit side are not charged; a request the AI declines is.
+The **Create action with AI** page and the **AI credits** widget show how many are left. Calls that fail on the Cuespark side are not charged; a request the AI declines is.
 
 ## Other plugins and AI
 
-Other plugins can use the same credits through [`app.ai`](/docs/developers/plugin-api#ai-appai). The first time a plugin wants to use AI, Stream Kit asks whether you allow it. You can change your answer later under **AI access** on the plugin's page in **Plugins**. The AI plugin itself and your own scripts don't ask.
+Other plugins can use the same credits through [`app.ai`](/docs/developers/plugin-api#ai-appai). The first time a plugin wants to use AI, Cuespark asks whether you allow it. You can change your answer later under **AI access** on the plugin's page in **Plugins**. The AI plugin itself and your own scripts don't ask.

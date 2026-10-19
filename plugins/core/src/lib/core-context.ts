@@ -1,4 +1,4 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import type { ActionLogService } from './logs/action-log';
 import type { CollectionStore } from './collections/collection-store';

@@ -12,11 +12,11 @@ const appRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const host = process.env.TAURI_DEV_HOST;
 // Set by `scripts/tauri-dev.mjs` when 1420 is taken; Tauri's devUrl is overridden to match.
-const devPort = Number(process.env.STREAM_KIT_DEV_PORT) || 1420;
+const devPort = Number(process.env.CUESPARK_DEV_PORT) || 1420;
 
 const PRODUCTION_PUBLIC_ENV = {
-	PUBLIC_POCKETBASE_URL: 'https://api.stream-kit.app',
-	PUBLIC_SITE_URL: 'https://stream-kit.app'
+	PUBLIC_POCKETBASE_URL: 'https://api.cuespark.app',
+	PUBLIC_SITE_URL: 'https://cuespark.app'
 };
 
 /**
@@ -60,7 +60,7 @@ export default defineConfig(({ mode, command }) => {
 			})
 		],
 		define: {
-			'import.meta.env.VITE_STREAM_KIT_WORKSPACE_ROOT': JSON.stringify(workspaceRoot)
+			'import.meta.env.VITE_CUESPARK_WORKSPACE_ROOT': JSON.stringify(workspaceRoot)
 		},
 		// Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
 		//
@@ -114,7 +114,7 @@ export default defineConfig(({ mode, command }) => {
 			format: 'es'
 		},
 		ssr: {
-			noExternal: ['@stream-kit/app', '@stream-kit/ui', '@stream-kit/script-api']
+			noExternal: ['@cuespark/app', '@cuespark/ui', '@cuespark/script-api']
 		}
 	};
 });

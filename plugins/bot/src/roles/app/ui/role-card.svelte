@@ -3,7 +3,7 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { Badge } from '@stream-kit/ui/badge';
+	import { Badge } from '@cuespark/ui/badge';
 
 	import { Role } from '../lib/role.svelte';
 	import { getRolesService } from '../lib/get-roles';

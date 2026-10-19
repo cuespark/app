@@ -1,5 +1,5 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
-import type { Action, ActionTrigger, ConditionGroupNode, FieldValue } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
+import type { Action, ActionTrigger, ConditionGroupNode, FieldValue } from '@cuespark/plugin';
 
 import type { ChatModerationContext } from './moderation-engine';
 import { subscribeBotChatMessages } from './chat-message-hub';

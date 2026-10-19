@@ -1,6 +1,6 @@
 ---
-'@stream-kit/app': patch
-'@stream-kit/pocketbase': patch
+'@cuespark/app': patch
+'@cuespark/pocketbase': patch
 ---
 
 fix; null error in pocketbase

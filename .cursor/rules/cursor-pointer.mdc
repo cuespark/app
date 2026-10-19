@@ -18,7 +18,7 @@ After each UI change, check every click/tap target:
 | Target | Required |
 | --- | --- |
 | `<a href>` | Covered by base CSS; add `cursor-pointer` if styling overrides cursor |
-| `<button>`, `@stream-kit/ui/button` | Covered by base CSS / `buttonVariants` |
+| `<button>`, `@cuespark/ui/button` | Covered by base CSS / `buttonVariants` |
 | Custom row/card openers (`<button>`, `<a>`) | `cursor-pointer` on the clickable element |
 | Non-semantic click targets (`<div onclick>`, grid rows) | **Must** include `cursor-pointer` |
 | Drag handles | `cursor-grab` / `active:cursor-grabbing` (not pointer) |
@@ -51,4 +51,4 @@ After each UI change, check every click/tap target:
 1. List click/tap targets in changed components (links, buttons, cards, list rows, icon actions).
 2. Confirm each shows pointer (or grab for drag handles).
 3. Prefer `<button type="button">` or `<a href>` over clickable `<div>`/`<span>`.
-4. When using `@stream-kit/ui/button`, do not remove its built-in `cursor-pointer` from `buttonVariants`.
+4. When using `@cuespark/ui/button`, do not remove its built-in `cursor-pointer` from `buttonVariants`.

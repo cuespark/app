@@ -1,4 +1,4 @@
-import type { PageBlock, PageDefinition } from '@stream-kit/ui/blocks/types';
+import type { PageBlock, PageDefinition } from '@cuespark/ui/blocks/types';
 
 export function isPageCustomViewDefinition(
 	page: PageDefinition

@@ -116,7 +116,7 @@ export const VARIABLE_DESCRIPTIONS = {
 	type: 'Stream Deck event type (`keyDown`, `keyUp`, `dialRotate`, …).',
 	device: 'Stream Deck device identifier.',
 	action: 'Stream Deck action UUID that fired the event.',
-	alias: 'Optional button alias configured in Stream Kit.',
+	alias: 'Optional button alias configured in Cuespark.',
 	coordinates: 'Button coordinates on the Stream Deck (`column`, `row`).',
 	settings: 'Action settings object from the Stream Deck button.',
 	isInMultiAction: 'Whether the button is part of a multi-action.',

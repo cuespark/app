@@ -175,16 +175,16 @@ importers:
       '@lezer/highlight':
         specifier: ^1.2.5
         version: 1.2.5
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../core
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../plugin
-      '@stream-kit/script-api':
+      '@cuespark/script-api':
         specifier: workspace:*
         version: link:../script-api
-      '@stream-kit/ui':
+      '@cuespark/ui':
         specifier: workspace:*
         version: link:../ui
       '@svelte-i18n/core':
@@ -290,13 +290,13 @@ importers:
       '@libsql/client':
         specifier: ^0.18.0
         version: 0.18.0
-      '@stream-kit/plugin-bot':
+      '@cuespark/plugin-bot':
         specifier: workspace:*
         version: link:../../plugins/bot
-      '@stream-kit/plugin-obs':
+      '@cuespark/plugin-obs':
         specifier: workspace:*
         version: link:../../plugins/obs
-      '@stream-kit/plugin-websocket':
+      '@cuespark/plugin-websocket':
         specifier: workspace:*
         version: link:../../plugins/websocket
       '@sveltejs/adapter-static':
@@ -371,7 +371,7 @@ importers:
 
   packages/app-types:
     dependencies:
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../plugin
 
@@ -381,7 +381,7 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1
     devDependencies:
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../app
       '@twurple/api':
@@ -411,14 +411,14 @@ importers:
 
   packages/plugin:
     dependencies:
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../app
-      '@stream-kit/ui':
+      '@cuespark/ui':
         specifier: workspace:*
         version: link:../ui
       '@types/node':
@@ -442,14 +442,14 @@ importers:
 
   packages/plugin-template:
     dependencies:
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../plugin
       '@sveltejs/vite-plugin-svelte':
@@ -502,7 +502,7 @@ importers:
       '@lezer/highlight':
         specifier: ^1.2.5
         version: 1.2.5
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../core
       codemirror-lang-svelte:
@@ -566,20 +566,20 @@ importers:
 
   plugins/ai-actions:
     dependencies:
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:
       '@iconify/svelte':
         specifier: ^5.2.2
         version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
-      '@stream-kit/ui':
+      '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@sveltejs/vite-plugin-svelte':
@@ -606,7 +606,7 @@ importers:
       '@dnd-kit/helpers':
         specifier: ^0.5.0
         version: 0.5.0
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
       runed:
@@ -616,13 +616,13 @@ importers:
       '@iconify/svelte':
         specifier: ^5.2.2
         version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
-      '@stream-kit/ui':
+      '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@sveltejs/vite-plugin-svelte':
@@ -643,17 +643,17 @@ importers:
 
   plugins/core:
     dependencies:
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
       sucrase:
         specifier: ^3.35.1
         version: 3.35.1
     devDependencies:
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
       '@sveltejs/vite-plugin-svelte':
@@ -674,14 +674,14 @@ importers:
 
   plugins/discord:
     dependencies:
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
       '@sveltejs/vite-plugin-svelte':
@@ -702,17 +702,17 @@ importers:
 
   plugins/obs:
     dependencies:
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
       obs-websocket-js:
         specifier: ^5.0.8
         version: 5.0.8
     devDependencies:
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
       '@sveltejs/vite-plugin-svelte':
@@ -733,7 +733,7 @@ importers:
 
   plugins/quotes:
     dependencies:
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
       runed:
@@ -743,13 +743,13 @@ importers:
       '@iconify/svelte':
         specifier: ^5.2.2
         version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
-      '@stream-kit/ui':
+      '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@sveltejs/vite-plugin-svelte':
@@ -776,7 +776,7 @@ importers:
       '@dnd-kit/helpers':
         specifier: ^0.5.0
         version: 0.5.0
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
       runed:
@@ -786,13 +786,13 @@ importers:
       '@iconify/svelte':
         specifier: ^5.2.2
         version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
-      '@stream-kit/ui':
+      '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@sveltejs/vite-plugin-svelte':
@@ -813,7 +813,7 @@ importers:
 
   plugins/stream-deck:
     dependencies:
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
       runed:
@@ -823,13 +823,13 @@ importers:
       '@iconify/svelte':
         specifier: ^5.2.2
         version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
-      '@stream-kit/ui':
+      '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@sveltejs/vite-plugin-svelte':
@@ -853,17 +853,17 @@ importers:
       '@elevenlabs/elevenlabs-js':
         specifier: ^2.70.0
         version: 2.70.0
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:
       '@iconify/svelte':
         specifier: ^5.2.2
         version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
       '@sveltejs/vite-plugin-svelte':
@@ -884,7 +884,7 @@ importers:
 
   plugins/twitch:
     dependencies:
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@twurple/api':
@@ -900,10 +900,10 @@ importers:
         specifier: ^8.2.0
         version: 8.2.0(@twurple/api@8.2.0(@twurple/auth@8.2.0))
     devDependencies:
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
       '@sveltejs/vite-plugin-svelte':
@@ -924,20 +924,20 @@ importers:
 
   plugins/voice:
     dependencies:
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:
       '@iconify/svelte':
         specifier: ^5.2.2
         version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
-      '@stream-kit/ui':
+      '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@sveltejs/vite-plugin-svelte':
@@ -958,20 +958,20 @@ importers:
 
   plugins/websocket:
     dependencies:
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:
       '@iconify/svelte':
         specifier: ^5.2.2
         version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
-      '@stream-kit/ui':
+      '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@sveltejs/vite-plugin-svelte':
@@ -992,14 +992,14 @@ importers:
 
   plugins/youtube:
     dependencies:
-      '@stream-kit/core':
+      '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:
-      '@stream-kit/app':
+      '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
-      '@stream-kit/plugin':
+      '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
       '@sveltejs/vite-plugin-svelte':
@@ -1023,7 +1023,7 @@ importers:
       '@iconify/svelte':
         specifier: ^5.2.2
         version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
-      '@stream-kit/ui':
+      '@cuespark/ui':
         specifier: workspace:*
         version: link:../packages/ui
       fflate:

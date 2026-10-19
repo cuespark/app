@@ -33,7 +33,7 @@ Every handler run has a time limit (default **2 minutes**, `DEFAULT_HANDLER_TIME
 
 - Handlers that wait on purpose declare `timeout` (ms, a function of the handler, or `null` for no limit — only for handlers that run a nested chain such as If).
 - Long waits must listen to `context.signal` and stop (release locks, remove listeners) when it aborts.
-- First-party plugins use `context.signal` directly instead of importing `abortableDelay` from `@stream-kit/plugin/action`, so they still load on an older app.
+- First-party plugins use `context.signal` directly instead of importing `abortableDelay` from `@cuespark/plugin/action`, so they still load on an older app.
 
 ```ts
 timeout: (handler) => Number(getFieldValue(handler.fields, 'duration-ms')) + 5_000,

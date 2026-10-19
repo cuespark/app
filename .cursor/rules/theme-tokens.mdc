@@ -12,7 +12,7 @@ Design tokens live in the consumer `@theme` blocks:
 - Desktop: `packages/app/src/routes/layout.css`
 - Marketing site: `site/src/routes/layout.css`
 
-`@stream-kit/ui` is token-based — components must use semantic classes (`bg-primary`, `border-rule`, `text-muted-foreground`), never raw hex/oklch (except rare boot-splash inline CSS that runs before tokens load).
+`@cuespark/ui` is token-based — components must use semantic classes (`bg-primary`, `border-rule`, `text-muted-foreground`), never raw hex/oklch (except rare boot-splash inline CSS that runs before tokens load).
 
 ## When adding a token
 
@@ -27,7 +27,7 @@ The desktop app supports a light scheme next to the default dark one. `app.theme
 - Light values live in the `html[data-theme='light']` block in `packages/app/src/routes/layout.css`. Every new color token needs a value there too.
 - Scales are **mirrored** in light: `dark-950` is the lightest surface and `dark-50` the darkest text, and the same holds for primary/success/warning/destructive. Low numbers always mean high contrast against the background, so `text-dark-50` / `bg-dark-700` keep working in both schemes.
 - Prefer semantic tokens (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-rule`) in new code. For colors outside the token set (Tailwind palette), add a `light:` variant (e.g. `text-sky-300 light:text-sky-700`).
-- Code editors follow `data-theme` through `@stream-kit/ui` `color-scheme.ts`: Monaco switches between `stream-kit-dark` / `stream-kit-light`, and CodeMirror uses `--syntax-*` variables.
+- Code editors follow `data-theme` through `@cuespark/ui` `color-scheme.ts`: Monaco switches between `cuespark-dark` / `cuespark-light`, and CodeMirror uses `--syntax-*` variables.
 - The marketing site stays dark-only. The light block is app-only and is **not** mirrored into `site/src/routes/layout.css`.
 
 ## Blueprint tokens

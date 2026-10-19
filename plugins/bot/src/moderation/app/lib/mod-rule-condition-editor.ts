@@ -1,16 +1,16 @@
-import type { ConditionEditor, ResolvedConditionDefinition } from '@stream-kit/plugin/action';
+import type { ConditionEditor, ResolvedConditionDefinition } from '@cuespark/plugin/action';
 import type {
 	ConditionGroupNode,
 	ConditionNode,
 	Operator
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 import {
 	addConditionToGroup,
 	addGroupToRoot,
 	getConditionDefinition,
 	removeConditionChild,
 	setConditionOperator
-} from '@stream-kit/plugin/action';
+} from '@cuespark/plugin/action';
 
 import { moderationConditionDefinitions } from '../../../lib/moderation-conditions';
 import type { ModRuleFormErrors } from './validate-form';

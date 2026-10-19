@@ -1,5 +1,5 @@
 ---
-description: Prefer @stream-kit/ui components over custom markup in app and plugin UIs
+description: Prefer @cuespark/ui components over custom markup in app and plugin UIs
 globs:
   - packages/app/**/*.svelte
   - packages/app/**/*.svelte.ts
@@ -9,33 +9,33 @@ globs:
   - plugins/**/*.svelte.ts
 ---
 
-# UI components (`@stream-kit/ui`)
+# UI components (`@cuespark/ui`)
 
-Before building custom markup for common UI patterns, check whether `@stream-kit/ui` already provides a component. Browse `packages/ui/src/lib/components/` or import from the package subpaths in `packages/ui/package.json`.
+Before building custom markup for common UI patterns, check whether `@cuespark/ui` already provides a component. Browse `packages/ui/src/lib/components/` or import from the package subpaths in `packages/ui/package.json`.
 
 ## Available components
 
 | Import | Use for |
 |--------|---------|
-| `@stream-kit/ui/alert` | Info, success, warning, and error callouts |
-| `@stream-kit/ui/badge` | Status labels and counts |
-| `@stream-kit/ui/blueprint` | Marketing/dashboard schematic chrome (GridFrame, SectionRule, Crosshair, CellGrid, Panel, Eyebrow) |
-| `@stream-kit/ui/button` | Actions and icon buttons |
-| `@stream-kit/ui/container` | Page width constraints |
-| `@stream-kit/ui/copy-button` | Copy-to-clipboard buttons (double check + tooltip feedback) |
-| `@stream-kit/ui/data-table` | Presentational data tables (columns, sticky header, scroll, empty state) |
-| `@stream-kit/ui/dialog` | Low-level dialog primitives (prefer `app.createModal` in the app layer) |
-| `@stream-kit/ui/dropdown` | Menus and action lists |
-| `@stream-kit/ui/empty-state` | Full-area list empty states (icon, title, description, CTA) |
-| `@stream-kit/ui/heading` | Section titles |
-| `@stream-kit/ui/input` | Text, select, checkbox, switch, slider, file, one-of inputs |
-| `@stream-kit/ui/pagination` | Paging long lists (`Pagination` controls + `Paginator` client-side slicing) |
-| `@stream-kit/ui/popover` | Anchored popovers |
-| `@stream-kit/ui/scroll-area` | Scrollable regions |
-| `@stream-kit/ui/toggle-group` | Mutually exclusive option toggles (choose A/B, view/edit) |
-| `@stream-kit/ui/tooltip` | Hover/focus hints |
+| `@cuespark/ui/alert` | Info, success, warning, and error callouts |
+| `@cuespark/ui/badge` | Status labels and counts |
+| `@cuespark/ui/blueprint` | Marketing/dashboard schematic chrome (GridFrame, SectionRule, Crosshair, CellGrid, Panel, Eyebrow) |
+| `@cuespark/ui/button` | Actions and icon buttons |
+| `@cuespark/ui/container` | Page width constraints |
+| `@cuespark/ui/copy-button` | Copy-to-clipboard buttons (double check + tooltip feedback) |
+| `@cuespark/ui/data-table` | Presentational data tables (columns, sticky header, scroll, empty state) |
+| `@cuespark/ui/dialog` | Low-level dialog primitives (prefer `app.createModal` in the app layer) |
+| `@cuespark/ui/dropdown` | Menus and action lists |
+| `@cuespark/ui/empty-state` | Full-area list empty states (icon, title, description, CTA) |
+| `@cuespark/ui/heading` | Section titles |
+| `@cuespark/ui/input` | Text, select, checkbox, switch, slider, file, one-of inputs |
+| `@cuespark/ui/pagination` | Paging long lists (`Pagination` controls + `Paginator` client-side slicing) |
+| `@cuespark/ui/popover` | Anchored popovers |
+| `@cuespark/ui/scroll-area` | Scrollable regions |
+| `@cuespark/ui/toggle-group` | Mutually exclusive option toggles (choose A/B, view/edit) |
+| `@cuespark/ui/tooltip` | Hover/focus hints |
 
-See also `@stream-kit/ui/blocks` for declarative page blocks (settings, alerts, etc.).
+See also `@cuespark/ui/blocks` for declarative page blocks (settings, alerts, etc.).
 
 ## Examples
 
@@ -60,7 +60,7 @@ See also `@stream-kit/ui/blocks` for declarative page blocks (settings, alerts, 
 
 ## App-layer exceptions
 
-- **Modals** → `app.createModal` (see `modals.mdc`), not `@stream-kit/ui/dialog` directly.
+- **Modals** → `app.createModal` (see `modals.mdc`), not `@cuespark/ui/dialog` directly.
 - **Confirmations** → `app.confirm.ask()`, not a custom dialog.
 - **Domain-specific layouts** (dashboard grid, stat cards) may stay custom when no UI component fits.
 

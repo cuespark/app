@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { HandlerChainEditorHost } from './handler-chain-editor.types';
 	import type { TranslateFn } from './resolve-translate';
-	import type { PluginAppApi } from '@stream-kit/plugin';
-	import type { HandlerFieldVariable } from '@stream-kit/ui/types';
+	import type { PluginAppApi } from '@cuespark/plugin';
+	import type { HandlerFieldVariable } from '@cuespark/ui/types';
 	import type {
 		ActionHandler,
 		HandlerBranch,
@@ -11,7 +11,7 @@
 	import type { Action } from '#lib/core/action/action.svelte.js';
 	import type { HandlerDefinition } from '#lib/core/action/handler/handler-definition.svelte.js';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { tooltip } from '#lib/attachments/index.js';
 	import { findHandlerLocation } from '#lib/core/action/handler-tree.js';

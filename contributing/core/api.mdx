@@ -7,7 +7,7 @@ description: "The Core plugin exposes a typed API via the plugin `api` field. Ot
 
 The Core plugin exposes a typed API via the plugin `api` field. Other plugins or app routes can access it with `app.plugins.tryGet<CorePluginApi>('core')`.
 
-Types are exported from `@stream-kit/plugin-handlers`:
+Types are exported from `@cuespark/plugin-handlers`:
 
 ```typescript
 import type {
@@ -17,7 +17,7 @@ import type {
   ActionLogLevel,
   MapLifetime,
   VariableScope
-} from '@stream-kit/plugin-handlers';
+} from '@cuespark/plugin-handlers';
 ```
 
 ## Variables API
@@ -188,7 +188,7 @@ Increments on every change; useful for making Svelte `$derived` reactive.
 
 ```svelte
 <script lang="ts">
-  import type { CorePluginApi } from '@stream-kit/plugin-handlers';
+  import type { CorePluginApi } from '@cuespark/plugin-handlers';
   import { app } from '#lib/core/index.js';
 
   const core = $derived(app.plugins.tryGet<CorePluginApi>('core'));

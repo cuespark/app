@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
 
 	import { DOCS_URL, DOWNLOAD_URL } from '#lib/marketing/links.js';
 
@@ -22,7 +22,7 @@
 		</h1>
 
 		<p class="max-w-2xl text-lg text-balance text-muted-foreground sm:text-xl">
-			Stream Kit is a desktop app that connects Twitch, YouTube, OBS and more, so chat
+			Cuespark is a desktop app that connects Twitch, YouTube, OBS and more, so chat
 			commands, alerts, overlays and scene changes run themselves while you focus on your
 			stream.
 		</p>

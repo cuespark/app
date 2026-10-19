@@ -1,6 +1,6 @@
-import type { CommandMatch } from '@stream-kit/core';
-import type { PluginAppApi } from '@stream-kit/plugin';
-import type { CommandRecord } from '@stream-kit/plugin';
+import type { CommandMatch } from '@cuespark/core';
+import type { PluginAppApi } from '@cuespark/plugin';
+import type { CommandRecord } from '@cuespark/plugin';
 
 import { getCommandsService } from '../app/lib/get-commands';
 import { sendChatMessage } from '../../lib/send-chat-message';

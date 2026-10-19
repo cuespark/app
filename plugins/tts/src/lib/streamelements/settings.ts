@@ -1,4 +1,4 @@
-import type { PluginAppApi, PluginSettingsFieldSectionDefinition } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginSettingsFieldSectionDefinition } from '@cuespark/plugin';
 
 import { MAX_TTS_VOLUME } from '../player';
 import { getTrimmedValue, hasValue } from '../settings-helpers';

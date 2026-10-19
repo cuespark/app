@@ -1,4 +1,4 @@
-import type { HandlerDefinitionProps, WebhookResponse } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps, WebhookResponse } from '@cuespark/plugin';
 
 import { getFieldValue, resolveFieldText } from '../../get-field-value';
 import type { CorePluginContext } from '../../lib/core-context';

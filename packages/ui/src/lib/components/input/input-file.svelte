@@ -6,7 +6,7 @@
 	import InputText from './input-text.svelte';
 
 	/**
-	 * File picker for uploads. Keeps Tauri/fs out of `@stream-kit/ui` — the caller
+	 * File picker for uploads. Keeps Tauri/fs out of `@cuespark/ui` — the caller
 	 * supplies `onBrowse` / optional `onCloudBrowse`.
 	 */
 	type Props = {

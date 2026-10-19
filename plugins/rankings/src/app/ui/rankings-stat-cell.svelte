@@ -3,7 +3,7 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { Cell, Eyebrow } from '@stream-kit/ui/blueprint';
+	import { Cell, Eyebrow } from '@cuespark/ui/blueprint';
 
 	type Props = {
 		icon: string;

@@ -1,6 +1,6 @@
 import type { Captions } from '../../lib/captions';
 import type { VoiceEngine } from '../../lib/engine';
-import type { HandlerDefinitionProps, PluginAppApi } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps, PluginAppApi } from '@cuespark/plugin';
 
 import { PLUGIN_KEY, TRANSLATION_ITEMS } from '../../lib/settings';
 

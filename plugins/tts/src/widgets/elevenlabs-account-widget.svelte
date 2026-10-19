@@ -1,15 +1,15 @@
 <script lang="ts">
-	import type { PluginWidgetProps } from '@stream-kit/plugin';
+	import type { PluginWidgetProps } from '@cuespark/plugin';
 
 	import { onMount } from 'svelte';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Eyebrow } from '@stream-kit/ui/blueprint';
-	import { Button } from '@stream-kit/ui/button';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { InputText } from '@stream-kit/ui/input';
-	import { WidgetFooterLink, WidgetStat } from '@stream-kit/ui/widget';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Eyebrow } from '@cuespark/ui/blueprint';
+	import { Button } from '@cuespark/ui/button';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { InputText } from '@cuespark/ui/input';
+	import { WidgetFooterLink, WidgetStat } from '@cuespark/ui/widget';
 
 	import { elevenlabsAccount } from '../lib/elevenlabs/account.svelte';
 	import { errorMessage } from '../lib/settings-helpers';

@@ -8,22 +8,22 @@
 		SpeechRuntimeInfo,
 		SpeechStatus,
 		SpeechTranscript
-	} from '@stream-kit/plugin';
+	} from '@cuespark/plugin';
 
 	import { untrack } from 'svelte';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { Heading } from '@stream-kit/ui/heading';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { Heading } from '@cuespark/ui/heading';
 	import {
 		InputHotkey,
 		InputSelect,
 		InputSlider,
 		InputSwitch,
 		InputText
-	} from '@stream-kit/ui/input';
+	} from '@cuespark/ui/input';
 
 	import { addExampleActions } from '../../lib/examples';
 	import { getVoiceRuntime } from '../../lib/runtime';
@@ -537,7 +537,7 @@
 			bind:value={() => settings.language, (value) => void save('language', value)}
 		/>
 		<InputSwitch
-			label={t('Start listening when Stream Kit starts')}
+			label={t('Start listening when Cuespark starts')}
 			bind:checked={
 				() => settings.listenOnStart, (value) => void save('listen-on-start', value)
 			}

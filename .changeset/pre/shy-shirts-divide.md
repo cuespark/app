@@ -1,6 +1,6 @@
 ---
-'@stream-kit/app': patch
-'@stream-kit/ui': patch
+'@cuespark/app': patch
+'@cuespark/ui': patch
 ---
 
 many small fixes

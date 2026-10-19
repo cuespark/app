@@ -33,7 +33,7 @@ export const steps: Step[] = [
 		icon: 'ri:play-list-2-line',
 		title: 'Handlers',
 		description:
-			'Stream Kit runs your steps in order: reply in chat, switch scenes, play a sound, show an alert.'
+			'Cuespark runs your steps in order: reply in chat, switch scenes, play a sound, show an alert.'
 	}
 ];
 
@@ -67,7 +67,7 @@ export const showcases: Showcase[] = [
 		label: 'Overlays',
 		title: 'Overlays that react to your stream',
 		description:
-			'Add browser sources to OBS straight from Stream Kit. Start from a ready-made widget or build your own, and drive it from your actions.',
+			'Add browser sources to OBS straight from Cuespark. Start from a ready-made widget or build your own, and drive it from your actions.',
 		bullets: [
 			'Alerts, chatbox, timer, counter, goal and leaderboard widgets',
 			'Live style and layout settings, no CSS required',
@@ -232,7 +232,7 @@ export const plans: Plan[] = [
 			'Sync your setup across multiple PCs',
 			'Cloud media library for your sounds and images',
 			'Cloud overlay URLs for browser sources',
-			'AI Actions: describe it, Stream Kit builds it'
+			'AI Actions: describe it, Cuespark builds it'
 		],
 		highlighted: true
 	}
@@ -242,12 +242,12 @@ export type Faq = { question: string; answer: string };
 
 export const faqs: Faq[] = [
 	{
-		question: 'Is Stream Kit free?',
+		question: 'Is Cuespark free?',
 		answer: 'Yes. The app and all official plugins are free to use without an account. An optional Pro plan adds cloud features: syncing your setup across PCs, a cloud media library, cloud overlay URLs and AI Actions.'
 	},
 	{
 		question: 'Which platforms and tools does it support?',
-		answer: 'Twitch and YouTube, at the same time if you like. Stream Kit also controls OBS Studio, works with Discord and Elgato Stream Deck, and speaks through StreamElements, ElevenLabs or local text-to-speech voices.'
+		answer: 'Twitch and YouTube, at the same time if you like. Cuespark also controls OBS Studio, works with Discord and Elgato Stream Deck, and speaks through StreamElements, ElevenLabs or local text-to-speech voices.'
 	},
 	{
 		question: 'Do I need to know how to code?',
@@ -255,14 +255,14 @@ export const faqs: Faq[] = [
 	},
 	{
 		question: 'How is this different from Streamer.bot?',
-		answer: 'The idea is similar: triggers start actions that run a chain of steps. Stream Kit focuses on a clear, modern interface, a plugin system that keeps everything organised, built-in overlays and an optional cloud sync across PCs.'
+		answer: 'The idea is similar: triggers start actions that run a chain of steps. Cuespark focuses on a clear, modern interface, a plugin system that keeps everything organised, built-in overlays and an optional cloud sync across PCs.'
 	},
 	{
 		question: 'Does it run on Mac or Linux?',
-		answer: 'Not at the moment. Stream Kit is a desktop app for Windows 10 and 11.'
+		answer: 'Not at the moment. Cuespark is a desktop app for Windows 10 and 11.'
 	},
 	{
 		question: 'Is it ready for my stream?',
-		answer: 'Stream Kit is in early access. It is actively developed and updates itself from inside the app. Expect new features often, and the occasional rough edge.'
+		answer: 'Cuespark is in early access. It is actively developed and updates itself from inside the app. Expect new features often, and the occasional rough edge.'
 	}
 ];

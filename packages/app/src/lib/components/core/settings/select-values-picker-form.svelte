@@ -3,8 +3,8 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { InputCheckbox, InputText } from '@stream-kit/ui/input';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { InputCheckbox, InputText } from '@cuespark/ui/input';
 
 	import { useI18n } from '#lib/i18n.js';
 	import { cn } from '#lib/utils.js';

@@ -1,5 +1,5 @@
-import type { PluginAppApi, PluginStore } from '@stream-kit/plugin';
-import { migrateStoreArrayToRecords } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginStore } from '@cuespark/plugin';
+import { migrateStoreArrayToRecords } from '@cuespark/plugin';
 import type { CommandRecord } from '../commands/app/lib/stored-command';
 import { DEFAULT_COMMAND_GROUP } from '../commands/app/lib/stored-command';
 

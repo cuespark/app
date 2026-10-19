@@ -1,4 +1,4 @@
-import type { Plugin, PluginCustomViewProps, PluginPageDefinition } from '@stream-kit/plugin';
+import type { Plugin, PluginCustomViewProps, PluginPageDefinition } from '@cuespark/plugin';
 import type { Component } from 'svelte';
 
 import type { BotChatMessage } from './lib/plugin-api';

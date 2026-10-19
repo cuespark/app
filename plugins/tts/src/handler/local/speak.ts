@@ -1,4 +1,4 @@
-import type { HandlerDefinitionProps } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps } from '@cuespark/plugin';
 
 import { resolveFieldText, resolveVoiceFieldText } from '../../get-field-value';
 import { local } from '../../lib/local';

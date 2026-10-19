@@ -5,5 +5,5 @@ export {
 	parseCommand,
 	parseCommandMessage,
 	RESERVED_COMMAND_ARG_NAMES
-} from '@stream-kit/core';
-export type { CommandMatch, ParsedCommandMessage } from '@stream-kit/core';
+} from '@cuespark/core';
+export type { CommandMatch, ParsedCommandMessage } from '@cuespark/core';

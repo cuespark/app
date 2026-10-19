@@ -1,13 +1,13 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
 
-	import { tooltip, tooltipSnippet } from '@stream-kit/ui/attachments';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Eyebrow } from '@stream-kit/ui/blueprint';
-	import { Button } from '@stream-kit/ui/button';
-	import { InputCheckbox } from '@stream-kit/ui/input';
+	import { tooltip, tooltipSnippet } from '@cuespark/ui/attachments';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Eyebrow } from '@cuespark/ui/blueprint';
+	import { Button } from '@cuespark/ui/button';
+	import { InputCheckbox } from '@cuespark/ui/input';
 
-	import { cn } from '@stream-kit/plugin/utils';
+	import { cn } from '@cuespark/plugin/utils';
 
 	import { Timer } from '../lib/timer.svelte';
 	import { getTimersService } from '../lib/get-timers';

@@ -18,7 +18,7 @@ concurrency:
     cancel-in-progress: false
 
 env:
-    IMAGE_NAME: ghcr.io/stream-kit-app/pocketbase
+    IMAGE_NAME: ghcr.io/cuespark/pocketbase
 
 jobs:
     publish:
@@ -36,7 +36,7 @@ jobs:
                   echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
                   echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
                   echo "pb_version=${PB_VERSION}" >> "$GITHUB_OUTPUT"
-                  echo "Publishing @stream-kit/pocketbase@${VERSION} (PocketBase ${PB_VERSION})"
+                  echo "Publishing @cuespark/pocketbase@${VERSION} (PocketBase ${PB_VERSION})"
 
             - name: Log in to GitHub Container Registry
               uses: docker/login-action@v3
@@ -80,9 +80,9 @@ jobs:
                       ${{ env.IMAGE_NAME }}:${{ steps.version.outputs.tag }}
                       ${{ env.IMAGE_NAME }}:latest
                   labels: |
-                      org.opencontainers.image.title=Stream Kit PocketBase
-                      org.opencontainers.image.description=PocketBase with Stream Kit hooks and migrations
+                      org.opencontainers.image.title=Cuespark PocketBase
+                      org.opencontainers.image.description=PocketBase with Cuespark hooks and migrations
                       org.opencontainers.image.version=${{ steps.version.outputs.version }}
-                      org.opencontainers.image.source=https://github.com/stream-kit-app/app
+                      org.opencontainers.image.source=https://github.com/cuespark/app
                   cache-from: type=gha
                   cache-to: type=gha,mode=max

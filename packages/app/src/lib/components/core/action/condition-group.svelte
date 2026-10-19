@@ -11,9 +11,9 @@
 	import type { ConditionFormErrors } from '#lib/core/action/validate-form.js';
 	import type { FormEventHandler } from 'svelte/elements';
 
-	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Button } from '@stream-kit/ui/button';
-	import * as Dropdown from '@stream-kit/ui/dropdown';
+	import { tooltip } from '@cuespark/ui/attachments';
+	import { Button } from '@cuespark/ui/button';
+	import * as Dropdown from '@cuespark/ui/dropdown';
 	import {
 		InputCheckbox,
 		InputCronExpression,
@@ -23,7 +23,7 @@
 		InputTextSelectText,
 		InputTextVariables,
 		Label
-	} from '@stream-kit/ui/input';
+	} from '@cuespark/ui/input';
 
 	import { mergeContextVariables } from '#lib/core/action/variable-helpers.js';
 	import { cn } from '#lib/utils.js';

@@ -1,19 +1,19 @@
 <script lang="ts">
-	import type { PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { PluginCustomViewProps } from '@cuespark/plugin';
 
 	import type { NextRankProgress } from '../../lib/ranking-engine';
 	import type { IgnoredUserRecord, RankProgress, UserRankingRecord } from '../../lib/types';
 
 	import Icon from '@iconify/svelte';
 
-	import { cn } from '@stream-kit/plugin/utils';
-	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { DataTable } from '@stream-kit/ui/data-table';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { InputText } from '@stream-kit/ui/input';
+	import { cn } from '@cuespark/plugin/utils';
+	import { tooltip } from '@cuespark/ui/attachments';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { DataTable } from '@cuespark/ui/data-table';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { InputText } from '@cuespark/ui/input';
 
 	import { formatWatchTime } from '../../lib/extract-user';
 	import {

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { BotPluginRegistrationApi } from '../lib/plugin-api';
-	import type { PluginWidgetProps } from '@stream-kit/plugin';
+	import type { PluginWidgetProps } from '@cuespark/plugin';
 
-	import { WidgetStat } from '@stream-kit/ui/widget';
+	import { WidgetStat } from '@cuespark/ui/widget';
 
 	const BOT_COMMANDS_PATH = '/plugins/bot/bot/commands';
 

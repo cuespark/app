@@ -28,7 +28,7 @@ function readCatalogPayload(row: { payload: unknown }): CatalogPayload {
 }
 
 /**
- * Only the Stream Kit marketplace endpoint is trusted for silent-free restores: its
+ * Only the Cuespark marketplace endpoint is trusted for silent-free restores: its
  * manifest pins the download URL and SHA-256, so a synced record can't point a new
  * machine at arbitrary code.
  */
@@ -153,7 +153,7 @@ export async function restoreMissingInstalledPlugins(app: App): Promise<void> {
 		app.toast.create({
 			title: translate('Some plugins were not restored'),
 			description: translate(
-				'{plugins} did not come from the Stream Kit marketplace. Reinstall them manually if you trust the source.',
+				'{plugins} did not come from the Cuespark marketplace. Reinstall them manually if you trust the source.',
 				{ plugins: untrusted.join(', ') }
 			),
 			variant: 'warning'
@@ -167,7 +167,7 @@ export async function restoreMissingInstalledPlugins(app: App): Promise<void> {
 	const confirmed = await app.confirm.ask({
 		title: translate('Install plugins from your account?'),
 		description: translate(
-			'Your account has plugins that are not installed on this computer: {plugins}. Plugins run with full access to Stream Kit and your system.',
+			'Your account has plugins that are not installed on this computer: {plugins}. Plugins run with full access to Cuespark and your system.',
 			{ plugins: restorable.map((item) => item.name).join(', ') }
 		),
 		confirmLabel: translate('Install'),

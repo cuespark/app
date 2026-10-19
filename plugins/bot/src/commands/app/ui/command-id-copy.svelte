@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 
-	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { CopyButton, CopyFeedback } from '@stream-kit/ui/copy-button';
+	import { tooltip } from '@cuespark/ui/attachments';
+	import { Badge } from '@cuespark/ui/badge';
+	import { CopyButton, CopyFeedback } from '@cuespark/ui/copy-button';
 
-	import { cn } from '@stream-kit/plugin/utils';
+	import { cn } from '@cuespark/plugin/utils';
 
 	import { getCommandsService } from '../lib/get-commands';
 

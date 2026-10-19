@@ -1,7 +1,7 @@
 import type { ChatMessageContext } from '../../contexts';
-import type { PluginAppApi, TriggerDefinitionProps } from '@stream-kit/plugin';
+import type { PluginAppApi, TriggerDefinitionProps } from '@cuespark/plugin';
 
-import { enrichChatMessageWithCommand } from '@stream-kit/core';
+import { enrichChatMessageWithCommand } from '@cuespark/core';
 
 import {
 	evaluateBooleanFilter,
@@ -26,8 +26,8 @@ import { MSG_VARIABLE } from '../../lib/variables';
 
 /** TEMPORARY diagnostics, written by the app to AppData/logs/debug-trace.log. */
 function trace(message: string): void {
-	(globalThis as { __streamKitTrace?: (scope: string, message: string) => void })
-		.__streamKitTrace?.('twitch', message);
+	(globalThis as { __cuesparkTrace?: (scope: string, message: string) => void })
+		.__cuesparkTrace?.('twitch', message);
 }
 
 export const createChatMessageTrigger = (app: PluginAppApi) =>

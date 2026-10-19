@@ -7,7 +7,7 @@ import type {
 	ResolvedHandlerFieldDefinition
 } from './handler/field';
 import type { ConditionGroupNode } from './trigger/condition';
-import { isOneOfFieldValue } from '@stream-kit/core';
+import { isOneOfFieldValue } from '@cuespark/core';
 
 import {
 	cloneConditionGroup,

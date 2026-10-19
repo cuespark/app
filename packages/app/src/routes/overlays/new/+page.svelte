@@ -5,11 +5,11 @@
 
 	import { goto } from '$app/navigation';
 
-	import { Panel } from '@stream-kit/ui/blueprint';
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { InputText } from '@stream-kit/ui/input';
-	import { ToggleGroup } from '@stream-kit/ui/toggle-group';
+	import { Panel } from '@cuespark/ui/blueprint';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { InputText } from '@cuespark/ui/input';
+	import { ToggleGroup } from '@cuespark/ui/toggle-group';
 
 	import { app } from '#lib/core/index.js';
 	import {
@@ -87,7 +87,7 @@
 				app.toast.create({
 					title: t('Overlay created'),
 					description: t(
-						'Open the project in your editor and follow the README to install, build, and connect to Stream Kit.'
+						'Open the project in your editor and follow the README to install, build, and connect to Cuespark.'
 					),
 					variant: 'success'
 				});

@@ -3,7 +3,7 @@ import { EditorView } from '@codemirror/view';
 /** Max width for LSP hover, completion info, and other editor tooltips. */
 const TOOLTIP_MAX_WIDTH = '32rem';
 
-export const streamKitEditorTheme = EditorView.theme(
+export const cuesparkEditorTheme = EditorView.theme(
 	{
 		'&': {
 			backgroundColor: 'var(--color-dark-900)',

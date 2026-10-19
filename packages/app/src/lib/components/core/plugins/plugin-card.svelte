@@ -3,9 +3,9 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Button } from '@stream-kit/ui/button';
-	import { InputSwitch } from '@stream-kit/ui/input';
+	import { tooltip } from '@cuespark/ui/attachments';
+	import { Button } from '@cuespark/ui/button';
+	import { InputSwitch } from '@cuespark/ui/input';
 
 	import { app } from '#lib/core/index.js';
 	import { canApplyPluginUpdates } from '#lib/core/plugins/plugin-update.js';

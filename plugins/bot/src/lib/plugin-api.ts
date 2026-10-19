@@ -1,4 +1,4 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import type { Commands } from '../commands/app/lib/commands.svelte';
 import type { ChatModerationContext } from './moderation-engine';

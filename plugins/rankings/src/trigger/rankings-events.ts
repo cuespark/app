@@ -1,4 +1,4 @@
-import type { ConditionGroupNode, TriggerDefinitionProps } from '@stream-kit/plugin';
+import type { ConditionGroupNode, TriggerDefinitionProps } from '@cuespark/plugin';
 
 import type { RankingsService } from '../app/lib/rankings.svelte';
 import type { RankingsEventContext } from '../lib/contexts';

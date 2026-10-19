@@ -7,7 +7,7 @@ import type { SettingsFieldValue } from '../settings/field';
 import { saveAction } from '#db/repositories/actions.js';
 import { saveOverlayConfig } from '#db/repositories/overlays.js';
 
-import { isOneOfFieldValue } from '@stream-kit/core';
+import { isOneOfFieldValue } from '@cuespark/core';
 
 import { translate } from '#lib/i18n.js';
 

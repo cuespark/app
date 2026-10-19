@@ -1,4 +1,4 @@
-import type { CommandPermissions } from '@stream-kit/plugin';
+import type { CommandPermissions } from '@cuespark/plugin';
 
 const ROLE_ALIASES: Record<string, string[]> = {
 	mod: ['mod', 'moderator'],

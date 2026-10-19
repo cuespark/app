@@ -1,20 +1,20 @@
 ---
-title: "@stream-kit/app"
-description: "The main Stream Kit desktop application. It combines a SvelteKit frontend with a Tauri 2 backend and acts as the **plugin host** for all installed plugins."
+title: "@cuespark/app"
+description: "The main Cuespark desktop application. It combines a SvelteKit frontend with a Tauri 2 backend and acts as the **plugin host** for all installed plugins."
 ---
 
-# @stream-kit/app
+# @cuespark/app
 
-The main Stream Kit desktop application. It combines a SvelteKit frontend with a Tauri 2 backend and acts as the **plugin host** for all installed plugins.
+The main Cuespark desktop application. It combines a SvelteKit frontend with a Tauri 2 backend and acts as the **plugin host** for all installed plugins.
 
 **Location:** `packages/app/`  
-**NPM name:** `@stream-kit/app`
+**NPM name:** `@cuespark/app`
 
 ## Responsibilities
 
 - User interface for actions, triggers, plugins, settings, overlays, queues, and logs
 - Plugin lifecycle: install, enable, dev-link, update, and unload
-- Plugin host runtime with a shared import map for `@stream-kit/plugin`, `@stream-kit/core`, `svelte`, and `@stream-kit/ui`
+- Plugin host runtime with a shared import map for `@cuespark/plugin`, `@cuespark/core`, `svelte`, and `@cuespark/ui`
 - Platform APIs exposed to plugins through `PluginAppApi` (filesystem, audio, processes, OAuth, database, toast, etc.)
 - Tauri commands for OS-level features (audio playback, process watching, local TTS, overlay HTTP server)
 
@@ -34,11 +34,11 @@ Plugins must **not** import Tauri APIs directly. All platform access goes throug
 ```text
 packages/app/
 ├── src/
-│   ├── api.ts                 # Re-exports @stream-kit/plugin (legacy alias)
+│   ├── api.ts                 # Re-exports @cuespark/plugin (legacy alias)
 │   ├── routes/                # SvelteKit pages (actions, plugins, settings, overlays, …)
 │   ├── lib/
 │   │   ├── core/              # App kernel: plugins, actions, settings, filesystem, …
-│   │   ├── components/        # App-specific UI (not in @stream-kit/ui)
+│   │   ├── components/        # App-specific UI (not in @cuespark/ui)
 │   │   └── locales/           # Translation files
 │   └── db/                    # Drizzle schemas and repositories
 ├── src-tauri/                 # Rust backend (commands, overlay server, local TTS)
@@ -62,14 +62,14 @@ packages/app/
 
 Plugins run in an isolated ESM context. The host provides:
 
-- **`static/plugin-host/core.js`** — `@stream-kit/core` runtime
-- **`static/plugin-host/plugin.js`** — `@stream-kit/plugin` types and re-exports
-- **Import map** — resolves `svelte`, `@stream-kit/ui/*`, and other shared modules so plugins do not bundle them
+- **`static/plugin-host/core.js`** — `@cuespark/core` runtime
+- **`static/plugin-host/plugin.js`** — `@cuespark/plugin` types and re-exports
+- **Import map** — resolves `svelte`, `@cuespark/ui/*`, and other shared modules so plugins do not bundle them
 
 Build the host assets:
 
 ```bash
-pnpm --filter @stream-kit/app build:plugin-host
+pnpm --filter @cuespark/app build:plugin-host
 ```
 
 This also syncs `dev-plugins.json` from `plugins/*/manifest.json` for monorepo development.
@@ -91,10 +91,10 @@ This also syncs `dev-plugins.json` from `plugins/*/manifest.json` for monorepo d
 The package exposes a single compatibility entry for in-app imports:
 
 ```ts
-import type { Plugin } from '@stream-kit/app/api';
+import type { Plugin } from '@cuespark/app/api';
 ```
 
-New plugin code should prefer `@stream-kit/plugin` instead. See [Plugin authoring API](/docs/plugins/api).
+New plugin code should prefer `@cuespark/plugin` instead. See [Plugin authoring API](/docs/plugins/api).
 
 ## Development
 
@@ -108,6 +108,6 @@ pnpm dev:all      # Same as `pnpm dev`, plus docs site
 
 `pnpm bootstrap` (also run via Turbo before app/site/PB) creates `packages/app/.env` and `site/.env` from their `.env.example` files when missing (localhost for local PocketBase / site).
 
-Production frontend builds (`pnpm build`, Tauri `beforeBuildCommand`) load `packages/app/.env.production` so the packaged app always points at `https://api.stream-kit.app` and `https://stream-kit.app`, regardless of local `.env`.
+Production frontend builds (`pnpm build`, Tauri `beforeBuildCommand`) load `packages/app/.env.production` so the packaged app always points at `https://api.cuespark.app` and `https://cuespark.app`, regardless of local `.env`.
 
 First-party plugins listed in `dev-plugins.json` are linked automatically on boot. External plugins can be linked via **Plugins → Link dev plugin** when developer mode is enabled.

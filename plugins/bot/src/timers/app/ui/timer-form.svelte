@@ -7,10 +7,10 @@
 		InputSwitch,
 		InputText,
 		Label
-	} from '@stream-kit/ui/input';
+	} from '@cuespark/ui/input';
 
-	import HandlerChainEditor from '@stream-kit/plugin/action-ui/handler-chain-editor.svelte';
-	import { getGlobalVariables } from '@stream-kit/plugin/action';
+	import HandlerChainEditor from '@cuespark/plugin/action-ui/handler-chain-editor.svelte';
+	import { getGlobalVariables } from '@cuespark/plugin/action';
 	import { getTimersService } from '../lib/get-timers';
 	import { getTimerBaseVariables } from '../lib/timer-context-variables';
 

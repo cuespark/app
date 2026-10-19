@@ -13,7 +13,7 @@ function remixIconsPlugin(): LoaderPlugin {
   }
 
   return {
-    name: 'stream-kit:remix-icons',
+    name: 'cuespark:remix-icons',
     transformPageTree: {
       file: replaceIcon,
       folder: replaceIcon,

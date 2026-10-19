@@ -8,9 +8,9 @@
 		InputSwitch,
 		InputText,
 		Label
-	} from '@stream-kit/ui/input';
+	} from '@cuespark/ui/input';
 
-	import ConditionGroup from '@stream-kit/plugin/action-ui/condition-group.svelte';
+	import ConditionGroup from '@cuespark/plugin/action-ui/condition-group.svelte';
 	import { DEFAULT_EXEMPT_ROLES, moderationRoleItems } from '../../../lib/role-utils';
 	import { getModerationService } from '../lib/get-moderation';
 

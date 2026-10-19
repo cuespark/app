@@ -6,6 +6,6 @@
   "icon": "ri:trophy-line",
   "entry": "dist/index.js",
   "dependencies": ["core", "bot", "twitch"],
-  "streamKitVersion": ">=0.1.0",
-  "updateManifestUrl": "https://stream-kit.app/api/plugins/rankings/manifest.json"
+  "cuesparkVersion": ">=0.1.0",
+  "updateManifestUrl": "https://cuespark.app/api/plugins/rankings/manifest.json"
 }

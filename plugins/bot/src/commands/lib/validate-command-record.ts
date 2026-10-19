@@ -1,13 +1,13 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
-import type { StoredActionHandler } from '@stream-kit/plugin/action';
+import type { PluginAppApi } from '@cuespark/plugin';
+import type { StoredActionHandler } from '@cuespark/plugin/action';
 import {
 	flattenActionHandlers,
 	handlerFromStoredWithResolver,
 	hasHandlerErrors,
 	HandlerDefinition,
 	validateHandlerFields
-} from '@stream-kit/plugin/action';
-import type { NewCommandRecord } from '@stream-kit/plugin';
+} from '@cuespark/plugin/action';
+import type { NewCommandRecord } from '@cuespark/plugin';
 
 import { validateCommandForm } from '../app/lib/validate-form';
 

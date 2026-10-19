@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { ModRule } from '../lib/mod-rule.svelte';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { getModerationService } from '../lib/get-moderation';
 

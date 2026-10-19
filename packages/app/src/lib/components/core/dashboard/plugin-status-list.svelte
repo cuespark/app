@@ -5,8 +5,8 @@
 
 	import { goto } from '$app/navigation';
 
-	import { Badge } from '@stream-kit/ui/badge';
-	import { WidgetList, WidgetRow } from '@stream-kit/ui/widget';
+	import { Badge } from '@cuespark/ui/badge';
+	import { WidgetList, WidgetRow } from '@cuespark/ui/widget';
 
 	import { pluginDetailPath } from '#lib/components/core/plugins/plugin-actions.js';
 	import { app } from '#lib/core/index.js';

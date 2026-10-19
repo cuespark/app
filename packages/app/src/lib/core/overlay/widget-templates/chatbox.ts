@@ -274,7 +274,7 @@ function createChatboxManifest(overlayId: string, name: string): OverlayManifest
 			{
 				label: 'Sample message',
 				event: 'message',
-				payload: { user: 'Viewer', text: 'Hello from Stream Kit!', color: '#38bdf8' }
+				payload: { user: 'Viewer', text: 'Hello from Cuespark!', color: '#38bdf8' }
 			},
 			{ label: 'Clear', event: 'clear', payload: {} }
 		],

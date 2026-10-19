@@ -3,12 +3,12 @@ import { indentOnInput } from '@codemirror/language';
 import { EditorState, type Extension } from '@codemirror/state';
 import { EditorView, keymap, lineNumbers, placeholder as placeholderExt } from '@codemirror/view';
 
-import { streamKitEditorExtensions } from './editor-extensions';
+import { cuesparkEditorExtensions } from './editor-extensions';
 import { editorDocumentLanguage } from './format-document';
 import { editorIndentExtensions } from './editor-indent';
 import { getLanguageExtensions } from './languages';
-import { streamKitSyntaxHighlighting } from './highlights';
-import { streamKitEditorTheme } from './theme';
+import { cuesparkSyntaxHighlighting } from './highlights';
+import { cuesparkEditorTheme } from './theme';
 import type { CodeLanguage } from './types';
 
 export type CreateEditorOptions = {
@@ -31,10 +31,10 @@ export function createEditorView(options: CreateEditorOptions): EditorView {
 		lineNumbers(),
 		history(),
 		...editorIndentExtensions,
-		...streamKitEditorExtensions,
+		...cuesparkEditorExtensions,
 		indentOnInput(),
-		streamKitEditorTheme,
-		streamKitSyntaxHighlighting,
+		cuesparkEditorTheme,
+		cuesparkSyntaxHighlighting,
 		EditorView.lineWrapping,
 		keymap.of([indentWithTab, ...defaultKeymap, ...historyKeymap]),
 		...getLanguageExtensions(options.language),

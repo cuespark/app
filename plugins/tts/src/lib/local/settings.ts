@@ -2,7 +2,7 @@ import type {
 	PluginAppApi,
 	PluginSettingsFieldDefinition,
 	PluginSettingsFieldSectionDefinition
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
 import { MAX_TTS_VOLUME } from '../player';
 import { errorMessage } from '../settings-helpers';

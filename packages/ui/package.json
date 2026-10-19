@@ -1,17 +1,17 @@
 {
-	"name": "@stream-kit/ui",
+	"name": "@cuespark/ui",
 	"version": "0.2.0-alpha.13",
-	"description": "Shared Svelte 5 UI primitives for Stream Kit plugins and the desktop app",
+	"description": "Shared Svelte 5 UI primitives for Cuespark plugins and the desktop app",
 	"type": "module",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/stream-kit-app/app.git",
+		"url": "git+https://github.com/cuespark/app.git",
 		"directory": "packages/ui"
 	},
-	"homepage": "https://docs.stream-kit.app/developers/plugin-api",
+	"homepage": "https://docs.cuespark.app/developers/plugin-api",
 	"bugs": {
-		"url": "https://github.com/stream-kit-app/app/issues"
+		"url": "https://github.com/cuespark/app/issues"
 	},
 	"publishConfig": {
 		"access": "public"
@@ -191,7 +191,7 @@
 		"@codemirror/state": "^6.7.6",
 		"@codemirror/view": "^6.43.13",
 		"@lezer/highlight": "^1.2.5",
-		"@stream-kit/core": "workspace:*",
+		"@cuespark/core": "workspace:*",
 		"codemirror-lang-svelte": "^2.1.0",
 		"codemirror-languageserver": "^1.22.1",
 		"highlight.js": "^11.12.0",

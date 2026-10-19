@@ -1,29 +1,29 @@
 ---
 title: Stream Deck
-description: Connect Elgato Stream Deck to Stream Kit — run actions, fire triggers, and update keys from handlers.
+description: Connect Elgato Stream Deck to Cuespark — run actions, fire triggers, and update keys from handlers.
 ---
 
 # Stream Deck
 
 The Stream Deck integration has two parts:
 
-1. **Stream Kit plugin** (`stream-deck`) — triggers, feedback handlers, button registry, and API methods
-2. **Elgato Stream Deck plugin** — keys/dials in the Stream Deck app that talk to Stream Kit over the [WebSocket API Server](/docs/developers/api-server)
+1. **Cuespark plugin** (`stream-deck`) — triggers, feedback handlers, button registry, and API methods
+2. **Elgato Stream Deck plugin** — keys/dials in the Stream Deck app that talk to Cuespark over the [WebSocket API Server](/docs/developers/api-server)
 
 ## Requirements
 
 - **API Server** enabled under **Settings → API Server** (default port `7892`) with an access token
-- Stream Kit **Stream Deck** plugin enabled
-- Elgato Stream Deck app 6.9+ with the Stream Kit Stream Deck plugin installed/linked
+- Cuespark **Stream Deck** plugin enabled
+- Elgato Stream Deck app 6.9+ with the Cuespark Stream Deck plugin installed/linked
 
 ## Setup
 
-1. In Stream Kit, enable **Settings → API Server** and copy the access token.
+1. In Cuespark, enable **Settings → API Server** and copy the access token.
 2. Enable the **Stream Deck** plugin and open **Stream Deck → Overview** for status.
 3. Install or link the Elgato plugin (see [development notes](#elgato-plugin-development)).
-4. In Stream Deck, add **Stream Kit → Run Action** (or Toggle / Dial).
-5. In the Property Inspector, set host (`127.0.0.1`), port (`7892`), token, and the Stream Kit **Action ID** (copy it from the Actions list or action editor).
-6. Optionally set a button **Alias** so Stream Kit handlers can target that key.
+4. In Stream Deck, add **Cuespark → Run Action** (or Toggle / Dial).
+5. In the Property Inspector, set host (`127.0.0.1`), port (`7892`), token, and the Cuespark **Action ID** (copy it from the Actions list or action editor).
+6. Optionally set a button **Alias** so Cuespark handlers can target that key.
 
 ## Elgato actions
 
@@ -63,18 +63,18 @@ Browse IDs: [Stream Deck handlers](/docs/api/handlers/stream-deck).
 
 ## Aliases
 
-Give a key an **Alias** in the Property Inspector. Stream Kit stores it when the key appears. Handlers resolve targets as:
+Give a key an **Alias** in the Property Inspector. Cuespark stores it when the key appears. Handlers resolve targets as:
 
 1. Explicit alias field on the handler
 2. Otherwise the **last pressed** key context
 
 ## API methods
 
-The Stream Kit plugin extends the API Server with `plugin:stream-deck:*`:
+The Cuespark plugin extends the API Server with `plugin:stream-deck:*`:
 
 | Method | Purpose |
 | --- | --- |
-| `reportEvent` | Elgato → Stream Kit event (fires triggers) |
+| `reportEvent` | Elgato → Cuespark event (fires triggers) |
 | `registerButton` / `unregisterButton` | Button registry |
 | `getStatus` / `listButtons` | Status for UI / debugging |
 

@@ -1,4 +1,4 @@
-/** Public Stream Kit account profile exposed to UI and plugins. */
+/** Public Cuespark account profile exposed to UI and plugins. */
 export type AuthPublicSubscription = {
 	key: string;
 	name: string;

@@ -1,4 +1,4 @@
-import type { AiErrorCode, PluginAppApi } from '@stream-kit/plugin';
+import type { AiErrorCode, PluginAppApi } from '@cuespark/plugin';
 
 /** Show each kind of AI error at most once a minute, so a busy chat doesn't flood toasts. */
 const TOAST_INTERVAL_MS = 60_000;

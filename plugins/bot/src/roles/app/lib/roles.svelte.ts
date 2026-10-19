@@ -1,4 +1,4 @@
-import type { PluginAppApi, PluginStore } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginStore } from '@cuespark/plugin';
 
 import { loadRoles, saveRoles } from '../../../lib/roles-store';
 import {

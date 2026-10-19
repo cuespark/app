@@ -1,5 +1,5 @@
 {
-	"name": "@stream-kit/plugin-tts",
+	"name": "@cuespark/plugin-tts",
 	"version": "0.2.0-alpha.11",
 	"type": "module",
 	"license": "SEE LICENSE IN LICENSE",
@@ -19,12 +19,12 @@
 	},
 	"dependencies": {
 		"@elevenlabs/elevenlabs-js": "^2.70.0",
-		"@stream-kit/core": "workspace:*"
+		"@cuespark/core": "workspace:*"
 	},
 	"devDependencies": {
 		"@iconify/svelte": "^5.2.2",
-		"@stream-kit/app": "workspace:*",
-		"@stream-kit/plugin": "workspace:*",
+		"@cuespark/app": "workspace:*",
+		"@cuespark/plugin": "workspace:*",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"svelte": "^5.57.1",
 		"typescript": "~6.0.3",

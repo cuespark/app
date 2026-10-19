@@ -1,12 +1,12 @@
-# @stream-kit/core
+# @cuespark/core
 
-Platform-neutral runtime utilities shared by Stream Kit, first-party plugins, and external plugins.
+Platform-neutral runtime utilities shared by Cuespark, first-party plugins, and external plugins.
 
 This package has no Svelte, Tauri, or UI dependencies. Optional Twurple peer dependencies provide types for Twitch chat payloads.
 
 ## When to use it
 
-Import from `@stream-kit/core` when you need runtime helpers inside handler, trigger, or command logic:
+Import from `@cuespark/core` when you need runtime helpers inside handler, trigger, or command logic:
 
 ```ts
 import {
@@ -14,22 +14,22 @@ import {
 	interpolateVariables,
 	parseCommand,
 	matchCommandPattern
-} from '@stream-kit/core';
+} from '@cuespark/core';
 ```
 
-Import the plugin contract and app API types from `@stream-kit/plugin` instead. See the [Plugin Authoring API](https://docs.stream-kit.app/developers/plugin-api).
+Import the plugin contract and app API types from `@cuespark/plugin` instead. See the [Plugin Authoring API](https://docs.cuespark.app/developers/plugin-api).
 
-`@stream-kit/plugin` re-exports most helpers from this package for convenience, but importing from `@stream-kit/core` directly keeps plugin bundles smaller when you only need helpers.
+`@cuespark/plugin` re-exports most helpers from this package for convenience, but importing from `@cuespark/core` directly keeps plugin bundles smaller when you only need helpers.
 
 ## Installation
 
 External plugins should add both packages as dev dependencies and **externalize** them at build time:
 
 ```bash
-npm install --save-dev @stream-kit/core @stream-kit/plugin
+npm install --save-dev @cuespark/core @cuespark/plugin
 ```
 
-At runtime the Stream Kit app host resolves `@stream-kit/core` from the plugin import map. Do not bundle this package into your plugin entry.
+At runtime the Cuespark app host resolves `@cuespark/core` from the plugin import map. Do not bundle this package into your plugin entry.
 
 ## Exports
 
@@ -91,8 +91,8 @@ At runtime the Stream Kit app host resolves `@stream-kit/core` from the plugin i
 ## Example
 
 ```ts
-import { getFieldValue, interpolateVariables } from '@stream-kit/core';
-import type { HandlerExecuteFn } from '@stream-kit/plugin';
+import { getFieldValue, interpolateVariables } from '@cuespark/core';
+import type { HandlerExecuteFn } from '@cuespark/plugin';
 
 const execute: HandlerExecuteFn = async (handler, context) => {
 	const template = getFieldValue(handler.fields, 'message');
@@ -108,12 +108,12 @@ const execute: HandlerExecuteFn = async (handler, context) => {
 ## Monorepo development
 
 ```bash
-pnpm --filter @stream-kit/core build
-pnpm --filter @stream-kit/core check
-pnpm --filter @stream-kit/core dev
+pnpm --filter @cuespark/core build
+pnpm --filter @cuespark/core check
+pnpm --filter @cuespark/core dev
 ```
 
 ## Further reading
 
-- [Plugin Authoring API](https://docs.stream-kit.app/developers/plugin-api)
-- [Plugin getting started](https://docs.stream-kit.app/developers/plugin-getting-started)
+- [Plugin Authoring API](https://docs.cuespark.app/developers/plugin-api)
+- [Plugin getting started](https://docs.cuespark.app/developers/plugin-getting-started)

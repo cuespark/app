@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { VoiceTuningEditor } from '../../lib/elevenlabs/voice-library.svelte';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { InputSelect, InputSlider, InputSwitch, InputText } from '@stream-kit/ui/input';
+	import { Alert } from '@cuespark/ui/alert';
+	import { InputSelect, InputSlider, InputSwitch, InputText } from '@cuespark/ui/input';
 
 	import { loadElevenLabsModelItems } from '../../lib/elevenlabs/models';
 	import { ELEVENLABS_VOICE_SETTING_RANGES } from '../../lib/elevenlabs/types';

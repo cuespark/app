@@ -1,4 +1,4 @@
-import type { HandlerDefinitionProps } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps } from '@cuespark/plugin';
 
 import type { CorePluginContext } from '../../lib/core-context';
 import { getFieldValue } from '../../get-field-value';

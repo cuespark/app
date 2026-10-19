@@ -21,7 +21,7 @@ Use **Test connection**, **Connect**, or **Disconnect**. The plugin auto-connect
 
 The plugin reports **configured** when host and port are set. Connection status is shown separately in the settings alerts — auth or protocol errors show as **Connection error** (not “Waiting for OBS”).
 
-Enable the WebSocket server in OBS: **Tools → WebSocket Server Settings**. Copy the password from there into Stream Kit when authentication is enabled.
+Enable the WebSocket server in OBS: **Tools → WebSocket Server Settings**. Copy the password from there into Cuespark when authentication is enabled.
 
 ### After an OBS update
 
@@ -29,7 +29,7 @@ OBS often regenerates the WebSocket password (or migrates settings) when you upd
 
 1. Open **Tools → WebSocket Server Settings** in OBS.
 2. Confirm the server is still enabled and note the port.
-3. Click **Show Connect Info** / copy the current password into Stream Kit.
+3. Click **Show Connect Info** / copy the current password into Cuespark.
 4. Use **Test connection**.
 
 If the password keeps changing after every OBS restart, check for a conflicting old `obs-websocket` plugin, or software that rewrites OBS config (commonly Logitech Logi Options+ / G Hub Plugin Service).

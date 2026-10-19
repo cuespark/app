@@ -1,5 +1,5 @@
 import type { StreamElementsVoice } from './types';
-import type { PluginAppApi, PluginStore } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginStore } from '@cuespark/plugin';
 
 import { MAX_TTS_VOLUME, TtsPlayer } from '../player';
 import { TTS_SESSION_IDS } from '../session-ids';

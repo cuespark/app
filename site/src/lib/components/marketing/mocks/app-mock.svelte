@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
 
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Logo } from '@stream-kit/ui/logo';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Logo } from '@cuespark/ui/logo';
 
 	const navItems = [
 		{ icon: 'mdi:lightning-bolt-outline', label: 'Actions' },
@@ -48,7 +48,7 @@
 	<!-- Window title bar -->
 	<div class="flex h-8 items-center border-b border-rule bg-sidebar px-4">
 		<span class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-			Stream Kit
+			Cuespark
 		</span>
 		<span class="ms-auto flex items-center gap-4 text-muted-foreground">
 			<Icon icon="mdi:window-minimize" class="size-3.5" />

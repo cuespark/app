@@ -69,7 +69,7 @@ const child = spawn(
 	[tauriCli, 'dev', '--config', configOverride, ...process.argv.slice(2)],
 	{
 		stdio: 'inherit',
-		env: { ...process.env, STREAM_KIT_DEV_PORT: String(port) }
+		env: { ...process.env, CUESPARK_DEV_PORT: String(port) }
 	}
 );
 

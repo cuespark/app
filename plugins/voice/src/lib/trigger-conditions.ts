@@ -1,4 +1,4 @@
-import type { ConditionDefinition, ConditionGroupNode, FieldValue } from '@stream-kit/plugin';
+import type { ConditionDefinition, ConditionGroupNode, FieldValue } from '@cuespark/plugin';
 
 import { matchPhrase } from './commands/match';
 import { evaluateConditionTree } from './conditions';

@@ -1,4 +1,4 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import type { MediaContext } from '../contexts';
 import { OBS_EVENTS } from './event-hub';

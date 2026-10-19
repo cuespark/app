@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Cell, CellGrid } from '@stream-kit/ui/blueprint';
-	import { Container } from '@stream-kit/ui/container';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Cell, CellGrid } from '@cuespark/ui/blueprint';
+	import { Container } from '@cuespark/ui/container';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import {
 		PluginCard,
@@ -86,7 +86,7 @@
 	<EmptyState
 		icon="ri:plug-line"
 		title={t('No plugins yet')}
-		description={t('Install a plugin zip to extend Stream Kit with integrations and features.')}
+		description={t('Install a plugin zip to extend Cuespark with integrations and features.')}
 	>
 		<PluginInstallButton />
 	</EmptyState>

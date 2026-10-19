@@ -1,17 +1,17 @@
 {
-	"name": "@stream-kit/plugin",
+	"name": "@cuespark/plugin",
 	"version": "0.2.0-alpha.13",
-	"description": "Public TypeScript API for Stream Kit plugin authors",
+	"description": "Public TypeScript API for Cuespark plugin authors",
 	"type": "module",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/stream-kit-app/app.git",
+		"url": "git+https://github.com/cuespark/app.git",
 		"directory": "packages/plugin"
 	},
-	"homepage": "https://docs.stream-kit.app/developers/plugin-api",
+	"homepage": "https://docs.cuespark.app/developers/plugin-api",
 	"bugs": {
-		"url": "https://github.com/stream-kit-app/app/issues"
+		"url": "https://github.com/cuespark/app/issues"
 	},
 	"publishConfig": {
 		"access": "public"
@@ -34,7 +34,7 @@
 		"LICENSE"
 	],
 	"scripts": {
-		"prebuild": "pnpm --filter @stream-kit/app exec svelte-kit sync",
+		"prebuild": "pnpm --filter @cuespark/app exec svelte-kit sync",
 		"build": "pnpm build:types && pnpm build:runtime",
 		"build:types": "dts-bundle-generator --config dts-bundle.json",
 		"build:runtime": "node scripts/build-runtime.mjs",
@@ -44,11 +44,11 @@
 		"prepublishOnly": "pnpm build"
 	},
 	"dependencies": {
-		"@stream-kit/core": "workspace:*"
+		"@cuespark/core": "workspace:*"
 	},
 	"devDependencies": {
-		"@stream-kit/app": "workspace:*",
-		"@stream-kit/ui": "workspace:*",
+		"@cuespark/app": "workspace:*",
+		"@cuespark/ui": "workspace:*",
 		"@types/node": "^26.6.4",
 		"chokidar-cli": "^3.0.0",
 		"dts-bundle-generator": "^9.5.1",

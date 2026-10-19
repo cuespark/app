@@ -1,6 +1,6 @@
-import type { CommandMatch } from '@stream-kit/core';
-import { matchCommandPattern } from '@stream-kit/core';
-import type { CommandRecord } from '@stream-kit/plugin';
+import type { CommandMatch } from '@cuespark/core';
+import { matchCommandPattern } from '@cuespark/core';
+import type { CommandRecord } from '@cuespark/plugin';
 
 export type CommandMatchResult = {
 	command: CommandRecord;

@@ -1,11 +1,11 @@
 ---
 title: "Packages"
-description: "Stream Kit is a pnpm monorepo. Shared libraries live under `packages/`; first-party plugins live under `plugins/`; the public website lives in `site/`."
+description: "Cuespark is a pnpm monorepo. Shared libraries live under `packages/`; first-party plugins live under `plugins/`; the public website lives in `site/`."
 ---
 
 # Packages
 
-Stream Kit is a pnpm monorepo. Shared libraries live under `packages/`; first-party plugins live under `plugins/`; the public website lives in `site/`.
+Cuespark is a pnpm monorepo. Shared libraries live under `packages/`; first-party plugins live under `plugins/`; the public website lives in `site/`.
 
 This section documents the six workspace packages in `packages/`.
 
@@ -13,42 +13,42 @@ This section documents the six workspace packages in `packages/`.
 
 | Package | NPM name | Role |
 |---------|----------|------|
-| [App](/docs/packages/app) | `@stream-kit/app` | Desktop application (SvelteKit + Tauri) and plugin host |
-| [Core](/docs/packages/core) | `@stream-kit/core` | Platform-neutral runtime helpers shared by app and plugins |
-| [Plugin](/docs/packages/plugin) | `@stream-kit/plugin` | Public TypeScript API for plugin authors |
-| [UI](/docs/packages/ui) | `@stream-kit/ui` | Shared Svelte 5 UI primitives (published to npm for custom views) |
-| [App types](/docs/packages/app-types) | `@stream-kit/app-types` | Compatibility re-export of the plugin API |
-| [Plugin template](/docs/packages/plugin-template) | `@stream-kit/plugin-template` | Internal dev copy; public template at [plugin-starter](https://github.com/stream-kit-app/plugin-starter) |
+| [App](/docs/packages/app) | `@cuespark/app` | Desktop application (SvelteKit + Tauri) and plugin host |
+| [Core](/docs/packages/core) | `@cuespark/core` | Platform-neutral runtime helpers shared by app and plugins |
+| [Plugin](/docs/packages/plugin) | `@cuespark/plugin` | Public TypeScript API for plugin authors |
+| [UI](/docs/packages/ui) | `@cuespark/ui` | Shared Svelte 5 UI primitives (published to npm for custom views) |
+| [App types](/docs/packages/app-types) | `@cuespark/app-types` | Compatibility re-export of the plugin API |
+| [Plugin template](/docs/packages/plugin-template) | `@cuespark/plugin-template` | Internal dev copy; public template at [plugin-starter](https://github.com/cuespark/plugin-starter) |
 
 ## Dependency graph
 
 ```text
-@stream-kit/app
-├── @stream-kit/core
-├── @stream-kit/plugin
-│   └── @stream-kit/core
-├── @stream-kit/ui
-│   └── @stream-kit/core
+@cuespark/app
+├── @cuespark/core
+├── @cuespark/plugin
+│   └── @cuespark/core
+├── @cuespark/ui
+│   └── @cuespark/core
 └── (dev) first-party plugins from plugins/*
 
-@stream-kit/app-types
-└── @stream-kit/plugin
+@cuespark/app-types
+└── @cuespark/plugin
 
-@stream-kit/plugin-template
-├── @stream-kit/core
-└── (dev) @stream-kit/app, @stream-kit/plugin
+@cuespark/plugin-template
+├── @cuespark/core
+└── (dev) @cuespark/app, @cuespark/plugin
 ```
 
 ## Build order
 
-Root `build:packages` uses [Turborepo](https://turbo.build) (`turbo.json`) with an explicit task graph (no `^build`, because several packages have cyclic *package* deps via type-only `@stream-kit/app` links). Cacheable builds:
+Root `build:packages` uses [Turborepo](https://turbo.build) (`turbo.json`) with an explicit task graph (no `^build`, because several packages have cyclic *package* deps via type-only `@cuespark/app` links). Cacheable builds:
 
-1. `//#codegen` — plugin config stubs + `@stream-kit/script-api` types
-2. `@stream-kit/core` — ESM bundle + declarations
-3. `@stream-kit/plugin` — public `.d.ts` + runtime re-exports (depends on core + codegen)
-4. `@stream-kit/ui` — type-check only (source is consumed directly)
-5. First-party plugins under `plugins/*` (`@stream-kit/plugin-*`, excluding `plugin-template`)
-6. `@stream-kit/app build:plugin-host` — import map + host bundles in `static/plugin-host/`
+1. `//#codegen` — plugin config stubs + `@cuespark/script-api` types
+2. `@cuespark/core` — ESM bundle + declarations
+3. `@cuespark/plugin` — public `.d.ts` + runtime re-exports (depends on core + codegen)
+4. `@cuespark/ui` — type-check only (source is consumed directly)
+5. First-party plugins under `plugins/*` (`@cuespark/plugin-*`, excluding `plugin-template`)
+6. `@cuespark/app build:plugin-host` — import map + host bundles in `static/plugin-host/`
 
 During development, `pnpm dev` only pre-builds plugins that have no `dist/` yet (the plugin watchers rebuild on start and the app hot-reloads), then starts persistent watchers for core/plugin/plugins, PocketBase, the marketing site, and the Tauri app. Docs are opt-in via `pnpm dev:all` or `pnpm dev:docs`.
 
@@ -56,5 +56,5 @@ During development, `pnpm dev` only pre-builds plugins that have no `dist/` yet 
 
 - [Plugin getting started](/docs/plugins/getting-started) — step-by-step author guide
 - [Plugin development](/docs/plugins/development) — workflow for building and linking plugins
-- [Plugin authoring API](/docs/plugins/api) — full public contract from `@stream-kit/plugin`
+- [Plugin authoring API](/docs/plugins/api) — full public contract from `@cuespark/plugin`
 - [Core plugin](/docs/core) — built-in handlers, triggers, and variables (`plugins/core/`)

@@ -1,17 +1,17 @@
 ---
 title: "Site"
-description: "Marketing website and plugin catalog at stream-kit.app, plus the separate Fumadocs site at docs.stream-kit.app."
+description: "Marketing website and plugin catalog at cuespark.app, plus the separate Fumadocs site at docs.cuespark.app."
 ---
 
 # Site
 
-The `@stream-kit/site` package is the public marketing website for Stream Kit. It lives at the repository root in `site/` and is part of the pnpm workspace.
+The `@cuespark/site` package is the public marketing website for Cuespark. It lives at the repository root in `site/` and is part of the pnpm workspace.
 
 Documentation is hosted separately — see [Documentation site](#documentation-site-docs-site) below.
 
 ## Homepage
 
-The homepage (`site/src/routes/(marketing)/+page.svelte`) is a landing page that positions Stream Kit as the modern alternative to Streamer.bot. It uses the shared **blueprint** visual language (Cloudflare-style rails, hairline rules, crosshairs, collapsed-border grids) from `@stream-kit/ui/blueprint`.
+The homepage (`site/src/routes/(marketing)/+page.svelte`) is a landing page that positions Cuespark as the modern alternative to Streamer.bot. It uses the shared **blueprint** visual language (Cloudflare-style rails, hairline rules, crosshairs, collapsed-border grids) from `@cuespark/ui/blueprint`.
 
 Sections:
 
@@ -26,21 +26,21 @@ The marketing layout (`(marketing)/+layout.svelte`) wraps every marketing page i
 
 The app screenshot in the hero is a dummy built in HTML/CSS (`site/src/routes/(marketing)/app-mock.svelte`) that mimics the app UI (sidebar plus the Bot timers page). Replace it with a real screenshot when available.
 
-The page reuses `@stream-kit/ui` components (`Button`, `Badge`, `Container`, `Logo`) plus blueprint primitives (`GridFrame`, `SectionRule`, `CellGrid`, `Panel`, `Eyebrow`, `Crosshair`) and the shared color tokens from `site/src/routes/layout.css` (including `--color-rule` / `--font-mono`). Content is currently English only; copy lives in plain arrays/constants at the top of `+page.svelte` so it can be extracted for i18n later.
+The page reuses `@cuespark/ui` components (`Button`, `Badge`, `Container`, `Logo`) plus blueprint primitives (`GridFrame`, `SectionRule`, `CellGrid`, `Panel`, `Eyebrow`, `Crosshair`) and the shared color tokens from `site/src/routes/layout.css` (including `--color-rule` / `--font-mono`). Content is currently English only; copy lives in plain arrays/constants at the top of `+page.svelte` so it can be extracted for i18n later.
 
 ## Plugins page
 
 The plugins catalog lives at `/plugins` (`site/src/routes/(marketing)/plugins/`). It lists official plugin releases from PocketBase and is linked from the site header. The marketplace UI uses the same blueprint primitives as the homepage (`Panel`, hairline dividers, mono labels, sharp frames).
 
 - **Data source** — server-side `PluginsService.listLatest()` queries `plugin_versions` where `isLatest = true`, expands related `plugins` and `files` records, and maps the result to flat catalog entries with a PocketBase file download URL.
-- **UI** — rail-aligned filter sidebar + collapsed-border plugin card grid with icon, name, version, description, Stream Kit version requirement, and a download button when a release file is linked.
+- **UI** — rail-aligned filter sidebar + collapsed-border plugin card grid with icon, name, version, description, Cuespark version requirement, and a download button when a release file is linked.
 - **Empty state** — shown when no published plugins exist yet.
 - **Error banner** — shown when PocketBase is unreachable (e.g. dev server running without PocketBase).
 
 Plugin records can be seeded from the repo manifests with:
 
 ```sh
-POCKETBASE_ADMIN_EMAIL=you@example.com POCKETBASE_ADMIN_PASSWORD=your-password pnpm --filter @stream-kit/site pb:seed
+POCKETBASE_ADMIN_EMAIL=you@example.com POCKETBASE_ADMIN_PASSWORD=your-password pnpm --filter @cuespark/site pb:seed
 ```
 
 The script reads `plugins/*/manifest.json`, downloads release zips from GitHub distribution repos, uploads them to the `files` collection, upserts `plugins` + `plugin_versions` records, and marks each manifest version as `isLatest`. PocketBase must be running (`pnpm dev:site` or `pb:serve`). Superuser credentials come from the PocketBase admin UI at [http://127.0.0.1:8090/_/](http://127.0.0.1:8090/_/).
@@ -53,7 +53,7 @@ Official plugins expose a remote manifest for in-app updates at:
 GET /api/plugins/{key}/manifest.json
 ```
 
-Example: `https://stream-kit.app/api/plugins/twitch/manifest.json`
+Example: `https://cuespark.app/api/plugins/twitch/manifest.json`
 
 The response matches the app's remote manifest shape. `downloadUrl` and `sha256` are derived from the linked `files` record (not stored on `plugin_versions`).
 
@@ -70,17 +70,17 @@ The site uses [PocketBase](https://pocketbase.io/) as its backend. The PocketBas
 | `site/pb/pb_migrations/` | Collection migrations (`plugins`, `plugin_versions`, `files`, `plugin_reviews`, `subscriptions`, …) |
 | `site/pb/pb_hooks/` | JavaScript hooks (including `files.pb.js` metadata sync) |
 | `site/pb/PB_VERSION` | PocketBase binary version (local setup + Docker) |
-| `site/pb/package.json` | `@stream-kit/pocketbase` package (changeset version + GHCR image tags) |
+| `site/pb/package.json` | `@cuespark/pocketbase` package (changeset version + GHCR image tags) |
 | `site/pb/Dockerfile` | Production image with binary, hooks, and migrations |
 | `site/pb/docker-compose.yml` | Example stack for Dockhand (`pb_data` volume) |
 | `site/src/lib/pocketbase/types.ts` | Generated PocketBase TypeScript types |
 
 On first run, the PocketBase binary downloads automatically. The admin UI is at [http://127.0.0.1:8090/_/](http://127.0.0.1:8090/_/).
 
-Root `pnpm dev` starts PocketBase as its own Turbo task (`@stream-kit/pocketbase#dev`). On boot it:
+Root `pnpm dev` starts PocketBase as its own Turbo task (`@cuespark/pocketbase#dev`). On boot it:
 
 1. Ensures `packages/app/.env` and `site/.env` exist (`pnpm bootstrap`)
-2. Upserts a local superuser (`POCKETBASE_ADMIN_EMAIL` / `POCKETBASE_ADMIN_PASSWORD`, defaults `admin@stream-kit.local` / `stream-kit-dev` — **local-only**; never point `PUBLIC_POCKETBASE_URL` at a remote host while running this task)
+2. Upserts a local superuser (`POCKETBASE_ADMIN_EMAIL` / `POCKETBASE_ADMIN_PASSWORD`, defaults `admin@cuespark.local` / `cuespark-dev` — **local-only**; never point `PUBLIC_POCKETBASE_URL` at a remote host while running this task)
 3. Seeds local data when healthy (localhost only):
    - default / `SK_DEV_SEED=full` — create `pro` plan if missing + grant active memberships to users without entitlement
    - `SK_DEV_SEED=plan` — create `pro` plan if missing (no membership writes)
@@ -104,12 +104,12 @@ function requireActiveSubscription(e) {
 
 ### Production Docker image
 
-The production image is published to GitHub Container Registry as `ghcr.io/stream-kit-app/pocketbase`. It includes the PocketBase binary (version from `PB_VERSION`), production `pb_hooks/` (e.g. `files.pb.js`, `user_files.pb.js`, …), and `pb_migrations/`. Local-only schema codegen (`main.pb.js`, `handler.js`, `config.json`, `lib/`, `views/`) is excluded via `.dockerignore`. Runtime data (`pb_data`) must be a persistent volume — never bake it into the image.
+The production image is published to GitHub Container Registry as `ghcr.io/cuespark/pocketbase`. It includes the PocketBase binary (version from `PB_VERSION`), production `pb_hooks/` (e.g. `files.pb.js`, `user_files.pb.js`, …), and `pb_migrations/`. Local-only schema codegen (`main.pb.js`, `handler.js`, `config.json`, `lib/`, `views/`) is excluded via `.dockerignore`. Runtime data (`pb_data`) must be a persistent volume — never bake it into the image.
 
 Versioning:
 
 1. Change hooks, migrations, `Dockerfile`, or `PB_VERSION`.
-2. Run `pnpm changeset` and select `@stream-kit/pocketbase` (`@stream-kit/site` stays ignored by changesets).
+2. Run `pnpm changeset` and select `@cuespark/pocketbase` (`@cuespark/site` stays ignored by changesets).
 3. Merge the version PR on `main`. The Release workflow triggers `publish-pocketbase.yml`, which pushes tags `VERSION`, `vVERSION`, and `latest`. If that version tag already exists on GHCR, the publish job is a no-op.
 
 Example Compose / Dockhand stack (also in `site/pb/docker-compose.yml`):
@@ -117,7 +117,7 @@ Example Compose / Dockhand stack (also in `site/pb/docker-compose.yml`):
 ```yaml
 services:
   pocketbase:
-    image: ghcr.io/stream-kit-app/pocketbase:latest
+    image: ghcr.io/cuespark/pocketbase:latest
     ports:
       - '8090:8090'
     volumes:
@@ -163,7 +163,7 @@ Both `plugins`, `plugin_versions`, and `files` have public read rules (`listRule
 | `plugin` | Relation to `plugins` (cascade delete) |
 | `file` | Relation to `files` (release zip) |
 | `version` | Semver string |
-| `streamKitVersion` | Supported app version range |
+| `cuesparkVersion` | Supported app version range |
 | `entry` | Plugin entry file (e.g. `dist/index.js`) |
 | `changelog` | Release notes |
 | `isLatest` | Marks the current release |
@@ -217,13 +217,13 @@ Types are read from the local SQLite database (`pb_data/data.db`), so PocketBase
 Useful package scripts:
 
 ```sh
-pnpm --filter @stream-kit/site pb:setup        # download PocketBase only
-pnpm --filter @stream-kit/site pb:serve        # run PocketBase only
-pnpm --filter @stream-kit/pocketbase dev       # same as pb:serve (Turbo entry)
-pnpm --filter @stream-kit/site pb:typegen      # generate types once
-pnpm --filter @stream-kit/site pb:typegen:watch # watch migrations and regenerate types
-pnpm --filter @stream-kit/site pb:seed           # seed plugins from repo manifests
-pnpm --filter @stream-kit/site dev:site          # run the SvelteKit dev server only
+pnpm --filter @cuespark/site pb:setup        # download PocketBase only
+pnpm --filter @cuespark/site pb:serve        # run PocketBase only
+pnpm --filter @cuespark/pocketbase dev       # same as pb:serve (Turbo entry)
+pnpm --filter @cuespark/site pb:typegen      # generate types once
+pnpm --filter @cuespark/site pb:typegen:watch # watch migrations and regenerate types
+pnpm --filter @cuespark/site pb:seed           # seed plugins from repo manifests
+pnpm --filter @cuespark/site dev:site          # run the SvelteKit dev server only
 ```
 
 ## Development
@@ -237,15 +237,15 @@ pnpm dev:all    # same as `pnpm dev`, plus docs site
 pnpm bootstrap  # create missing .env files from .env.example
 ```
 
-`pnpm --filter @stream-kit/site dev` starts typegen watch + Vite (PocketBase is a separate Turbo package). The Vite dev server attaches an in-memory overlay WebSocket hub at `/ws?overlayId=` (used by cloud browser sources).
+`pnpm --filter @cuespark/site dev` starts typegen watch + Vite (PocketBase is a separate Turbo package). The Vite dev server attaches an in-memory overlay WebSocket hub at `/ws?overlayId=` (used by cloud browser sources).
 
 Or run commands directly in the package:
 
 ```sh
-pnpm --filter @stream-kit/site dev       # typegen + Vite (local /ws via Node hub)
-pnpm --filter @stream-kit/site build     # Worker bundle + Durable Object exports
-pnpm --filter @stream-kit/site preview   # wrangler dev (SSR + Durable Object /ws)
-pnpm --filter @stream-kit/site deploy    # wrangler deploy to Cloudflare Workers
+pnpm --filter @cuespark/site dev       # typegen + Vite (local /ws via Node hub)
+pnpm --filter @cuespark/site build     # Worker bundle + Durable Object exports
+pnpm --filter @cuespark/site preview   # wrangler dev (SSR + Durable Object /ws)
+pnpm --filter @cuespark/site deploy    # wrangler deploy to Cloudflare Workers
 ```
 
 ### Cloud overlays (`/app/overlays/[uuid]`)
@@ -267,14 +267,14 @@ Marketing routes live under `site/src/routes/(marketing)/` so `/app/*` stays fre
 - Overlay WebSockets via Cloudflare Durable Objects (`OVERLAY_ROOMS` → `OverlayRoom`)
 - Svelte 5 (runes mode)
 - Tailwind CSS v4
-- `@stream-kit/ui` + `@stream-kit/ui/blueprint` (rails, rules, crosshairs, cell grids, panels)
+- `@cuespark/ui` + `@cuespark/ui/blueprint` (rails, rules, crosshairs, cell grids, panels)
 - Shared blueprint utilities in `packages/ui/src/styles/blueprint.css` (imported by site and app `layout.css`)
 
 ## Deployment (marketing site)
 
 GitHub Actions workflow `.github/workflows/deploy-site.yml` builds with `pnpm build:site` and deploys the Worker from `site/` via `cloudflare/wrangler-action` (`wrangler deploy`).
 
-Worker name: `stream-kit-site` (see `site/wrangler.jsonc`). Custom domain: `stream-kit.app` (attach in the Cloudflare dashboard after the first deploy).
+Worker name: `cuespark-site` (see `site/wrangler.jsonc`). Custom domain: `cuespark.app` (attach in the Cloudflare dashboard after the first deploy).
 
 Required repository secrets (shared with docs deploy):
 
@@ -288,15 +288,15 @@ gh secret set CLOUDFLARE_ACCOUNT_ID
 
 Build-time env for the catalog:
 
-- `PUBLIC_POCKETBASE_URL` — production default `https://api.stream-kit.app` (also set as a Worker `vars` entry for Durable Object auth)
+- `PUBLIC_POCKETBASE_URL` — production default `https://api.cuespark.app` (also set as a Worker `vars` entry for Durable Object auth)
 
 ## Documentation site (`docs-site/`)
 
-User-facing documentation is published at [https://docs.stream-kit.app](https://docs.stream-kit.app).
+User-facing documentation is published at [https://docs.cuespark.app](https://docs.cuespark.app).
 
 | Item | Location |
 | --- | --- |
-| Package | `@stream-kit/docs` in `docs-site/` |
+| Package | `@cuespark/docs` in `docs-site/` |
 | Framework | Next.js + Fumadocs MDX |
 | Content | `/docs` (`.mdx` files + `meta.json` sidebars) |
 | Deploy | Cloudflare Pages (static export to `docs-site/out/`) |
@@ -320,16 +320,16 @@ pnpm dev:all    # full stack including docs
 Or directly in the package:
 
 ```sh
-pnpm --filter @stream-kit/docs dev
-pnpm --filter @stream-kit/docs build
-pnpm --filter @stream-kit/docs preview
+pnpm --filter @cuespark/docs dev
+pnpm --filter @cuespark/docs build
+pnpm --filter @cuespark/docs preview
 ```
 
 ### Deployment
 
-GitHub Actions workflow `.github/workflows/deploy-docs.yml` builds with `pnpm build:docs` and deploys from `docs-site/` via `cloudflare/wrangler-action` (`pages deploy out`, `workingDirectory: docs-site`). Wrangler is a `devDependency` of `@stream-kit/docs` so the action does not need to install it on the workspace root.
+GitHub Actions workflow `.github/workflows/deploy-docs.yml` builds with `pnpm build:docs` and deploys from `docs-site/` via `cloudflare/wrangler-action` (`pages deploy out`, `workingDirectory: docs-site`). Wrangler is a `devDependency` of `@cuespark/docs` so the action does not need to install it on the workspace root.
 
-Local deploy: `pnpm --filter @stream-kit/docs deploy`.
+Local deploy: `pnpm --filter @cuespark/docs deploy`.
 
 Required repository secrets:
 
@@ -341,5 +341,5 @@ gh secret set CLOUDFLARE_API_TOKEN
 gh secret set CLOUDFLARE_ACCOUNT_ID
 ```
 
-Cloudflare Pages project name: `stream-kit-docs`. Custom domain: `docs.stream-kit.app`.
-The marketing site header links to the docs site externally (`https://docs.stream-kit.app`).
+Cloudflare Pages project name: `cuespark-docs`. Custom domain: `docs.cuespark.app`.
+The marketing site header links to the docs site externally (`https://docs.cuespark.app`).

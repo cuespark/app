@@ -5,12 +5,12 @@
 	import { invoke } from '@tauri-apps/api/core';
 	import { goto } from '$app/navigation';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Eyebrow, Panel } from '@stream-kit/ui/blueprint';
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { InputSwitch } from '@stream-kit/ui/input';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Eyebrow, Panel } from '@cuespark/ui/blueprint';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { InputSwitch } from '@cuespark/ui/input';
 
 	import { isTrustedAiOrigin } from '#lib/core/ai/index.js';
 	import { app } from '#lib/core/index.js';

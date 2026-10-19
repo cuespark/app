@@ -323,7 +323,7 @@ export class ConfigSync {
 			const confirmed = await this.#app.confirm.ask({
 				title: translate('This PC has data from another account'),
 				description: translate(
-					'The actions, queues, overlays and plugin data on this PC were synced with a different Stream Kit account. Copy them to the account you just signed in with? The other account keeps its own copy. Until you choose, cloud sync is paused.'
+					'The actions, queues, overlays and plugin data on this PC were synced with a different Cuespark account. Copy them to the account you just signed in with? The other account keeps its own copy. Until you choose, cloud sync is paused.'
 				),
 				confirmLabel: translate('Copy to this account'),
 				cancelLabel: translate('Not now')

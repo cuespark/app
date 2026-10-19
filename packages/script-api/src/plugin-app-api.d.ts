@@ -633,13 +633,13 @@ interface PluginAppHttpApi {
 }
 
 /**
- * AI tasks on the Stream Kit cloud. Every call spends the signed-in user's daily AI credits
+ * AI tasks on the Cuespark cloud. Every call spends the signed-in user's daily AI credits
  * (classify 1, generate text 2, translate ≈1 per 1000 characters), so only call it in response
  * to something the user set up.
  * Methods reject with an `Error` whose `code` says why, for example `'quota-exceeded'`.
  */
 interface PluginAppAiApi {
-	/** Whether AI calls can succeed: signed in to Stream Kit with an active subscription. */
+	/** Whether AI calls can succeed: signed in to Cuespark with an active subscription. */
 	readonly available: boolean;
 
 	/** Last known AI credits of the signed-in user, or `null` before the first call. */
@@ -1194,13 +1194,13 @@ interface PluginAppCommandsApi {
 }
 
 /**
- * Stream Kit account authentication (PocketBase).
+ * Cuespark account authentication (PocketBase).
  */
 interface PluginAppAuthApi {
 	/** Public profile of the signed-in user, or `null` when logged out. */
 	readonly user: AuthPublicUser | null;
 
-	/** Whether a Stream Kit account session is active. */
+	/** Whether a Cuespark account session is active. */
 	readonly isAuthenticated: boolean;
 
 	/**
@@ -1214,7 +1214,7 @@ interface PluginAppAuthApi {
 	login(input: AuthLoginInput): Promise<void>;
 
 	/**
-	 * Create a Stream Kit account and sign in.
+	 * Create a Cuespark account and sign in.
 	 *
 	 * @example
 	 * ```ts
@@ -1232,9 +1232,9 @@ interface PluginAppAuthApi {
 	logout(): Promise<void>;
 
 	/**
-	 * Authenticated request to a custom Stream Kit cloud route. Rejects with an `Error`
+	 * Authenticated request to a custom Cuespark cloud route. Rejects with an `Error`
 	 * that carries the HTTP `status` and the server message.
-	 * Plugins may only call routes granted to them by Stream Kit; other paths reject.
+	 * Plugins may only call routes granted to them by Cuespark; other paths reject.
 	 *
 	 * @example
 	 * ```ts
@@ -1303,7 +1303,7 @@ interface PluginAppOpenerApi {
 	 *
 	 * @example
 	 * ```ts
-	 * await app.opener.openUrl('https://streamkit.dev/docs');
+	 * await app.opener.openUrl('https://cuespark.dev/docs');
 	 * ```
 	 */
 	openUrl(url: string): Promise<void>;
@@ -1373,7 +1373,7 @@ interface PluginAppApi {
 	/** Outbound HTTP requests without webview CORS restrictions. */
 	http: PluginAppHttpApi;
 
-	/** AI tasks on the Stream Kit cloud (spends the user's daily AI credits). */
+	/** AI tasks on the Cuespark cloud (spends the user's daily AI credits). */
 	ai: PluginAppAiApi;
 
 	/** Bridge to the local (Piper) TTS runtime. */
@@ -1406,7 +1406,7 @@ interface PluginAppApi {
 	/** Integrate with the Commands plugin. */
 	commands: PluginAppCommandsApi;
 
-	/** Stream Kit account authentication and public profile. */
+	/** Cuespark account authentication and public profile. */
 	auth: PluginAppAuthApi;
 
 	/** OAuth redirect flow helpers. */

@@ -1,4 +1,4 @@
-import type { HandlerFieldDefinition, HandlerOneOfInnerFieldDefinition } from '@stream-kit/plugin';
+import type { HandlerFieldDefinition, HandlerOneOfInnerFieldDefinition } from '@cuespark/plugin';
 
 type VoiceOneOfOptions = {
 	name?: string;

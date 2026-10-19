@@ -5,8 +5,8 @@
 	import { page } from '$app/state';
 	import { slide } from 'svelte/transition';
 
-	import { Button } from '@stream-kit/ui/button';
-	import { Logo } from '@stream-kit/ui/logo';
+	import { Button } from '@cuespark/ui/button';
+	import { Logo } from '@cuespark/ui/logo';
 
 	import favicon from '#lib/assets/favicon.svg';
 	import { DOCS_URL, docsUrl, DOWNLOAD_URL, GITHUB_URL } from '#lib/marketing/links.js';
@@ -86,7 +86,7 @@
 		<a
 			href={homePath}
 			class="flex shrink-0 cursor-pointer items-center [&_svg]:h-7 [&_svg]:w-7 [&>span]:grid-cols-[28px_auto] [&>span]:gap-2 [&>span>span]:text-sm"
-			aria-label="Stream Kit home"
+			aria-label="Cuespark home"
 		>
 			<Logo />
 		</a>
@@ -178,7 +178,7 @@
 			<a
 				href={homePath}
 				class="w-fit cursor-pointer [&_svg]:h-7 [&_svg]:w-7 [&>span]:grid-cols-[28px_auto] [&>span]:gap-2 [&>span>span]:text-sm"
-				aria-label="Stream Kit home"
+				aria-label="Cuespark home"
 			>
 				<Logo />
 			</a>
@@ -212,7 +212,7 @@
 		<div
 			class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-sm text-muted-foreground sm:flex-row sm:justify-between"
 		>
-			<p>© {year} Stream Kit</p>
+			<p>© {year} Cuespark</p>
 			<p>Early access · Windows 10 &amp; 11</p>
 		</div>
 	</div>

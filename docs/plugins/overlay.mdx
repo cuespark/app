@@ -1,11 +1,11 @@
 ---
 title: Overlay
-description: Send events between Stream Kit actions and browser source overlays in OBS.
+description: Send events between Cuespark actions and browser source overlays in OBS.
 ---
 
 # Overlay
 
-The Overlay integration is built into Stream Kit (not a separate installable plugin). It serves overlay projects locally and exposes overlay triggers and handlers for actions.
+The Overlay integration is built into Cuespark (not a separate installable plugin). It serves overlay projects locally and exposes overlay triggers and handlers for actions.
 
 ## User workflow
 
@@ -46,7 +46,7 @@ Full reference: [Message Received](/docs/api/triggers/overlay/message-received).
 
 **App → overlay:** Overlays declare `expectedEvents` in their manifest. Your overlay JavaScript listens on WebSocket and handles each event type.
 
-**Overlay → app:** Overlays send `{ event, payload }` frames over the same WebSocket. Declare suggested names in manifest `outgoingEvents`. Stream Kit runs matching **Message Received** actions.
+**Overlay → app:** Overlays send `{ event, payload }` frames over the same WebSocket. Declare suggested names in manifest `outgoingEvents`. Cuespark runs matching **Message Received** actions.
 
 Payload can be omitted on **Send to Overlay** to forward the full trigger context, or set explicit JSON for structured data.
 

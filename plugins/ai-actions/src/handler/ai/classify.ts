@@ -1,4 +1,4 @@
-import type { HandlerDefinitionProps, KeyValueEntry, PluginAppApi } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps, KeyValueEntry, PluginAppApi } from '@cuespark/plugin';
 
 import { getFieldValue, resolveFieldText } from '../../get-field-value';
 import { showAiErrorToast } from '../../lib/ai-error-toast';

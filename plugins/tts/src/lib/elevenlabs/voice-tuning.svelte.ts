@@ -1,5 +1,5 @@
 import type { ElevenLabsVoiceTuning } from './types';
-import type { PluginAppApi, PluginAppRecordCollectionApi } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginAppRecordCollectionApi } from '@cuespark/plugin';
 
 import { SvelteMap } from 'svelte/reactivity';
 
@@ -66,7 +66,7 @@ function normalizeTuning(value: Partial<ElevenLabsVoiceTuning>): ElevenLabsVoice
 }
 
 /**
- * Per-voice tuning stored in plugin records (synced with the Stream Kit account).
+ * Per-voice tuning stored in plugin records (synced with the Cuespark account).
  * Applied on top of the global ElevenLabs defaults, below per-handler overrides.
  */
 export class ElevenLabsVoiceTuningStore {

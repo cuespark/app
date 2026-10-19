@@ -28,7 +28,7 @@ declare global {
 		readonly PROD: boolean;
 		readonly MODE: string;
 		readonly SSR: boolean;
-		readonly VITE_STREAM_KIT_WORKSPACE_ROOT?: string;
+		readonly VITE_CUESPARK_WORKSPACE_ROOT?: string;
 		readonly [key: string]: string | boolean | undefined;
 	}
 

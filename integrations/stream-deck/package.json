@@ -1,14 +1,14 @@
 {
-	"name": "@stream-kit/streamdeck-plugin",
+	"name": "@cuespark/streamdeck-plugin",
 	"version": "0.1.0-alpha.1",
 	"private": true,
 	"type": "module",
 	"scripts": {
 		"prebuild": "node scripts/generate-icons.mjs",
 		"build": "rollup -c",
-		"watch": "rollup -c -w --watch.onEnd=\"streamdeck restart app.stream-kit.streamdeck\"",
-		"link": "streamdeck link app.stream-kit.streamdeck.sdPlugin",
-		"restart": "streamdeck restart app.stream-kit.streamdeck",
+		"watch": "rollup -c -w --watch.onEnd=\"streamdeck restart app.cuespark.streamdeck\"",
+		"link": "streamdeck link app.cuespark.streamdeck.sdPlugin",
+		"restart": "streamdeck restart app.cuespark.streamdeck",
 		"icons": "node scripts/generate-icons.mjs",
 		"check": "tsc --noEmit"
 	},

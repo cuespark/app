@@ -46,7 +46,7 @@ jobs:
       - name: Build site
         run: pnpm build:site
         env:
-          PUBLIC_POCKETBASE_URL: https://api.stream-kit.app
+          PUBLIC_POCKETBASE_URL: https://api.cuespark.app
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v4

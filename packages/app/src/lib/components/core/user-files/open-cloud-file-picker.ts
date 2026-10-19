@@ -37,7 +37,7 @@ export function openCloudFilePicker(
 		const modal = app.createModal({
 			id: CLOUD_FILE_PICKER_MODAL_ID,
 			title: translate('Cloud files'),
-			description: translate('Choose a file from your Stream Kit account.'),
+			description: translate('Choose a file from your Cuespark account.'),
 			size: 'md',
 			scrollBody: false,
 			content: CloudFilePickerModal,

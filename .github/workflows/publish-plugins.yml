@@ -67,17 +67,17 @@ jobs:
                   GH_TOKEN: ${{ secrets.PLUGIN_PUBLISH_TOKEN }}
               run: |
                   if [ -z "$GH_TOKEN" ]; then
-                    echo "::error::PLUGIN_PUBLISH_TOKEN is required. Create a PAT with contents:write on all stream-kit-app/plugin-* repositories and add it as a repository secret."
+                    echo "::error::PLUGIN_PUBLISH_TOKEN is required. Create a PAT with contents:write on all cuespark/plugin-* repositories and add it as a repository secret."
                     exit 1
                   fi
 
                   gh auth setup-git
                   gh auth status
                   LOGIN="$(gh api user --jq .login)"
-                  CAN_PUSH="$(gh api repos/stream-kit-app/plugin-bot --jq .permissions.push)"
+                  CAN_PUSH="$(gh api repos/cuespark/plugin-bot --jq .permissions.push)"
 
                   if [ "$CAN_PUSH" != "true" ]; then
-                    echo "::error::GitHub account ${LOGIN} cannot push to stream-kit-app/plugin-bot. Grant contents:write on every stream-kit-app/plugin-* repository to this account."
+                    echo "::error::GitHub account ${LOGIN} cannot push to cuespark/plugin-bot. Grant contents:write on every cuespark/plugin-* repository to this account."
                     exit 1
                   fi
 
@@ -101,16 +101,16 @@ jobs:
                   POCKETBASE_ADMIN_PASSWORD: ${{ secrets.POCKETBASE_ADMIN_PASSWORD }}
               run: |
                   if [ -z "$POCKETBASE_ADMIN_EMAIL" ] || [ -z "$POCKETBASE_ADMIN_PASSWORD" ]; then
-                    echo "::error::POCKETBASE_ADMIN_EMAIL and POCKETBASE_ADMIN_PASSWORD are required. Add a PocketBase superuser (https://api.stream-kit.app/_/) as repository secrets so plugin releases reach https://stream-kit.app/api/plugins/<key>/manifest.json."
+                    echo "::error::POCKETBASE_ADMIN_EMAIL and POCKETBASE_ADMIN_PASSWORD are required. Add a PocketBase superuser (https://api.cuespark.app/_/) as repository secrets so plugin releases reach https://cuespark.app/api/plugins/<key>/manifest.json."
                     exit 1
                   fi
 
-            # Installed plugins poll stream-kit.app/api/plugins/<key>/manifest.json, which reads
+            # Installed plugins poll cuespark.app/api/plugins/<key>/manifest.json, which reads
             # PocketBase. Without this step the GitHub distribution repo is updated but no app
             # ever sees the new version.
             - name: Publish plugin versions to PocketBase
               env:
-                  PUBLIC_POCKETBASE_URL: https://api.stream-kit.app
+                  PUBLIC_POCKETBASE_URL: https://api.cuespark.app
                   POCKETBASE_ADMIN_EMAIL: ${{ secrets.POCKETBASE_ADMIN_EMAIL }}
                   POCKETBASE_ADMIN_PASSWORD: ${{ secrets.POCKETBASE_ADMIN_PASSWORD }}
               run: |

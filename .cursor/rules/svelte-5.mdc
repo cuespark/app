@@ -22,7 +22,7 @@ Put reusable reactive logic in `.svelte.ts` classes or modules, not legacy store
 ## Markup and tooltips
 
 - Prefer Svelte snippets and markup over building HTML strings in JavaScript (React-style). Use `{#snippet}`, `{@render}`, and `{#each}` / `{#if}` instead of string concatenation, `escapeHtml`, or `{@html}` for UI you control.
-- For `@attach tooltip(...)`, pass plain strings for simple text. For structured tooltip content, use `tooltipSnippet(snippet, arg)` from `@stream-kit/ui/attachments` (one snippet argument; pass an object when you need multiple values) — never assemble tooltip HTML in a callback.
+- For `@attach tooltip(...)`, pass plain strings for simple text. For structured tooltip content, use `tooltipSnippet(snippet, arg)` from `@cuespark/ui/attachments` (one snippet argument; pass an object when you need multiple values) — never assemble tooltip HTML in a callback.
 
 ## bits-ui (preferred for UI primitives)
 
@@ -40,7 +40,7 @@ Use `bits-ui` for headless, accessible components instead of building from scrat
 | Scroll area         | `ScrollArea`          |
 | IDs / merging props | `useId`, `mergeProps` |
 
-Wrap `bits-ui` in `@stream-kit/ui/` with project styling (`cn`, Tailwind). Use `WithoutChildren` / `WithoutChild` types when forwarding props. Follow existing patterns in `@stream-kit/ui` input components, dropdown menus, and app modal shell.
+Wrap `bits-ui` in `@cuespark/ui/` with project styling (`cn`, Tailwind). Use `WithoutChildren` / `WithoutChild` types when forwarding props. Follow existing patterns in `@cuespark/ui` input components, dropdown menus, and app modal shell.
 
 ```svelte
 <script lang="ts">
@@ -61,7 +61,7 @@ Wrap `bits-ui` in `@stream-kit/ui/` with project styling (`cn`, Tailwind). Use `
 </Select.Root>
 ```
 
-Check `@stream-kit/ui` and `#lib/components/core/` before creating new interactive UI.
+Check `@cuespark/ui` and `#lib/components/core/` before creating new interactive UI.
 
 ## runed (preferred for reactive utilities)
 
@@ -103,6 +103,6 @@ watch(
 - Always use the i18n internationalization system whenever displaying user-facing strings.
 - When introducing new strings, ensure they are added to the appropriate translation files, so all languages remain up-to-date.
 - Do not hardcode visible text. Instead, wrap strings in the translation function (e.g., `t('Your string here')`) and register those keys for translation management.
-- Before creating a new interactive or visual component, always search for and use existing components from the UI library (such as `@stream-kit/ui` or, where appropriate, `#lib/components/core/`). This promotes design consistency and minimizes unnecessary duplication.
+- Before creating a new interactive or visual component, always search for and use existing components from the UI library (such as `@cuespark/ui` or, where appropriate, `#lib/components/core/`). This promotes design consistency and minimizes unnecessary duplication.
 - When adding new UI elements, adhere strictly to the established color palette and style tokens for indicating status: use the predefined success, warning, and danger/destructive color classes provided by the UI system.
 - If a required component does not exist, consider extending an existing one to preserve consistent UX patterns. Only implement a custom solution when no suitable UI library component is available, and consult with the design system documentation if unsure about color or style usage.

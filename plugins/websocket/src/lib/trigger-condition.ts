@@ -1,4 +1,4 @@
-import type { ConditionGroupNode, ConditionLeafNode } from '@stream-kit/plugin';
+import type { ConditionGroupNode, ConditionLeafNode } from '@cuespark/plugin';
 
 function normalizeLookupKey(value: string): string {
 	return value

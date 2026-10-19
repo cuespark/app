@@ -1,4 +1,4 @@
-import type { HandlerFieldDefinition } from '@stream-kit/plugin';
+import type { HandlerFieldDefinition } from '@cuespark/plugin';
 
 export function aliasField(): HandlerFieldDefinition {
 	return {

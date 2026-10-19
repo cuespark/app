@@ -88,7 +88,7 @@ class AppUpdater {
 				if (!silent) {
 					getApp().toast.create({
 						title: translate("You're up to date"),
-						description: translate('Stream Kit is up to date.'),
+						description: translate('Cuespark is up to date.'),
 						variant: 'success'
 					});
 				}
@@ -145,7 +145,7 @@ class AppUpdater {
 		const toast = getApp().toast.create({
 			id: UPDATE_TOAST_ID,
 			title: translate('Downloading update…'),
-			description: translate('Stream Kit restarts when the update is installed.'),
+			description: translate('Cuespark restarts when the update is installed.'),
 			duration: 0
 		});
 		let totalBytes = 0;
@@ -171,7 +171,7 @@ class AppUpdater {
 
 				toast.update({
 					title: translate('Installing update…'),
-					description: translate('Stream Kit closes and restarts in a moment.'),
+					description: translate('Cuespark closes and restarts in a moment.'),
 					progress: undefined
 				});
 			});

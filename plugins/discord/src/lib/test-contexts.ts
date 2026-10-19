@@ -13,7 +13,7 @@ export function createTestMessageReceivedContext(): MessageReceivedContext {
 		user: 'TestUser',
 		userId: '345678901234567890',
 		username: 'testuser',
-		message: 'Hello from Stream Kit',
+		message: 'Hello from Cuespark',
 		messageId: '456789012345678901'
 	};
 }

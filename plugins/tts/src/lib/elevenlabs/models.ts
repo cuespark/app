@@ -4,7 +4,7 @@ import type {
 	SelectItem,
 	SettingsContext,
 	SettingsVisibilityContext
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
 import { getTrimmedValue } from '../settings-helpers';
 import { fetchElevenLabsModels } from './api';

@@ -16,10 +16,10 @@ import {
 	reportKeyDown,
 	reportKeyUp
 } from '../action-helpers';
-import { streamKitClient } from '../stream-kit-client';
+import { cuesparkClient } from '../cuespark-client';
 import type { ActionSettings } from '../types';
 
-@action({ UUID: 'app.stream-kit.streamdeck.run-action' })
+@action({ UUID: 'app.cuespark.streamdeck.run-action' })
 export class RunAction extends SingletonAction<ActionSettings> {
 	override async onWillAppear(ev: WillAppearEvent<ActionSettings>): Promise<void> {
 		await handleWillAppear(ev);
@@ -42,7 +42,7 @@ export class RunAction extends SingletonAction<ActionSettings> {
 			});
 
 			if (settings.actionId !== undefined && settings.actionId !== '') {
-				await streamKitClient.runAction(settings.actionId, {
+				await cuesparkClient.runAction(settings.actionId, {
 					alias: settings.alias,
 					context: ev.action.id,
 					source: 'stream-deck'

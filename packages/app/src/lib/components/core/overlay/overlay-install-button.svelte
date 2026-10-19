@@ -3,7 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { isString } from 'es-toolkit';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 	import { app } from '#lib/core/index.js';
 	import { useI18n } from '#lib/i18n.js';
 
@@ -42,7 +42,7 @@
 			const trusted = await app.confirm.ask({
 				title: t('Import third-party overlay?'),
 				description: t(
-					'Imported overlays are project files stored in Stream Kit app data. Only import overlays from sources you trust.'
+					'Imported overlays are project files stored in Cuespark app data. Only import overlays from sources you trust.'
 				),
 				confirmLabel: t('Import'),
 				cancelLabel: t('Cancel')

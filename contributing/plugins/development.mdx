@@ -1,25 +1,25 @@
 ---
 title: "Plugin Development"
-description: "Stream Kit loads plugins from installed manifests. The app no longer registers first-party plugins directly at boot."
+description: "Cuespark loads plugins from installed manifests. The app no longer registers first-party plugins directly at boot."
 ---
 
 # Plugin Development
 
-Stream Kit loads plugins from installed manifests. The app no longer registers first-party plugins directly at boot.
+Cuespark loads plugins from installed manifests. The app no longer registers first-party plugins directly at boot.
 
-**New to plugin authoring?** Start with [Plugin getting started](/docs/plugins/getting-started) and the [plugin-starter](https://github.com/stream-kit-app/plugin-starter/generate) GitHub template.
+**New to plugin authoring?** Start with [Plugin getting started](/docs/plugins/getting-started) and the [plugin-starter](https://github.com/cuespark/plugin-starter/generate) GitHub template.
 
 ## Public API
 
-Plugin authors should import types from `@stream-kit/plugin`:
+Plugin authors should import types from `@cuespark/plugin`:
 
 ```ts
-import type { Plugin } from '@stream-kit/plugin';
+import type { Plugin } from '@cuespark/plugin';
 ```
 
 See [Plugin Authoring API](/docs/plugins/api) for the full public contract.
 
-Runtime helpers such as `getFieldValue` and `interpolateVariables` come from `@stream-kit/core`.
+Runtime helpers such as `getFieldValue` and `interpolateVariables` come from `@cuespark/core`.
 
 ## Manifest
 
@@ -41,7 +41,7 @@ The `key` is used for install paths, settings files, and dependencies. Use lower
 Every first-party plugin uses the shared Vite builder in [`plugins/create-vite-build-config.js`](../../plugins/create-vite-build-config.js):
 
 ```bash
-pnpm --filter @stream-kit/plugin-twitch build
+pnpm --filter @cuespark/plugin-twitch build
 ```
 
 Each plugin has an identical `vite.build.config.js` that delegates to the shared config. **tsup is no longer used.**
@@ -50,18 +50,18 @@ External plugins must bundle to a single ESM entry file, usually `dist/index.js`
 
 ```ts
 external: [
-	'@stream-kit/plugin',
-	'@stream-kit/plugin/action',
-	'@stream-kit/core',
+	'@cuespark/plugin',
+	'@cuespark/plugin/action',
+	'@cuespark/core',
 	'svelte',
-	'@stream-kit/ui',
+	'@cuespark/ui',
 	'bits-ui',
 	'runed',
 	'@iconify/svelte'
 ]
 ```
 
-Svelte and `@stream-kit/ui` are **not** bundled into plugins. The app provides them through the plugin host import map so all plugins share one Svelte runtime and UI bundle.
+Svelte and `@cuespark/ui` are **not** bundled into plugins. The app provides them through the plugin host import map so all plugins share one Svelte runtime and UI bundle.
 
 Zip layout:
 
@@ -77,13 +77,13 @@ plugin.zip
 1. Run the app:
 
 ```bash
-pnpm --filter @stream-kit/app tauri dev
+pnpm --filter @cuespark/app tauri dev
 ```
 
 2. Run the plugin you are working on:
 
 ```bash
-pnpm --filter @stream-kit/plugin-twitch dev
+pnpm --filter @cuespark/plugin-twitch dev
 ```
 
 3. Link the plugin once:
@@ -110,14 +110,14 @@ The workspace keeps first-party plugins under `plugins/*`. Each plugin has:
 
 ## Plugin host import map
 
-`@stream-kit/ui` subpaths, vendor stubs, and the runtime import map are generated from `packages/ui/package.json` by `packages/app/plugin-host-config.mjs` when you run `pnpm build:plugin-host` or `pnpm sync:plugin-host`. Add new UI components by exporting them from `@stream-kit/ui`; no manual import-map entries are required.
+`@cuespark/ui` subpaths, vendor stubs, and the runtime import map are generated from `packages/ui/package.json` by `packages/app/plugin-host-config.mjs` when you run `pnpm build:plugin-host` or `pnpm sync:plugin-host`. Add new UI components by exporting them from `@cuespark/ui`; no manual import-map entries are required.
 
 To exclude a subpath from the plugin host (for example internal-only exports), add it to `PLUGIN_HOST_UI_EXCLUDED_SUBPATHS` in `plugin-host-config.mjs`.
 
 Action form components and utilities are bundled at build time via aliases (first-party plugins only):
 
-- `@stream-kit/plugin/action-ui/*` → app action components
-- `@stream-kit/plugin/utils` → app `cn()` helper
+- `@cuespark/plugin/action-ui/*` → app action components
+- `@cuespark/plugin/utils` → app `cn()` helper
 
 ## Twitch application
 
@@ -137,7 +137,7 @@ The **Invite bot to server** button in the Discord plugin needs `DISCORD_CLIENT_
 
 ## Distribution
 
-External authors package plugins with the [plugin-starter](https://github.com/stream-kit-app/plugin-starter) template:
+External authors package plugins with the [plugin-starter](https://github.com/cuespark/plugin-starter) template:
 
 ```bash
 pnpm package
@@ -146,7 +146,7 @@ pnpm package
 Monorepo contributors can use the internal copy:
 
 ```bash
-pnpm --filter @stream-kit/plugin-template package
+pnpm --filter @cuespark/plugin-template package
 ```
 
 After changing the template, sync to GitHub:
@@ -163,8 +163,8 @@ Triggers and handlers get stable IDs based on the manifest `key` and slugified n
 
 If two sibling definitions would produce the same slug, set an explicit `id` on one of them. See [Plugin Authoring API](/docs/plugins/api#definition-ids).
 
-Saved actions store these IDs. Stream Kit migrates older index-based IDs automatically when actions are loaded.
+Saved actions store these IDs. Cuespark migrates older index-based IDs automatically when actions are loaded.
 
 ## Plugin updates
 
-Authors publish `manifest.json` and release zips on their own host (GitHub, GitLab, etc.). Add `updateManifestUrl` and `downloadUrl` to the manifest so Stream Kit can check for and install updates. See [updates.md](/docs/plugins/updates).
+Authors publish `manifest.json` and release zips on their own host (GitHub, GitLab, etc.). Add `updateManifestUrl` and `downloadUrl` to the manifest so Cuespark can check for and install updates. See [updates.md](/docs/plugins/updates).

@@ -7,9 +7,9 @@
 	import Icon from '@iconify/svelte';
 	import { capitalize } from 'es-toolkit';
 
-	import { Eyebrow, Panel } from '@stream-kit/ui/blueprint';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { InputCheckbox } from '@stream-kit/ui/input';
+	import { Eyebrow, Panel } from '@cuespark/ui/blueprint';
+	import { Badge } from '@cuespark/ui/badge';
+	import { InputCheckbox } from '@cuespark/ui/input';
 
 	import { cn } from '#lib/utils.js';
 

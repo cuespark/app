@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
 
-	import { Panel } from '@stream-kit/ui/blueprint';
+	import { Panel } from '@cuespark/ui/blueprint';
 
 	type Props = {
 		icon: string;

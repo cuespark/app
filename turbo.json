@@ -26,17 +26,17 @@
 				"packages/script-api/src/runtime.generated.ts"
 			]
 		},
-		"@stream-kit/core#build": {
+		"@cuespark/core#build": {
 			"inputs": ["src/**", "tsconfig*.json", "package.json"],
 			"outputs": ["dist/**"]
 		},
-		"@stream-kit/ui#build": {
-			"dependsOn": ["@stream-kit/core#build"],
+		"@cuespark/ui#build": {
+			"dependsOn": ["@cuespark/core#build"],
 			"inputs": ["src/**", "tsconfig*.json", "package.json"],
 			"outputs": []
 		},
-		"@stream-kit/plugin#build": {
-			"dependsOn": ["//#codegen", "@stream-kit/core#build"],
+		"@cuespark/plugin#build": {
+			"dependsOn": ["//#codegen", "@cuespark/core#build"],
 			"inputs": [
 				"src/**",
 				"scripts/**",
@@ -48,8 +48,8 @@
 			],
 			"outputs": ["dist/**"]
 		},
-		"@stream-kit/plugin#build:runtime": {
-			"dependsOn": ["@stream-kit/core#build"],
+		"@cuespark/plugin#build:runtime": {
+			"dependsOn": ["@cuespark/core#build"],
 			"inputs": [
 				"src/**",
 				"scripts/**",
@@ -58,14 +58,14 @@
 			],
 			"outputs": ["dist/index.js"]
 		},
-		"@stream-kit/app#sync:kit": {
+		"@cuespark/app#sync:kit": {
 			"cache": false
 		},
 		"build": {
 			"dependsOn": [
-				"@stream-kit/core#build",
-				"@stream-kit/plugin#build:runtime",
-				"@stream-kit/app#sync:kit"
+				"@cuespark/core#build",
+				"@cuespark/plugin#build:runtime",
+				"@cuespark/app#sync:kit"
 			],
 			"inputs": [
 				"src/**",
@@ -77,8 +77,8 @@
 			],
 			"outputs": ["dist/**"]
 		},
-		"@stream-kit/app#build:plugin-host": {
-			"dependsOn": ["@stream-kit/plugin#build:runtime"],
+		"@cuespark/app#build:plugin-host": {
+			"dependsOn": ["@cuespark/plugin#build:runtime"],
 			"inputs": [
 				"scripts/build-plugin-host.mjs",
 				"scripts/sync-plugin-host-modules.mjs",
@@ -92,45 +92,45 @@
 			"outputs": ["static/plugin-host/**"]
 		},
 		"dev": {
-			"dependsOn": ["@stream-kit/core#build", "@stream-kit/plugin#build:runtime"],
+			"dependsOn": ["@cuespark/core#build", "@cuespark/plugin#build:runtime"],
 			"cache": false,
 			"persistent": true
 		},
-		"@stream-kit/core#dev": {
+		"@cuespark/core#dev": {
 			"cache": false,
 			"persistent": true
 		},
-		"@stream-kit/plugin#dev": {
-			"dependsOn": ["//#codegen", "@stream-kit/core#build"],
+		"@cuespark/plugin#dev": {
+			"dependsOn": ["//#codegen", "@cuespark/core#build"],
 			"cache": false,
 			"persistent": true
 		},
-		"@stream-kit/ui#dev": {
-			"dependsOn": ["@stream-kit/core#build"],
+		"@cuespark/ui#dev": {
+			"dependsOn": ["@cuespark/core#build"],
 			"cache": false,
 			"persistent": true
 		},
-		"@stream-kit/app#dev": {
+		"@cuespark/app#dev": {
 			"dependsOn": [
 				"//#bootstrap",
-				"@stream-kit/app#build:plugin-host",
-				"@stream-kit/core#build",
-				"@stream-kit/plugin#build:runtime"
+				"@cuespark/app#build:plugin-host",
+				"@cuespark/core#build",
+				"@cuespark/plugin#build:runtime"
 			],
 			"cache": false,
 			"persistent": true
 		},
-		"@stream-kit/pocketbase#dev": {
+		"@cuespark/pocketbase#dev": {
 			"dependsOn": ["//#bootstrap"],
 			"cache": false,
 			"persistent": true
 		},
-		"@stream-kit/site#dev": {
+		"@cuespark/site#dev": {
 			"dependsOn": ["//#bootstrap"],
 			"cache": false,
 			"persistent": true
 		},
-		"@stream-kit/docs#dev": {
+		"@cuespark/docs#dev": {
 			"cache": false,
 			"persistent": true
 		}

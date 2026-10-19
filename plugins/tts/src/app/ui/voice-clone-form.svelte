@@ -3,9 +3,9 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Button } from '@stream-kit/ui/button';
-	import { InputCheckbox, InputSwitch, InputText, InputTextarea } from '@stream-kit/ui/input';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Button } from '@cuespark/ui/button';
+	import { InputCheckbox, InputSwitch, InputText, InputTextarea } from '@cuespark/ui/input';
 
 	type Props = {
 		editor: VoiceCloneEditor;

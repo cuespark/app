@@ -1,5 +1,5 @@
-import { withActionVariables } from '@stream-kit/core';
-import type { HandlerDefinitionProps, PluginAppApi } from '@stream-kit/plugin';
+import { withActionVariables } from '@cuespark/core';
+import type { HandlerDefinitionProps, PluginAppApi } from '@cuespark/plugin';
 
 import type { RankingsService } from '../app/lib/rankings.svelte';
 import { getFieldValue } from '../lib/get-field-value';

@@ -1,4 +1,4 @@
-import type { HandlerFieldValue } from '@stream-kit/core';
+import type { HandlerFieldValue } from '@cuespark/core';
 
 export function parseListField(value: HandlerFieldValue | undefined): string[] {
 	if (typeof value !== 'string') {

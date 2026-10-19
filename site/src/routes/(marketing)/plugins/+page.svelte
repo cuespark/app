@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { Alert } from '@cuespark/ui/alert';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import SectionHeading from '#lib/components/marketing/section-heading.svelte';
 	import MarketplaceSidebar from '#lib/components/plugins/marketplace-sidebar.svelte';
@@ -14,16 +14,16 @@
 </script>
 
 <svelte:head>
-	<title>Plugin Marketplace — Stream Kit</title>
+	<title>Plugin Marketplace — Cuespark</title>
 	<meta
 		name="description"
-		content="Browse, filter and download Stream Kit plugins: official integrations for Twitch, YouTube, OBS, Discord, Stream Deck, TTS and more."
+		content="Browse, filter and download Cuespark plugins: official integrations for Twitch, YouTube, OBS, Discord, Stream Deck, TTS and more."
 	/>
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-6 pt-16 pb-24 sm:pt-20">
 	<SectionHeading as="h1" align="start" label="Plugin marketplace" title="Plugins for your setup">
-		Search the official Stream Kit plugins, then open one for docs, ratings and downloads.
+		Search the official Cuespark plugins, then open one for docs, ratings and downloads.
 	</SectionHeading>
 
 	{#if data.error}

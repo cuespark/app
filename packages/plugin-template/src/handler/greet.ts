@@ -1,6 +1,6 @@
-import type { HandlerDefinitionProps } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps } from '@cuespark/plugin';
 
-import { getFieldValue } from '@stream-kit/core';
+import { getFieldValue } from '@cuespark/core';
 
 export const createGreetHandler = (): HandlerDefinitionProps => ({
 	name: 'Show greeting',
@@ -10,7 +10,7 @@ export const createGreetHandler = (): HandlerDefinitionProps => ({
 			type: 'text',
 			name: 'Message',
 			required: true,
-			placeholder: 'Hello from Stream Kit!'
+			placeholder: 'Hello from Cuespark!'
 		}
 	],
 	execute: (_action, handler, _context, next) => {
@@ -18,7 +18,7 @@ export const createGreetHandler = (): HandlerDefinitionProps => ({
 		const text =
 			typeof message === 'string' && message.trim()
 				? message.trim()
-				: 'Hello from Stream Kit!';
+				: 'Hello from Cuespark!';
 
 		console.info(`[hello-world] ${text}`);
 		next();

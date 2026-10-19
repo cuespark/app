@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PointsEditor } from '../lib/points-editor.svelte';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { getRankingsService } from '../lib/get-rankings';
 

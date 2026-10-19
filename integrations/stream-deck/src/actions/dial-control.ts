@@ -20,10 +20,10 @@ import {
 	reportDialUp,
 	reportTouchTap
 } from '../action-helpers';
-import { streamKitClient } from '../stream-kit-client';
+import { cuesparkClient } from '../cuespark-client';
 import type { ActionSettings } from '../types';
 
-@action({ UUID: 'app.stream-kit.streamdeck.dial-control' })
+@action({ UUID: 'app.cuespark.streamdeck.dial-control' })
 export class DialControl extends SingletonAction<ActionSettings> {
 	override async onWillAppear(ev: WillAppearEvent<ActionSettings>): Promise<void> {
 		await handleWillAppear(ev);
@@ -46,7 +46,7 @@ export class DialControl extends SingletonAction<ActionSettings> {
 			});
 
 			if (settings.runActionOnRotate && settings.actionId !== undefined && settings.actionId !== '') {
-				await streamKitClient.runAction(settings.actionId, {
+				await cuesparkClient.runAction(settings.actionId, {
 					alias: settings.alias,
 					context: ev.action.id,
 					ticks: ev.payload.ticks,
@@ -69,7 +69,7 @@ export class DialControl extends SingletonAction<ActionSettings> {
 			await reportDialDown(ev);
 
 			if (settings.actionId !== undefined && settings.actionId !== '') {
-				await streamKitClient.runAction(settings.actionId, {
+				await cuesparkClient.runAction(settings.actionId, {
 					alias: settings.alias,
 					context: ev.action.id,
 					source: 'stream-deck',
@@ -96,7 +96,7 @@ export class DialControl extends SingletonAction<ActionSettings> {
 			await reportTouchTap(ev);
 
 			if (settings.actionId !== undefined && settings.actionId !== '') {
-				await streamKitClient.runAction(settings.actionId, {
+				await cuesparkClient.runAction(settings.actionId, {
 					alias: settings.alias,
 					context: ev.action.id,
 					source: 'stream-deck',

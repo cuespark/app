@@ -1,7 +1,7 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
-import type { Action, ActionTrigger } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
+import type { Action, ActionTrigger } from '@cuespark/plugin';
 
-import { enrichChatMessageWithCommand } from '@stream-kit/core';
+import { enrichChatMessageWithCommand } from '@cuespark/core';
 
 import { disposeTriggerSubscription, setTriggerSubscription } from './subscription';
 

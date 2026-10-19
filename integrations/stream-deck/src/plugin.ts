@@ -4,7 +4,7 @@ import { DialControl } from './actions/dial-control';
 import { RunAction } from './actions/run-action';
 import { ToggleAction } from './actions/toggle-action';
 import { bindFeedbackHandlers } from './feedback';
-import { streamKitClient } from './stream-kit-client';
+import { cuesparkClient } from './cuespark-client';
 
 streamDeck.logger.setLevel('info');
 
@@ -15,16 +15,16 @@ streamDeck.actions.registerAction(new ToggleAction());
 streamDeck.actions.registerAction(new DialControl());
 
 streamDeck.settings.onDidReceiveGlobalSettings(() => {
-	void streamKitClient.refreshSettings().catch((error) => {
-		streamDeck.logger.warn(`Failed to refresh Stream Kit settings: ${String(error)}`);
+	void cuesparkClient.refreshSettings().catch((error) => {
+		streamDeck.logger.warn(`Failed to refresh Cuespark settings: ${String(error)}`);
 	});
 });
 
 void streamDeck
 	.connect()
 	.then(async () => {
-		await streamKitClient.start();
+		await cuesparkClient.start();
 	})
 	.catch((error) => {
-		streamDeck.logger.error(`Failed to start Stream Kit Stream Deck plugin: ${String(error)}`);
+		streamDeck.logger.error(`Failed to start Cuespark Stream Deck plugin: ${String(error)}`);
 	});

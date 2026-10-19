@@ -1,4 +1,4 @@
-import type { Plugin } from '@stream-kit/plugin';
+import type { Plugin } from '@cuespark/plugin';
 
 import { createGreetHandler } from './handler/greet';
 
@@ -21,7 +21,7 @@ const plugin: Plugin = (app) => {
 
 	return {
 		name: 'Hello World',
-		description: 'Example Stream Kit plugin with a greeting action.',
+		description: 'Example Cuespark plugin with a greeting action.',
 		icon: 'ri:hand-heart-line',
 		handlers: [createGreetHandler()],
 		menuItems: [
@@ -33,7 +33,7 @@ const plugin: Plugin = (app) => {
 						title: 'Overview',
 						page: {
 							title: 'Plugin page block showcase',
-							description: 'Every supported block type rendered by Stream Kit UI.',
+							description: 'Every supported block type rendered by Cuespark UI.',
 							blocks: [
 								{
 									type: 'heading',
@@ -165,7 +165,7 @@ const plugin: Plugin = (app) => {
 									type: 'form',
 									title: 'Form block',
 									description:
-										'Forms use Stream Kit managed fields and persist to the plugin store.',
+										'Forms use Cuespark managed fields and persist to the plugin store.',
 									submitLabel: 'Save showcase form',
 									successMessage: 'Showcase form saved',
 									fields: [
@@ -238,7 +238,7 @@ const plugin: Plugin = (app) => {
 						page: {
 							title: 'Settings demo',
 							description:
-								'This form writes to the plugin store with Stream Kit managed fields.',
+								'This form writes to the plugin store with Cuespark managed fields.',
 							blocks: [
 								{
 									type: 'form',
@@ -251,8 +251,8 @@ const plugin: Plugin = (app) => {
 										{
 											type: 'text',
 											name: 'Message',
-											placeholder: 'Hello from Stream Kit!',
-											defaultValue: 'Hello from Stream Kit!',
+											placeholder: 'Hello from Cuespark!',
+											defaultValue: 'Hello from Cuespark!',
 											required: true
 										},
 										{

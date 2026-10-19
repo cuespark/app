@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 
-	import { Button } from '@stream-kit/ui/button';
-	import { Cell, CellGrid } from '@stream-kit/ui/blueprint';
-	import { Container } from '@stream-kit/ui/container';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { Button } from '@cuespark/ui/button';
+	import { Cell, CellGrid } from '@cuespark/ui/blueprint';
+	import { Container } from '@cuespark/ui/container';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import { OverlayCard, OverlayInstallButton } from '#lib/components/core/overlay/index.js';
 	import { app } from '#lib/core/index.js';

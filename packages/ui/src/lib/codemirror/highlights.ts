@@ -1,7 +1,7 @@
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { tags as t } from '@lezer/highlight';
 
-export const streamKitHighlightStyle = HighlightStyle.define([
+export const cuesparkHighlightStyle = HighlightStyle.define([
 	{ tag: t.keyword, color: 'var(--syntax-keyword)' },
 	{ tag: [t.name, t.deleted, t.character, t.propertyName, t.macroName], color: 'var(--syntax-name)' },
 	{ tag: [t.function(t.variableName), t.labelName], color: 'var(--syntax-function)' },
@@ -29,4 +29,4 @@ export const streamKitHighlightStyle = HighlightStyle.define([
 	{ tag: t.attributeValue, color: 'var(--syntax-string)' }
 ]);
 
-export const streamKitSyntaxHighlighting = syntaxHighlighting(streamKitHighlightStyle);
+export const cuesparkSyntaxHighlighting = syntaxHighlighting(cuesparkHighlightStyle);

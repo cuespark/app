@@ -1,6 +1,6 @@
-# Stream Kit Plugin Starter
+# Cuespark Plugin Starter
 
-Starter project for building installable [Stream Kit](https://stream-kit.app) plugins.
+Starter project for building installable [Cuespark](https://cuespark.app) plugins.
 
 ## Quick start
 
@@ -20,7 +20,7 @@ pnpm install
 pnpm dev
 ```
 
-5. Link the plugin in Stream Kit:
+5. Link the plugin in Cuespark:
 
    - Open **Plugins**, enable **Developer mode**
    - Click **Link dev plugin** and select this folder's `manifest.json`
@@ -36,34 +36,34 @@ The zip is written to `dist/plugin.zip`.
 
 ## Documentation
 
-- [Plugin getting started](https://docs.stream-kit.app/developers/plugin-getting-started)
-- [Plugin authoring API](https://docs.stream-kit.app/developers/plugin-api)
-- [Installing plugins](https://docs.stream-kit.app/developers/installing-plugins)
+- [Plugin getting started](https://docs.cuespark.app/developers/plugin-getting-started)
+- [Plugin authoring API](https://docs.cuespark.app/developers/plugin-api)
+- [Installing plugins](https://docs.cuespark.app/developers/installing-plugins)
 
 ## Authoring rules
 
 | Import from | Use for |
 |-------------|---------|
-| `@stream-kit/plugin` (type-only) | `Plugin`, `PluginAppApi`, handler/trigger definitions, settings schema |
-| `@stream-kit/plugin` (value) | `BaseDirectory`, `SeekMode` |
-| `@stream-kit/core` | Runtime helpers: `getFieldValue`, `interpolateVariables`, `parseCommand`, cron helpers |
-| `@stream-kit/ui` (optional) | Svelte components for custom views and dashboard widgets (built-in-style plugins only) |
+| `@cuespark/plugin` (type-only) | `Plugin`, `PluginAppApi`, handler/trigger definitions, settings schema |
+| `@cuespark/plugin` (value) | `BaseDirectory`, `SeekMode` |
+| `@cuespark/core` | Runtime helpers: `getFieldValue`, `interpolateVariables`, `parseCommand`, cron helpers |
+| `@cuespark/ui` (optional) | Svelte components for custom views and dashboard widgets (built-in-style plugins only) |
 
 - Never import `@tauri-apps/*` in plugin code. Use `app.fs`, `app.process`, and other `PluginAppApi` surfaces instead.
-- Register plugin menu pages with declarative page definitions from `@stream-kit/plugin`.
+- Register plugin menu pages with declarative page definitions from `@cuespark/plugin`.
 - External zip plugins must use declarative blocks only (no custom Svelte views).
 - Bundle all other runtime dependencies into `dist/index.js`.
-- Externalize host modules (`@stream-kit/plugin`, `@stream-kit/core`, `svelte`, `@stream-kit/ui`, …).
+- Externalize host modules (`@cuespark/plugin`, `@cuespark/core`, `svelte`, `@cuespark/ui`, …).
 
 ### Custom Svelte views (optional)
 
 Zip plugins use declarative page blocks only. If you build a **built-in-style** plugin with custom Svelte views or dashboard widgets, add the UI package as a dev dependency:
 
 ```bash
-pnpm add -D @stream-kit/ui@^{{SDK_UI_VERSION}}
+pnpm add -D @cuespark/ui@^{{SDK_UI_VERSION}}
 ```
 
-At runtime Stream Kit resolves `@stream-kit/ui` from the plugin host import map. **Do not bundle** it into `dist/index.js`. Match the UI package version to the Stream Kit app version you target.
+At runtime Cuespark resolves `@cuespark/ui` from the plugin host import map. **Do not bundle** it into `dist/index.js`. Match the UI package version to the Cuespark app version you target.
 
 ## Zip layout
 

@@ -4,10 +4,10 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Button } from '@stream-kit/ui/button';
+	import { tooltip } from '@cuespark/ui/attachments';
+	import { Button } from '@cuespark/ui/button';
 
-	import { cn } from '@stream-kit/plugin/utils';
+	import { cn } from '@cuespark/plugin/utils';
 
 	import { getConnectionsService } from '../lib/get-connections';
 

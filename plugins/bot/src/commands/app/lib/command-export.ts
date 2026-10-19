@@ -1,4 +1,4 @@
-import type { StoredActionHandler } from '@stream-kit/plugin/action';
+import type { StoredActionHandler } from '@cuespark/plugin/action';
 import type { CommandPermissions, CommandSource } from './stored-command';
 
 import type { Command } from './command.svelte';

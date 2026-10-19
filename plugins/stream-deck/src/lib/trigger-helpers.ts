@@ -4,7 +4,7 @@ import type {
 	ConditionGroupNode,
 	FieldValue,
 	TriggerTestFn
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
 import { evaluateConditionTree } from './evaluate-conditions';
 import { disposeTriggerSubscription, setTriggerSubscription } from './subscription';

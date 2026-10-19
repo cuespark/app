@@ -1,6 +1,6 @@
 import type { HandlerFieldVariable } from '../../types';
 
-/** Same key rule as `interpolateVariables` in `@stream-kit/core`. */
+/** Same key rule as `interpolateVariables` in `@cuespark/core`. */
 const PARTIAL_KEY_PATTERN = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
 
 /** An unfinished `{partial` placeholder ending at the caret. */

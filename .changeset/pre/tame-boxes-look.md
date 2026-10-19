@@ -1,6 +1,6 @@
 ---
-'@stream-kit/script-api': patch
-'@stream-kit/app': patch
+'@cuespark/script-api': patch
+'@cuespark/app': patch
 ---
 
 feat; add new rankings plugin

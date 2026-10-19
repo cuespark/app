@@ -477,9 +477,9 @@ export function createDiscordGateway(
 				token,
 				intents: DISCORD_INTENTS,
 				properties: {
-					os: 'stream-kit',
-					browser: 'stream-kit',
-					device: 'stream-kit'
+					os: 'cuespark',
+					browser: 'cuespark',
+					device: 'cuespark'
 				}
 			}
 		});

@@ -1,4 +1,4 @@
-import type { Plugin, PluginPageDefinition } from '@stream-kit/plugin';
+import type { Plugin, PluginPageDefinition } from '@cuespark/plugin';
 
 import ElevenLabsVoicesPage from './app/ui/elevenlabs-voices-page.svelte';
 import { configureFieldValueResolver } from './get-field-value';

@@ -76,7 +76,7 @@ export class Auth {
 
 		const url = resolvePocketBaseUrl(PUBLIC_POCKETBASE_URL);
 		if (!url) {
-			console.warn('PUBLIC_POCKETBASE_URL is not set; Stream Kit account auth is disabled.');
+			console.warn('PUBLIC_POCKETBASE_URL is not set; Cuespark account auth is disabled.');
 			this.isConfigured = false;
 			this.#setEntitlementReady(true);
 			return this;
@@ -92,7 +92,7 @@ export class Auth {
 			try {
 				await pb.collection('users').authRefresh();
 			} catch (error) {
-				console.warn('Failed to refresh Stream Kit account session', error);
+				console.warn('Failed to refresh Cuespark account session', error);
 				// Starting offline keeps the stored session; only a rejected one is cleared.
 				if (isPocketBaseSessionRejected(error)) {
 					pb.authStore.clear();
@@ -518,7 +518,7 @@ export class Auth {
 			if (isPocketBaseAutoCancelled(error)) {
 				return;
 			}
-			console.warn('Failed to load Stream Kit account subscription', error);
+			console.warn('Failed to load Cuespark account subscription', error);
 			this.#setEntitlementReady(true);
 		}
 	}
@@ -546,7 +546,7 @@ export class Auth {
 	}
 
 	/**
-	 * Authenticated request to a custom Stream Kit cloud route. Rejects with an `Error`
+	 * Authenticated request to a custom Cuespark cloud route. Rejects with an `Error`
 	 * carrying the HTTP `status` and the server message.
 	 */
 	async send<T = unknown>(path: string, options: AuthSendOptions = {}): Promise<T> {
@@ -592,7 +592,7 @@ export class Auth {
 					} catch (refreshError) {
 						if (isPocketBaseSessionRejected(refreshError)) {
 							console.warn(
-								'Stream Kit account session expired; clearing auth store',
+								'Cuespark account session expired; clearing auth store',
 								refreshError
 							);
 							pb.authStore.clear();
@@ -631,7 +631,7 @@ export class Auth {
 		try {
 			await pb.collection('users').authRefresh();
 		} catch (error) {
-			console.warn('Failed to refresh Stream Kit account session', error);
+			console.warn('Failed to refresh Cuespark account session', error);
 			// A network blip must not sign the user out (and drop cloud overlays) mid-stream.
 			if (isPocketBaseSessionRejected(error)) {
 				pb.authStore.clear();

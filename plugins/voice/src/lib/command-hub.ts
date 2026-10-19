@@ -2,7 +2,7 @@ import type { VoiceCommandContext } from '../contexts';
 import type { Captions } from './captions';
 import type { PhraseMatchMode } from './commands/match';
 import type { VoiceEngine } from './engine';
-import type { Action, ActionTrigger, PluginAppApi, SpeechTranscript } from '@stream-kit/plugin';
+import type { Action, ActionTrigger, PluginAppApi, SpeechTranscript } from '@cuespark/plugin';
 
 import { aiErrorCode, showAiErrorToast } from './ai-error-toast';
 import { matchPhrase, splitPhrases } from './commands/match';

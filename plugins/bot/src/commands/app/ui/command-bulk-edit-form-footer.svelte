@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { CommandBulkEditForm } from './command-bulk-edit.svelte';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { getCommandsService } from '../lib/get-commands';
 

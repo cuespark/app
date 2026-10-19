@@ -16,7 +16,7 @@ export type ActionSettings = {
 	runActionOnRotate?: boolean;
 };
 
-export type StreamKitActionSummary = {
+export type CuesparkActionSummary = {
 	id: number;
 	name: string;
 };

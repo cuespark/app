@@ -11,10 +11,10 @@
 </script>
 
 <svelte:head>
-	<title>Stream Kit — Automate your stream without code</title>
+	<title>Cuespark — Automate your stream without code</title>
 	<meta
 		name="description"
-		content="Stream Kit is a desktop app for Twitch and YouTube streamers. Build chat commands, alerts, overlays, timers and OBS automations visually — free for Windows."
+		content="Cuespark is a desktop app for Twitch and YouTube streamers. Build chat commands, alerts, overlays, timers and OBS automations visually — free for Windows."
 	/>
 </svelte:head>
 

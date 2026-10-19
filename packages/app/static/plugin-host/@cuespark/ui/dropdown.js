@@ -12,7 +12,7 @@ import { a as we, i as Te, o as Ee, s as De } from "../../chunks/scroll-lock-qBq
 import { t as Oe } from "../../chunks/dom-typeahead.svelte-4ba_FbDd.js";
 import { i as ke, n as Ae, r as je, t as Me } from "../../chunks/popper-layer-force-mount-BqARajyD.js";
 import { t as Ne } from "../../chunks/floating-layer-anchor-FImxxE63.js";
-import { t as Pe } from "../../chunks/scroll-area-DXaKUX2U.js";
+import { t as Pe } from "../../chunks/scroll-area-an0D3CnW.js";
 import { t as Fe } from "../../chunks/button-DGOI4Wpk.js";
 import "../../chunks/button-CBfuPA65.js";
 //#region ../../node_modules/.pnpm/svelte-toolbelt@0.10.6_@sve_61a373d23e0427b3790b60c19a185d1b/node_modules/svelte-toolbelt/dist/box/box.svelte.js

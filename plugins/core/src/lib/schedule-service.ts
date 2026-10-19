@@ -1,4 +1,4 @@
-import type { Action, ActionTrigger } from '@stream-kit/plugin';
+import type { Action, ActionTrigger } from '@cuespark/plugin';
 
 import type { ScheduleEventContext } from '../contexts';
 import { computeNextRun } from './compute-next-run';

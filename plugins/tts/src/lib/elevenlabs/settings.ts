@@ -5,7 +5,7 @@ import type {
 	PluginSettingsFieldSectionDefinition,
 	SettingsContext,
 	SettingsVisibilityContext
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
 import { MAX_TTS_VOLUME } from '../player';
 import { errorMessage, getTrimmedValue, hasValue } from '../settings-helpers';

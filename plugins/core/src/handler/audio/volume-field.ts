@@ -1,5 +1,5 @@
-import type { HandlerFieldDefinition } from '@stream-kit/plugin';
-import type { HandlerFieldInstance } from '@stream-kit/plugin';
+import type { HandlerFieldDefinition } from '@cuespark/plugin';
+import type { HandlerFieldInstance } from '@cuespark/plugin';
 
 import { getFieldValue } from '../../get-field-value';
 

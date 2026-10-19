@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { AiUsage, PluginAppApi, PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { AiUsage, PluginAppApi, PluginCustomViewProps } from '@cuespark/plugin';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { DataTable } from '@stream-kit/ui/data-table';
-	import { Heading } from '@stream-kit/ui/heading';
-	import { InputTextarea } from '@stream-kit/ui/input';
+	import { Alert } from '@cuespark/ui/alert';
+	import { tooltip } from '@cuespark/ui/attachments';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { DataTable } from '@cuespark/ui/data-table';
+	import { Heading } from '@cuespark/ui/heading';
+	import { InputTextarea } from '@cuespark/ui/input';
 
 	import { openDraftInEditor, openDrafts, type AiDraft } from '../../lib/drafts';
 	import { generateAction } from '../../lib/generate';
@@ -104,13 +104,13 @@
 		const status = (cause as { status?: number }).status;
 
 		if (status === 401) {
-			return t('Sign in to your Stream Kit account to use AI actions.');
+			return t('Sign in to your Cuespark account to use AI actions.');
 		}
 
 		if (status === 403) {
 			return hasSubscription
-				? t('Your Stream Kit plan does not include AI.')
-				: t('AI actions require an active Stream Kit subscription.');
+				? t('Your Cuespark plan does not include AI.')
+				: t('AI actions require an active Cuespark subscription.');
 		}
 
 		if (status === 429) {
@@ -206,19 +206,19 @@
 		<Alert
 			variant="warning"
 			title={t('Sign in required')}
-			description={t('Sign in to your Stream Kit account to use AI actions.')}
+			description={t('Sign in to your Cuespark account to use AI actions.')}
 		/>
 	{:else if !hasSubscription}
 		<Alert
 			variant="warning"
 			title={t('Subscription required')}
-			description={t('AI actions require an active Stream Kit subscription.')}
+			description={t('AI actions require an active Cuespark subscription.')}
 		/>
 	{:else if !hasAi}
 		<Alert
 			variant="warning"
 			title={t('AI not included')}
-			description={t('Your Stream Kit plan does not include AI.')}
+			description={t('Your Cuespark plan does not include AI.')}
 		/>
 	{/if}
 

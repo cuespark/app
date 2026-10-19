@@ -1,4 +1,4 @@
-import type { PluginAppApi, PluginStore } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginStore } from '@cuespark/plugin';
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 
 import type { RankingsEventContext, RankingsEventMap, RankingsStats } from '../../lib/contexts';

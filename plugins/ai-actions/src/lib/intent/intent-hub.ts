@@ -1,5 +1,5 @@
 import type { BotChatMessage } from '../plugin-api';
-import type { Action, ActionTrigger, PluginAppApi } from '@stream-kit/plugin';
+import type { Action, ActionTrigger, PluginAppApi } from '@cuespark/plugin';
 
 import { aiErrorCode, showAiErrorToast } from '../ai-error-toast';
 import { findConditionValue } from '../conditions';

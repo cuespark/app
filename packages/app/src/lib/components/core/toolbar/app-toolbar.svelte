@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { ButtonVariant } from '@stream-kit/ui/button';
+	import type { ButtonVariant } from '@cuespark/ui/button';
 	import type { ToolbarAction } from '#lib/core/toolbar/index.js';
 
 	import Icon from '@iconify/svelte';
 
-	import { Button } from '@stream-kit/ui/button';
-	import { InputCheckbox } from '@stream-kit/ui/input';
+	import { Button } from '@cuespark/ui/button';
+	import { InputCheckbox } from '@cuespark/ui/input';
 
 	import { app } from '#lib/core/index.js';
 	import { cn } from '#lib/utils.js';

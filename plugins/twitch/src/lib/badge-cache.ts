@@ -1,4 +1,4 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import { getBroadcasterId } from './broadcaster';
 import { getTwitch } from './plugin-api';

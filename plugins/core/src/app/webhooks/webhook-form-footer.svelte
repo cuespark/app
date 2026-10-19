@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Webhook } from './webhook.svelte';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { webhooks } from '../../lib/webhooks/webhooks.svelte';
 

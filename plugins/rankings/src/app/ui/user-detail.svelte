@@ -2,9 +2,9 @@
 	import type { PointHistoryEntry } from '../../lib/types';
 	import type { RankedUser } from '../lib/ranked-user.svelte';
 
-	import { Badge } from '@stream-kit/ui/badge';
-	import { CellGrid, Eyebrow } from '@stream-kit/ui/blueprint';
-	import { DataTable } from '@stream-kit/ui/data-table';
+	import { Badge } from '@cuespark/ui/badge';
+	import { CellGrid, Eyebrow } from '@cuespark/ui/blueprint';
+	import { DataTable } from '@cuespark/ui/data-table';
 
 	import { formatWatchTime } from '../../lib/extract-user';
 	import { orderRanks, resolveProgress } from '../../lib/ranking-engine';

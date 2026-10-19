@@ -14,12 +14,12 @@ Dashboards (desktop home widgets and the future cloud `/app` shell) should feel 
 
 ## Shared chrome
 
-Reuse `@stream-kit/ui/blueprint` — do not invent parallel card/rail systems:
+Reuse `@cuespark/ui/blueprint` — do not invent parallel card/rail systems:
 
 | Pattern | Use |
 | --- | --- |
 | Content panels | `Panel tone="solid"` with optional header snippet (header rule, not a second card border) |
-| Metric / feature matrices | `CellGrid` / `Cell` or dense `@stream-kit/ui/data-table` |
+| Metric / feature matrices | `CellGrid` / `Cell` or dense `@cuespark/ui/data-table` |
 | Page / section labels | `Eyebrow` or mono uppercase labels |
 | Hairlines | `border-rule` for schematic dividers; `border-border` for interactive chrome |
 | Icon wells | `rounded-md border border-rule`, not `rounded-lg bg-dark-700` blobs |
@@ -47,10 +47,10 @@ When building `site/src/routes/app/**` (beyond overlay hosting):
 
 The shell (`dashboard-widget-card.svelte`) owns the chrome; widget components render **only their body**.
 
-- **Layout**: masonry grid in `dashboard-grid.svelte` — `auto-rows-[4px]`, `gap-x-4`, 1–4 columns via `@container/dashboard` queries; each card uses the `masonryItem` attachment (`@stream-kit/ui/attachments`). Widths are narrow (1) or wide (`@2xl/dashboard:col-span-2`); stored `columns` ≥ 2 = wide.
+- **Layout**: masonry grid in `dashboard-grid.svelte` — `auto-rows-[4px]`, `gap-x-4`, 1–4 columns via `@container/dashboard` queries; each card uses the `masonryItem` attachment (`@cuespark/ui/attachments`). Widths are narrow (1) or wide (`@2xl/dashboard:col-span-2`); stored `columns` ≥ 2 = wide.
 - **No edit mode**: always sortable like Actions. Drag handle (`ri:draggable`) and ⋯ menu (Narrow/Wide, Remove) sit in the header and appear on `group-hover/card` / `focus-within`. Add via toolbar button or the dashed add tile at the end of the grid.
 - **Shell**: `Panel tone="solid"`, header `px-4 pt-3.5 pb-2` without a divider, `size-7 rounded-md bg-primary/10 text-primary` icon well, `text-sm` title; description is a tooltip on the title. Dragged card leaves a dashed placeholder; overlay gets `shadow-2xl ring-1 ring-primary/40`.
-- **Body building blocks** — use `@stream-kit/ui/widget`, do not hand-roll rows or stat links:
+- **Body building blocks** — use `@cuespark/ui/widget`, do not hand-roll rows or stat links:
   - `WidgetStat` — eyebrow label + mono `tabular-nums` value (+ optional `total`, `hint`, `href`).
   - `WidgetList` + `WidgetRow` — `rounded-md` rows, `hover:bg-dark-700/40` when `href`/`onclick` is set. Whole row is clickable; buttons in `trailing` stay clickable.
   - `WidgetFooterLink` — "View all …" link at the bottom (`class="mt-auto"`).
@@ -59,8 +59,8 @@ The shell (`dashboard-widget-card.svelte`) owns the chrome; widget components re
 ## Density
 
 - Prefer compact rows, tabular numerals for metrics (`font-mono` or `tabular-nums`).
-- Empty lists use `@stream-kit/ui/empty-state`.
-- Prefer `@stream-kit/ui` controls (`Button`, `Badge`, `Input`, `DataTable`) over custom markup.
+- Empty lists use `@cuespark/ui/empty-state`.
+- Prefer `@cuespark/ui` controls (`Button`, `Badge`, `Input`, `DataTable`) over custom markup.
 - **Keep DnD grids gapped** (the `dashboard-grid` masonry uses `gap-x-4` + a 16px `masonryItem` gap) — collapsed borders destroy drop affordances. Convert static card matrices (plugins, overlays list) to `CellGrid`.
 
 ## Anti-patterns

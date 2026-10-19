@@ -33,11 +33,11 @@ let updated = 0;
 
 for (const file of walk(root)) {
 	const content = readFileSync(file, 'utf8');
-	if (!content.includes('@stream-kit/plugin')) {
+	if (!content.includes('@cuespark/plugin')) {
 		continue;
 	}
 
-	writeFileSync(file, content.replaceAll('@stream-kit/plugin', '@stream-kit/plugin'));
+	writeFileSync(file, content.replaceAll('@cuespark/plugin', '@cuespark/plugin'));
 	updated += 1;
 }
 

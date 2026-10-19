@@ -3,11 +3,11 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { Eyebrow } from '@stream-kit/ui/blueprint';
-	import { tooltip, tooltipSnippet } from '@stream-kit/ui/attachments';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
-	import { InputCheckbox } from '@stream-kit/ui/input';
+	import { Eyebrow } from '@cuespark/ui/blueprint';
+	import { tooltip, tooltipSnippet } from '@cuespark/ui/attachments';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
+	import { InputCheckbox } from '@cuespark/ui/input';
 
 	import { getApp } from '#lib/core/registry.js';
 	import { useI18n } from '#lib/i18n.js';

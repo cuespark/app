@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { DndCommandLayout } from '../lib/command-layout';
-	import type { PluginAppApi, PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { PluginAppApi, PluginCustomViewProps } from '@cuespark/plugin';
 	import type { DndDragEvent } from '$lib/components/core/action/dnd-events';
 
 	import {
@@ -11,11 +11,11 @@
 	} from '@dnd-kit-svelte/svelte';
 	import { watch } from 'runed';
 
-	import ActionGroupSection from '@stream-kit/plugin/action-ui/action-group-section.svelte';
-	import { applyDndMove } from '@stream-kit/plugin/action-ui/dnd-events';
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import ActionGroupSection from '@cuespark/plugin/action-ui/action-group-section.svelte';
+	import { applyDndMove } from '@cuespark/plugin/action-ui/dnd-events';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import { createSelectableList } from '$lib/components/core/list/selectable-list.svelte';
 

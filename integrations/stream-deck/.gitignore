@@ -1,4 +1,4 @@
 node_modules/
 *.log
-app.stream-kit.streamdeck.sdPlugin/logs/
-app.stream-kit.streamdeck.sdPlugin/bin/*.map
+app.cuespark.streamdeck.sdPlugin/logs/
+app.cuespark.streamdeck.sdPlugin/bin/*.map

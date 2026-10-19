@@ -1,4 +1,4 @@
-import type { PluginAppApi, SpeechTranscript } from '@stream-kit/plugin';
+import type { PluginAppApi, SpeechTranscript } from '@cuespark/plugin';
 
 import { aiErrorCode, showAiErrorToast } from './ai-error-toast';
 import { currentSettings } from './settings';

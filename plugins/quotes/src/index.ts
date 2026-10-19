@@ -1,4 +1,4 @@
-import type { Plugin, PluginPageDefinition } from '@stream-kit/plugin';
+import type { Plugin, PluginPageDefinition } from '@cuespark/plugin';
 
 import QuotesPage from './app/ui/quotes-page.svelte';
 import { createAddQuoteHandler } from './handler/add-quote';

@@ -11,7 +11,7 @@ import type {
 	PageFormField,
 	PageFormItem,
 	PageFormSection
-} from '@stream-kit/ui/blocks/types';
+} from '@cuespark/ui/blocks/types';
 import type { Component } from 'svelte';
 
 export type PluginPublicApi = unknown;
@@ -21,7 +21,7 @@ export type PluginPublicApi = unknown;
  *
  * @example
  * ```ts
- * import type { Plugin } from '@stream-kit/plugin';
+ * import type { Plugin } from '@cuespark/plugin';
  *
  * const plugin: Plugin = (app) => ({
  *   name: 'My Plugin',

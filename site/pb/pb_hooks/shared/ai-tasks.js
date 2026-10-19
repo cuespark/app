@@ -45,7 +45,7 @@ const TEXT_LENGTHS = {
 	medium: { maxTokens: 2048, maxChars: 1200, guidance: 'Keep it to one short paragraph.' }
 };
 
-const GENERATE_TEXT_PROMPT = `You write text for a live stream that uses Stream Kit. Your text is posted in chat, read aloud by text-to-speech, or shown on screen right away, without anyone reviewing it first.
+const GENERATE_TEXT_PROMPT = `You write text for a live stream that uses Cuespark. Your text is posted in chat, read aloud by text-to-speech, or shown on screen right away, without anyone reviewing it first.
 
 - Reply with only the text itself: no preamble, no surrounding quotes, no markdown, lists, links or hashtags unless the request asks for them.
 - Write in the language of the request.

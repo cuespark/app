@@ -1,16 +1,16 @@
 <script lang="ts">
-	import type { PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { PluginCustomViewProps } from '@cuespark/plugin';
 
 	import type { UserRankingRecord } from '../../lib/types';
 
 	import Icon from '@iconify/svelte';
 
-	import { cn } from '@stream-kit/plugin/utils';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { CellGrid } from '@stream-kit/ui/blueprint';
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { cn } from '@cuespark/plugin/utils';
+	import { Badge } from '@cuespark/ui/badge';
+	import { CellGrid } from '@cuespark/ui/blueprint';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import { formatWatchTime } from '../../lib/extract-user';
 	import { orderRanks, resolveProgress } from '../../lib/ranking-engine';

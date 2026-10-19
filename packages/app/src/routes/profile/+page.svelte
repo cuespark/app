@@ -3,13 +3,13 @@
 	import { watch } from 'runed';
 	import { onDestroy, onMount } from 'svelte';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Eyebrow, Panel } from '@stream-kit/ui/blueprint';
-	import { Button, buttonVariants } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { InputText } from '@stream-kit/ui/input';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Eyebrow, Panel } from '@cuespark/ui/blueprint';
+	import { Button, buttonVariants } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { InputText } from '@cuespark/ui/input';
 
 	import { openLoginModal, UserAvatar } from '#lib/components/core/auth/index.js';
 	import { CloudFileManager } from '#lib/components/core/user-files/index.js';
@@ -361,7 +361,7 @@
 		const confirmed = await app.confirm.ask({
 			title: t('Delete account?'),
 			description: t(
-				'This permanently deletes your Stream Kit account and cloud data (files, synced actions, and queues). This cannot be undone.'
+				'This permanently deletes your Cuespark account and cloud data (files, synced actions, and queues). This cannot be undone.'
 			),
 			confirmLabel: t('Delete account'),
 			cancelLabel: t('Cancel')
@@ -377,7 +377,7 @@
 			deletePassword = '';
 			app.toast.create({
 				title: t('Account deleted'),
-				description: t('Your Stream Kit account has been deleted.'),
+				description: t('Your Cuespark account has been deleted.'),
 				variant: 'success'
 			});
 		} catch (error) {
@@ -397,7 +397,7 @@
 	<EmptyState
 		icon="ri:user-line"
 		title={t('Not signed in')}
-		description={t('Log in to manage your Stream Kit account.')}
+		description={t('Log in to manage your Cuespark account.')}
 	>
 		<Button class="relative" onclick={() => openLoginModal()}>{t('Log in')}</Button>
 	</EmptyState>
@@ -509,7 +509,7 @@
 											date: subscriptionEndsAtLabel
 										})}
 									{:else}
-										{t('Your current Stream Kit plan.')}
+										{t('Your current Cuespark plan.')}
 									{/if}
 								</p>
 							{:else}
@@ -589,7 +589,7 @@
 					<div class="grid gap-4 p-4">
 						<p class="text-sm text-dark-400">
 							{t(
-								'Manage media stored in your Stream Kit account. Deleting a file may break actions that still reference it.'
+								'Manage media stored in your Cuespark account. Deleting a file may break actions that still reference it.'
 							)}
 						</p>
 						<CloudFileManager />

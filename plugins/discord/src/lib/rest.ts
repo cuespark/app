@@ -7,7 +7,7 @@ import type {
 } from './types';
 
 const API_BASE = 'https://discord.com/api/v10';
-const USER_AGENT = 'StreamKitDiscord (https://stream-kit.app, 0.1.0)';
+const USER_AGENT = 'CuesparkDiscord (https://cuespark.app, 0.1.0)';
 
 export class DiscordRestClient {
 	constructor(private readonly getToken: () => string | undefined) {}
