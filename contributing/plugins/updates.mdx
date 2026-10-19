@@ -26,7 +26,7 @@ Add these optional fields to `manifest.json`:
 | `updateManifestUrl` | Yes | HTTPS URL to the published manifest |
 | `downloadUrl` | Yes in remote manifest response | HTTPS URL to the zip (not stored in repo manifests for first-party plugins) |
 | `sha256` | No | Lowercase hex SHA-256 digest of the zip file (provided by remote manifest) |
-| `streamKitVersion` | Recommended | Semver range the plugin supports (for example `>=0.1.0`). Prerelease app builds (for example `0.1.0-alpha.6`) satisfy `>=0.1.0` when their release components meet the requirement. |
+| `streamKitVersion` | Recommended | Semver range the plugin supports (for example `>=0.1.0`). Prerelease app builds (for example `0.1.0-alpha.6`) satisfy `>=0.1.0` when their release components meet the requirement. A constraint that names a prerelease of the same release (`>=0.1.0-alpha.25`) is compared exactly, so raise it when a plugin starts using a new host API or `@stream-kit/ui` subpath. The update check skips releases this app does not satisfy. |
 
 ### Third-party example (self-hosted)
 

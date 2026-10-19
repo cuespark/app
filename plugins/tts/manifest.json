@@ -7,6 +7,6 @@
   "entry": "dist/index.js",
   "dependencies": [],
   "optionalDependencies": ["core"],
-  "streamKitVersion": ">=0.1.0",
+  "streamKitVersion": ">=0.1.0-alpha.25",
   "updateManifestUrl": "https://stream-kit.app/api/plugins/tts/manifest.json"
 }

@@ -101,7 +101,7 @@ async function findFirst(pb, collection, filter) {
 
 /** First-party plugins share one author; reuse it for a plugin that is new to the catalog. */
 async function resolveAuthorId(pb) {
-	const existing = await pb.collection('plugins').getList(1, 1, { sort: 'created' });
+	const existing = await pb.collection('plugins').getList(1, 1, { sort: 'createdAt' });
 	const authorId = existing.items[0]?.author;
 
 	if (!authorId) {

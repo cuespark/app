@@ -5,6 +5,6 @@
 	"description": "Voice commands, push-to-talk and live captions with local speech recognition.",
 	"icon": "ri:mic-line",
 	"entry": "dist/index.js",
-	"streamKitVersion": ">=0.1.0",
+	"streamKitVersion": ">=0.1.0-alpha.25",
 	"updateManifestUrl": "https://stream-kit.app/api/plugins/voice/manifest.json"
 }

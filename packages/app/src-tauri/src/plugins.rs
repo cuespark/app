@@ -134,8 +134,17 @@ fn version_matches_requirement(app: &Version, requirement: &VersionReq) -> bool 
     }
 
     // Prerelease app builds (e.g. 0.1.0-alpha.6) satisfy constraints such as
-    // >=0.1.0 when their release components meet the requirement.
-    if !app.pre.is_empty() {
+    // >=0.1.0 when their release components meet the requirement. A constraint
+    // that names a prerelease of the same release (>=0.1.0-alpha.25) is compared
+    // as-is, or every 0.1.0 prerelease would satisfy it.
+    let names_own_prerelease = requirement.comparators.iter().any(|comparator| {
+        !comparator.pre.is_empty()
+            && comparator.major == app.major
+            && comparator.minor == Some(app.minor)
+            && comparator.patch == Some(app.patch)
+    });
+
+    if !app.pre.is_empty() && !names_own_prerelease {
         let release = Version::new(app.major, app.minor, app.patch);
         return requirement.matches(&release);
     }

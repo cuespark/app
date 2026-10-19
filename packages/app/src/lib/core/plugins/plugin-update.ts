@@ -1,6 +1,7 @@
 import type { App } from '../app.svelte';
 import type { InstalledPluginManifest } from './installed-plugin';
 
+import { getVersion } from '@tauri-apps/api/app';
 import { invoke } from '@tauri-apps/api/core';
 import semver from 'semver';
 
@@ -62,6 +63,51 @@ export function isUpdateAvailable(installedVersion: string, remoteVersion: strin
 	return semver.gt(remote, installed);
 }
 
+/**
+ * Whether this app version meets a plugin's `streamKitVersion` constraint. Mirrors
+ * `version_matches_requirement` in `src-tauri/src/plugins.rs`, which rejects the install.
+ */
+export function isStreamKitVersionSupported(
+	appVersion: string,
+	constraint: string | undefined
+): boolean {
+	const trimmed = constraint?.trim();
+	const app = semver.parse(appVersion);
+
+	if (!trimmed || !app) {
+		return true;
+	}
+
+	const range = semver.validRange(/^[<>=^~]/.test(trimmed) ? trimmed : `>=${trimmed}`);
+
+	// Invalid constraints are reported by the install itself.
+	if (!range) {
+		return true;
+	}
+
+	if (semver.satisfies(app, range, { includePrerelease: true })) {
+		return true;
+	}
+
+	// Prerelease app builds (0.1.0-alpha.6) satisfy >=0.1.0, unless the constraint names a
+	// prerelease of that same release (>=0.1.0-alpha.25).
+	const namesOwnPrerelease = new semver.Range(range).set.some((comparators) =>
+		comparators.some(
+			({ semver: version }) =>
+				version.prerelease.length > 0 &&
+				version.major === app.major &&
+				version.minor === app.minor &&
+				version.patch === app.patch
+		)
+	);
+
+	return (
+		app.prerelease.length > 0 &&
+		!namesOwnPrerelease &&
+		semver.satisfies(`${app.major}.${app.minor}.${app.patch}`, range)
+	);
+}
+
 export async function fetchRemotePluginManifest(
 	manifestUrl: string
 ): Promise<RemotePluginManifest> {
@@ -69,7 +115,8 @@ export async function fetchRemotePluginManifest(
 }
 
 export async function checkPluginUpdate(
-	installed: InstalledPluginManifest
+	installed: InstalledPluginManifest,
+	appVersion: string
 ): Promise<PluginUpdateInfo | null> {
 	if (!canCheckForUpdates(installed) || !installed.updateManifestUrl) {
 		return null;
@@ -87,6 +134,14 @@ export async function checkPluginUpdate(
 	}
 
 	if (!isUpdateAvailable(installed.version, remote.version)) {
+		return null;
+	}
+
+	// The install would be rejected; offer it once the app itself has been updated.
+	if (!isStreamKitVersionSupported(appVersion, remote.streamKitVersion)) {
+		console.info(
+			`Skipped ${installed.key} v${remote.version}: requires Stream Kit ${remote.streamKitVersion}, this app is ${appVersion}`
+		);
 		return null;
 	}
 
@@ -110,6 +165,7 @@ export async function checkAllPluginUpdates(
 	installed: InstalledPluginManifest[]
 ): Promise<PluginUpdateInfo[]> {
 	const updates: PluginUpdateInfo[] = [];
+	const appVersion = await getVersion();
 
 	for (const manifest of installed) {
 		if (!canCheckForUpdates(manifest)) {
@@ -122,7 +178,7 @@ export async function checkAllPluginUpdates(
 		}
 
 		try {
-			const update = await checkPluginUpdate(manifest);
+			const update = await checkPluginUpdate(manifest, appVersion);
 
 			if (update) {
 				updates.push(update);
