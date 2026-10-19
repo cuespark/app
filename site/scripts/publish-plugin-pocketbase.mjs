@@ -99,6 +99,36 @@ async function findFirst(pb, collection, filter) {
 	}
 }
 
+/**
+ * Marketplace category for plugins that are new to the catalog. The site requires one of the
+ * `plugins.category` select values; plugins not listed here default to `utility`.
+ */
+const PLUGIN_CATEGORIES = {
+	core: 'core',
+	bot: 'chat',
+	rankings: 'chat',
+	quotes: 'chat',
+	twitch: 'platform',
+	youtube: 'platform',
+	discord: 'platform',
+	obs: 'streaming',
+	tts: 'audio',
+	voice: 'audio',
+	'stream-deck': 'hardware'
+};
+
+function buildContent(manifest) {
+	const lines = [`# ${manifest.name}`, ''];
+
+	if (manifest.description) {
+		lines.push(manifest.description, '');
+	}
+
+	lines.push('## Install', '', 'Download the latest release from the Cuespark marketplace.');
+
+	return lines.join('\n');
+}
+
 /** First-party plugins share one author; reuse it for a plugin that is new to the catalog. */
 async function resolveAuthorId(pb) {
 	const existing = await pb.collection('plugins').getList(1, 1, { sort: 'createdAt' });
@@ -123,13 +153,22 @@ async function upsertPlugin(pb, release) {
 	};
 
 	if (existing) {
-		return pb.collection('plugins').update(existing.id, payload);
+		// Backfills records created before category/content were set on create.
+		return pb.collection('plugins').update(existing.id, {
+			...payload,
+			...(existing.category ? {} : { category: PLUGIN_CATEGORIES[manifest.key] ?? 'utility' }),
+			...(existing.content ? {} : { content: buildContent(manifest) })
+		});
 	}
 
 	return pb.collection('plugins').create({
 		...payload,
 		key: manifest.key,
-		author: await resolveAuthorId(pb)
+		author: await resolveAuthorId(pb),
+		category: PLUGIN_CATEGORIES[manifest.key] ?? 'utility',
+		content: buildContent(manifest),
+		averageRating: 0,
+		ratingCount: 0
 	});
 }
 

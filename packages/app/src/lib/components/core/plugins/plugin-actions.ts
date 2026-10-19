@@ -139,3 +139,51 @@ export async function updatePlugin(plugin: RegisteredPlugin): Promise<void> {
 export function pluginDetailPath(plugin: RegisteredPlugin): string {
 	return `/plugins/${encodeURIComponent(plugin.key)}`;
 }
+
+/** Asks for confirmation once, then applies every pending update for the given plugins. */
+export async function updateAllPlugins(plugins: RegisteredPlugin[]): Promise<void> {
+	const app = getApp();
+	const pending = plugins.filter((plugin) => pluginUpdates.hasUpdate(plugin.key));
+
+	if (pending.length === 0 || !canApplyPluginUpdates()) {
+		return;
+	}
+
+	const confirmed = await app.confirm.ask({
+		title: translate('Update all plugins?'),
+		description: translate(
+			'Update {count} plugin(s) to the latest version? Installed plugins run with full access to Cuespark and your system. Only update plugins from sources you trust.',
+			{ count: pending.length }
+		),
+		confirmLabel: translate('Update'),
+		cancelLabel: translate('Cancel')
+	});
+
+	if (!confirmed) {
+		return;
+	}
+
+	let updated = 0;
+
+	// Sequential on purpose: each update swaps files on disk and reloads the plugin.
+	for (const plugin of pending) {
+		try {
+			await pluginUpdates.apply(plugin.key);
+			updated += 1;
+		} catch (error) {
+			app.toast.create({
+				title: translate('{name} could not be updated', { name: plugin.name }),
+				description: error instanceof Error ? error.message : translate('Unknown error.'),
+				variant: 'error'
+			});
+		}
+	}
+
+	if (updated > 0) {
+		app.toast.create({
+			title: translate('Plugins updated'),
+			description: translate('{count} plugin(s) have been updated.', { count: updated }),
+			variant: 'success'
+		});
+	}
+}

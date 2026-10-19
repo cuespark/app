@@ -82,9 +82,27 @@ export class PluginsService extends Service {
 				sort: sortExpression(sort)
 			}),
 			(error) => this.error(1000, 'LIST_LATEST_FAILED', error)
-		).map((records) =>
-			records.map((record) => expand(pluginVersionsSchema, versionRelations).parse(record))
-		);
+		).map((records) => {
+			const schema = expand(pluginVersionsSchema, versionRelations);
+			const versions: PluginVersionWithRelations[] = [];
+
+			// One malformed record (e.g. a plugin without a category) must not take the
+			// whole catalog down; skip it and log which one.
+			for (const record of records) {
+				const parsed = schema.safeParse(record);
+
+				if (parsed.success) {
+					versions.push(parsed.data);
+				} else {
+					console.error(
+						`Skipped plugin version ${record.id} in the catalog: invalid record`,
+						parsed.error.issues
+					);
+				}
+			}
+
+			return versions;
+		});
 	}
 
 	getLatestByKey(
