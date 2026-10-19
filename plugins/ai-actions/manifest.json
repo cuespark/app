@@ -6,6 +6,6 @@
 	"icon": "ri:sparkling-2-line",
 	"entry": "dist/index.js",
 	"dependencies": [],
-	"streamKitVersion": ">=0.1.0",
+	"streamKitVersion": ">=0.1.0-alpha.25",
 	"updateManifestUrl": "https://stream-kit.app/api/plugins/ai-actions/manifest.json"
 }
