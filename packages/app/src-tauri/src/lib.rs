@@ -6,6 +6,7 @@ mod dev;
 mod downloads;
 mod editor;
 mod http_client;
+mod legacy_data;
 mod local_tts;
 mod media;
 mod network;
@@ -143,6 +144,9 @@ pub fn run() {
             updater::is_store_install
         ])
         .setup(|app| {
+            // Before anything opens app.db: the frontend loads it right after setup.
+            legacy_data::migrate_if_needed(app.handle());
+
             #[cfg(desktop)]
             app.handle()
                 .plugin(tauri_plugin_global_shortcut::Builder::new().build())?;
