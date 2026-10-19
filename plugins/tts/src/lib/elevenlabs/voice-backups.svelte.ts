@@ -1,9 +1,9 @@
 import type { ElevenLabsVoice } from './types';
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import { SvelteSet } from 'svelte/reactivity';
 
-import { BaseDirectory } from '@stream-kit/plugin';
+import { BaseDirectory } from '@cuespark/plugin';
 
 import { errorMessage } from '../settings-helpers';
 import { cloneElevenLabsVoice, fetchElevenLabsVoiceSample } from './api';

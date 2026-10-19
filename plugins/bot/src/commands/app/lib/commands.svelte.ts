@@ -1,6 +1,6 @@
-import type { HandlerTriggerContext, PluginAppApi, PluginStore } from '@stream-kit/plugin';
-import { isRecordsSyncId } from '@stream-kit/plugin';
-import type { SelectItem } from '@stream-kit/ui/types';
+import type { HandlerTriggerContext, PluginAppApi, PluginStore } from '@cuespark/plugin';
+import { isRecordsSyncId } from '@cuespark/plugin';
+import type { SelectItem } from '@cuespark/ui/types';
 import type { CommandLayoutUpdate, CommandRecord, NewCommandRecord } from './stored-command';
 
 import {

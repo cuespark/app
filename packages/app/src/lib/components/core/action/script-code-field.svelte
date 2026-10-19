@@ -1,15 +1,15 @@
 <script lang="ts">
 	import type { TranslateFn } from './resolve-translate';
-	import type { PluginAppApi } from '@stream-kit/plugin';
-	import type { HandlerFieldVariable } from '@stream-kit/ui/types';
+	import type { PluginAppApi } from '@cuespark/plugin';
+	import type { HandlerFieldVariable } from '@cuespark/ui/types';
 	import type { ActionHandler } from '#lib/core/action/action-handler.svelte.js';
 	import type { Action } from '#lib/core/action/action.svelte.js';
 	import type { HandlerFieldInstance } from '#lib/core/action/handler/field.js';
 	import type { FormEventHandler } from 'svelte/elements';
 
 	import { Debounced, watch } from 'runed';
-	import { Button } from '@stream-kit/ui/button';
-	import { InputCode } from '@stream-kit/ui/input';
+	import { Button } from '@cuespark/ui/button';
+	import { InputCode } from '@cuespark/ui/input';
 
 	import { buildScriptExtraLibs, buildScriptHandlerUri } from '#lib/core/script/build-script-extra-libs.js';
 	import {

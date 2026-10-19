@@ -17,17 +17,17 @@ export const PLUGIN_HOST_UI_EXCLUDED_SUBPATHS = new Set(['codemirror']);
 export const PLUGIN_HOST_UI_ADDITIONAL_SUBPATHS = ['codemirror'];
 
 export const PLUGIN_HOST_ROOT_IMPORTS = [
-	['@stream-kit/plugin', 'plugin.js'],
-	['@stream-kit/plugin/action', 'action.js'],
-	['@stream-kit/core', 'core.js'],
+	['@cuespark/plugin', 'plugin.js'],
+	['@cuespark/plugin/action', 'action.js'],
+	['@cuespark/core', 'core.js'],
 	['@iconify/svelte', '@iconify/svelte.js'],
 	['svelte', 'svelte.js'],
 	['runed', 'runed.js']
 ];
 
 export const PLUGIN_HOST_EXTERNAL_PREFIXES = [
-	'@stream-kit/core',
-	'@stream-kit/ui',
+	'@cuespark/core',
+	'@cuespark/ui',
 	'svelte',
 	'bits-ui',
 	'runed',
@@ -35,9 +35,9 @@ export const PLUGIN_HOST_EXTERNAL_PREFIXES = [
 ];
 
 export const PLUGIN_HOST_EXTERNALS = new Set([
-	'@stream-kit/plugin',
-	'@stream-kit/plugin/action',
-	'@stream-kit/core',
+	'@cuespark/plugin',
+	'@cuespark/plugin/action',
+	'@cuespark/core',
 	'svelte',
 	'bits-ui',
 	'runed',
@@ -106,7 +106,7 @@ export function syncPluginHostVendorStubs(appRoot = configDir, workspaceRoot = g
 	}
 
 	for (const subpath of uiSubpaths) {
-		writeFileSync(path.join(vendorDir, `ui-${subpath}.ts`), `export * from '@stream-kit/ui/${subpath}';\n`);
+		writeFileSync(path.join(vendorDir, `ui-${subpath}.ts`), `export * from '@cuespark/ui/${subpath}';\n`);
 	}
 
 	return { vendorDir, uiSubpaths };
@@ -130,7 +130,7 @@ export function createPluginHostViteEntries(vendorDir, uiSubpaths = getPluginHos
 	}
 
 	for (const subpath of uiSubpaths) {
-		entries[`@stream-kit/ui/${subpath}`] = path.join(vendorDir, `ui-${subpath}.ts`);
+		entries[`@cuespark/ui/${subpath}`] = path.join(vendorDir, `ui-${subpath}.ts`);
 	}
 
 	return entries;

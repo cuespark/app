@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 
-	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { CopyButton, CopyFeedback } from '@stream-kit/ui/copy-button';
+	import { tooltip } from '@cuespark/ui/attachments';
+	import { Badge } from '@cuespark/ui/badge';
+	import { CopyButton, CopyFeedback } from '@cuespark/ui/copy-button';
 
 	import { getApp } from '#lib/core/registry.js';
 	import { useI18n } from '#lib/i18n.js';

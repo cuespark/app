@@ -1,4 +1,4 @@
-import type { ConditionGroupNode, FieldValue } from '@stream-kit/plugin';
+import type { ConditionGroupNode, FieldValue } from '@cuespark/plugin';
 
 export function evaluateConditionTree(
 	group: ConditionGroupNode,

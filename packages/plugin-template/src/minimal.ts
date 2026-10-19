@@ -1,13 +1,13 @@
 /**
- * Minimal Stream Kit plugin reference.
+ * Minimal Cuespark plugin reference.
  *
  * Copy this file to `src/index.ts` when starting a new plugin, or compare it with
  * the full page-block showcase in `src/index.ts`.
  *
  * Requires `manifest.json` with a matching `key` (for example `hello-world`).
  */
-import type { Plugin } from '@stream-kit/plugin';
-import { BaseDirectory } from '@stream-kit/plugin';
+import type { Plugin } from '@cuespark/plugin';
+import { BaseDirectory } from '@cuespark/plugin';
 
 import { createGreetHandler } from './handler/greet';
 
@@ -19,7 +19,7 @@ const SETTINGS_KEY = 'settings';
 const LOG_FILE = 'logs/greeting.log';
 
 const plugin: Plugin = (app) => {
-	let settings: PluginSettings = { greeting: 'Hello from Stream Kit!' };
+	let settings: PluginSettings = { greeting: 'Hello from Cuespark!' };
 
 	return {
 		name: 'Hello World',

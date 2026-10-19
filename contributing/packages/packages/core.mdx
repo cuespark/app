@@ -1,18 +1,18 @@
 ---
-title: "@stream-kit/core"
+title: "@cuespark/core"
 description: "Platform-neutral runtime utilities shared by the app, first-party plugins, and external plugins. This package has **no** Svelte, Tauri, or UI dependencies (opti"
 ---
 
-# @stream-kit/core
+# @cuespark/core
 
 Platform-neutral runtime utilities shared by the app, first-party plugins, and external plugins. This package has **no** Svelte, Tauri, or UI dependencies (optional Twurple types for Twitch chat messages).
 
 **Location:** `packages/core/`  
-**NPM name:** `@stream-kit/core`
+**NPM name:** `@cuespark/core`
 
 ## When to use it
 
-Import from `@stream-kit/core` when you need runtime helpers inside handler or trigger logic:
+Import from `@cuespark/core` when you need runtime helpers inside handler or trigger logic:
 
 ```ts
 import {
@@ -20,12 +20,12 @@ import {
 	interpolateVariables,
 	parseCommand,
 	matchCommandPattern
-} from '@stream-kit/core';
+} from '@cuespark/core';
 ```
 
-Import types and the full plugin contract from `@stream-kit/plugin` instead. See [Plugin authoring API](/docs/plugins/api).
+Import types and the full plugin contract from `@cuespark/plugin` instead. See [Plugin authoring API](/docs/plugins/api).
 
-`@stream-kit/plugin` re-exports most `@stream-kit/core` helpers for convenience, so plugin authors can often import everything from `@stream-kit/plugin` alone.
+`@cuespark/plugin` re-exports most `@cuespark/core` helpers for convenience, so plugin authors can often import everything from `@cuespark/plugin` alone.
 
 ## Modules
 
@@ -87,7 +87,7 @@ Import types and the full plugin contract from `@stream-kit/plugin` instead. See
 ## Build
 
 ```bash
-pnpm --filter @stream-kit/core build
+pnpm --filter @cuespark/core build
 ```
 
 The build produces:
@@ -109,5 +109,5 @@ The build produces:
 Unit tests live next to source files (for example `parse-command.test.ts`). Run checks via:
 
 ```bash
-pnpm --filter @stream-kit/core check
+pnpm --filter @cuespark/core check
 ```

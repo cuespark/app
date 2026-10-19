@@ -1,4 +1,4 @@
-import type { HandlerFieldFormErrors } from '@stream-kit/plugin/action';
+import type { HandlerFieldFormErrors } from '@cuespark/plugin/action';
 
 import type { TimerPlatform } from './stored-timer';
 

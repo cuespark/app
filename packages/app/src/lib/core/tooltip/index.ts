@@ -1,1 +1,1 @@
-export { tether } from '@stream-kit/ui/tooltip';
+export { tether } from '@cuespark/ui/tooltip';

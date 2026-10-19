@@ -9,12 +9,12 @@ The Twitch plugin connects your **Twitch account** for chat, whispers, channel p
 
 ## Setup
 
-1. Open **Plugins → Twitch** in Stream Kit.
+1. Open **Plugins → Twitch** in Cuespark.
 2. Click **Connect your Twitch account** to start OAuth.
-3. Authorize Stream Kit in the browser window.
+3. Authorize Cuespark in the browser window.
 4. Confirm status shows **Connected**.
 
-OAuth runs in the **desktop app**. Stream Kit starts a temporary local server on port `9001` (`9003` for the bot account) while you authorize. If the browser shows `ERR_CONNECTION_REFUSED`, connect again from the running app — not from a bookmarked OAuth URL — and make sure no other program uses that port.
+OAuth runs in the **desktop app**. Cuespark starts a temporary local server on port `9001` (`9003` for the bot account) while you authorize. If the browser shows `ERR_CONNECTION_REFUSED`, connect again from the running app — not from a bookmarked OAuth URL — and make sure no other program uses that port.
 
 EventSub subscriptions are created automatically for supported events (follows, subs, raids, polls, predictions, etc.).
 
@@ -36,7 +36,7 @@ The plugin reports **configured** when OAuth completes and the connection is hea
 | **Interactive** | Polls, predictions, hype train |
 | **Actions** | Send message, announcement, shoutout, clips, commercials, raids, VIP/mod, get user info |
 
-Twitch chat messages are limited to **500 characters**. Stream Kit splits longer outgoing messages (bot Helix API and IRC) into multiple chat lines so they still send instead of failing with HTTP 422.
+Twitch chat messages are limited to **500 characters**. Cuespark splits longer outgoing messages (bot Helix API and IRC) into multiple chat lines so they still send instead of failing with HTTP 422.
 
 ## Triggers and handlers
 

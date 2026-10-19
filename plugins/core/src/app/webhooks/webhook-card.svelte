@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { WebhookRecord } from '../../lib/webhooks/types';
 
-	import { Badge } from '@stream-kit/ui/badge';
+	import { Badge } from '@cuespark/ui/badge';
 
 	import { webhooks } from '../../lib/webhooks/webhooks.svelte';
 	import { Webhook } from './webhook.svelte';

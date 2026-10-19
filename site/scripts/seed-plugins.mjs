@@ -17,9 +17,9 @@ const ADMIN_EMAIL = process.env.POCKETBASE_ADMIN_EMAIL;
 const ADMIN_PASSWORD = process.env.POCKETBASE_ADMIN_PASSWORD;
 
 const SEED_AUTHOR = {
-	email: 'catalog@stream-kit.local',
+	email: 'catalog@cuespark.local',
 	password: 'catalog-seed-local',
-	name: 'Stream Kit'
+	name: 'Cuespark'
 };
 
 /** @type {Record<string, { category: string; tags: string[] }>} */
@@ -60,9 +60,9 @@ async function loadPluginContent(pluginDirName, manifest) {
 		lines.push(
 			'## Install',
 			'',
-			'Download the latest release from the Stream Kit marketplace and install it from the desktop app.',
+			'Download the latest release from the Cuespark marketplace and install it from the desktop app.',
 			'',
-			`Requires Stream Kit \`${manifest.streamKitVersion ?? '*'}\`.`
+			`Requires Cuespark \`${manifest.cuesparkVersion ?? '*'}\`.`
 		);
 		return lines.join('\n');
 	}
@@ -70,7 +70,7 @@ async function loadPluginContent(pluginDirName, manifest) {
 
 function distributionDownloadUrl(manifest) {
 	const repoKey = manifest.key;
-	return `https://github.com/stream-kit-app/plugin-${repoKey}/releases/download/v${manifest.version}/plugin-${repoKey}.zip`;
+	return `https://github.com/cuespark/plugin-${repoKey}/releases/download/v${manifest.version}/plugin-${repoKey}.zip`;
 }
 
 async function ensurePocketBaseRunning() {
@@ -81,7 +81,7 @@ async function ensurePocketBaseRunning() {
 		}
 	} catch (error) {
 		throw new Error(
-			`PocketBase is not reachable at ${POCKETBASE_URL}. Start it with: pnpm --filter @stream-kit/site pb:serve\n(${error.message})`
+			`PocketBase is not reachable at ${POCKETBASE_URL}. Start it with: pnpm --filter @cuespark/site pb:serve\n(${error.message})`
 		);
 	}
 }
@@ -186,7 +186,7 @@ async function upsertLatestVersion(pb, pluginId, manifest, fileId) {
 		plugin: pluginId,
 		file: fileId,
 		version: manifest.version,
-		streamKitVersion: manifest.streamKitVersion ?? '',
+		cuesparkVersion: manifest.cuesparkVersion ?? '',
 		entry: manifest.entry ?? '',
 		isLatest: true,
 		publishedAt: pocketBaseDate()
@@ -232,7 +232,7 @@ async function main() {
 	}
 
 	const author = await ensureAuthor(pb);
-	const tempDir = await mkdtemp(join(tmpdir(), 'stream-kit-seed-'));
+	const tempDir = await mkdtemp(join(tmpdir(), 'cuespark-seed-'));
 
 	console.log(`Seeding ${manifests.length} plugins from ${pluginsDir}...\n`);
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Tier } from '../lib/tier.svelte';
 
-	import { InputText } from '@stream-kit/ui/input';
+	import { InputText } from '@cuespark/ui/input';
 
 	import { getRankingsService } from '../lib/get-rankings';
 

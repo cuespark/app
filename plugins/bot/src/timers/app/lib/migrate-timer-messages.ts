@@ -1,5 +1,5 @@
-import type { StoredActionHandler } from '@stream-kit/plugin/action';
-import type { HandlerFieldInstance } from '@stream-kit/plugin';
+import type { StoredActionHandler } from '@cuespark/plugin/action';
+import type { HandlerFieldInstance } from '@cuespark/plugin';
 
 import type { TimerPlatform } from './stored-timer';
 

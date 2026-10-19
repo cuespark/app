@@ -3,7 +3,7 @@ import type { WsConnectionLogEntry } from './connection-logs';
 import type { WsConnection } from './connections';
 import type { BoundConnection } from './pooled-context';
 import type { WsReconnectSettings } from './settings';
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import { createConnectionLogStore } from './connection-logs';
 import { normalizeWsUrl } from './connections';

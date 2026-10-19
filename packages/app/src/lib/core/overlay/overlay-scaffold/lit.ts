@@ -66,11 +66,11 @@ ${viteWsProxyConfig()}
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Stream Kit Overlay</title>
+		<title>Cuespark Overlay</title>
 		<style>html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }</style>
 	</head>
 	<body>
-		<stream-kit-overlay></stream-kit-overlay>
+		<cuespark-overlay></cuespark-overlay>
 		<script type="module" src="/src/main.ts"></script>
 	</body>
 </html>
@@ -92,8 +92,8 @@ import { customElement, state } from 'lit/decorators.js';
 
 import { connectOverlay } from './overlay';
 
-@customElement('stream-kit-overlay')
-export class StreamKitOverlay extends LitElement {
+@customElement('cuespark-overlay')
+export class CuesparkOverlay extends LitElement {
 	@state()
 	private lastEvent = 'Waiting for events…';
 
@@ -135,7 +135,7 @@ export class StreamKitOverlay extends LitElement {
 
 declare global {
 	interface HTMLElementTagNameMap {
-		'stream-kit-overlay': StreamKitOverlay;
+		'cuespark-overlay': CuesparkOverlay;
 	}
 }
 `

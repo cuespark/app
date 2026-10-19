@@ -1,4 +1,4 @@
-import type { HandlerFieldInstance, PluginAppApi } from '@stream-kit/plugin';
+import type { HandlerFieldInstance, PluginAppApi } from '@cuespark/plugin';
 
 type NewActionRecord = Parameters<PluginAppApi['actions']['create']>[0];
 
@@ -70,7 +70,7 @@ function examples(): NewActionRecord[] {
 			enabled: true,
 			triggers: [
 				trigger(TRIGGERS.command, {
-					phrases: 'hallo stream kit | hello stream kit | test test',
+					phrases: 'hallo cuespark | hello cuespark | test test',
 					match: 'contains',
 					fuzzy: true
 				})

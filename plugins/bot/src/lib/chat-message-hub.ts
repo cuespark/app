@@ -1,4 +1,4 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import type { ChatModerationContext } from './moderation-engine';
 import { subscribeChatMessages } from './subscribe-chat-messages';

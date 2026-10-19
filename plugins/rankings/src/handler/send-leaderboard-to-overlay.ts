@@ -1,4 +1,4 @@
-import type { HandlerDefinitionProps, PluginAppApi } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps, PluginAppApi } from '@cuespark/plugin';
 
 import type { RankingsService } from '../app/lib/rankings.svelte';
 import { getFieldValue } from '../lib/get-field-value';

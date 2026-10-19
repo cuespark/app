@@ -1,5 +1,5 @@
-import { getOneOfFieldValue, interpolateVariables } from '@stream-kit/core';
-import type { HandlerFieldDefinition, HandlerFieldInstance } from '@stream-kit/plugin';
+import { getOneOfFieldValue, interpolateVariables } from '@cuespark/core';
+import type { HandlerFieldDefinition, HandlerFieldInstance } from '@cuespark/plugin';
 
 import type { Roles } from '../app/lib/roles.svelte';
 import type { RolePlatform } from '../app/lib/stored-role';

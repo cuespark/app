@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Panel } from '@stream-kit/ui/blueprint';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { Panel } from '@cuespark/ui/blueprint';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import StarRating from './star-rating.svelte';
 

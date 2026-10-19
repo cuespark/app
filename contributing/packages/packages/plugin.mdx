@@ -1,14 +1,14 @@
 ---
-title: "@stream-kit/plugin"
-description: "The **public TypeScript API** for Stream Kit plugin authors. Types are extracted from the app source and bundled into a standalone declaration file; runtime hel"
+title: "@cuespark/plugin"
+description: "The **public TypeScript API** for Cuespark plugin authors. Types are extracted from the app source and bundled into a standalone declaration file; runtime hel"
 ---
 
-# @stream-kit/plugin
+# @cuespark/plugin
 
-The **public TypeScript API** for Stream Kit plugin authors. Types are extracted from the app source and bundled into a standalone declaration file; runtime helpers are re-exported from `@stream-kit/core`.
+The **public TypeScript API** for Cuespark plugin authors. Types are extracted from the app source and bundled into a standalone declaration file; runtime helpers are re-exported from `@cuespark/core`.
 
 **Location:** `packages/plugin/`  
-**NPM name:** `@stream-kit/plugin`
+**NPM name:** `@cuespark/plugin`
 
 ## Installation
 
@@ -17,14 +17,14 @@ External plugins add this package as a dev dependency and externalize it at buil
 ```json
 {
   "devDependencies": {
-    "@stream-kit/plugin": "^0.1.0"
+    "@cuespark/plugin": "^0.1.0"
   }
 }
 ```
 
-At runtime the app host resolves `@stream-kit/plugin` from `static/plugin-host/plugin.js` via the import map. **Do not bundle** `@stream-kit/plugin` into your plugin entry.
+At runtime the app host resolves `@cuespark/plugin` from `static/plugin-host/plugin.js` via the import map. **Do not bundle** `@cuespark/plugin` into your plugin entry.
 
-The npm package also ships `dist/index.js`, but Stream Kit always loads the host bundle at runtime. Keep host modules externalized in your Vite/Rollup config.
+The npm package also ships `dist/index.js`, but Cuespark always loads the host bundle at runtime. Keep host modules externalized in your Vite/Rollup config.
 
 ## Imports
 
@@ -38,17 +38,17 @@ import type {
 	Action,
 	ActionHandler,
 	ActionTrigger
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
-import { getFieldValue, interpolateVariables, parseCommand } from '@stream-kit/core';
-import { BaseDirectory } from '@stream-kit/plugin';
+import { getFieldValue, interpolateVariables, parseCommand } from '@cuespark/core';
+import { BaseDirectory } from '@cuespark/plugin';
 ```
 
 | Import | Package |
 |--------|---------|
-| Types | `@stream-kit/plugin` (`import type`) |
-| Helpers (`getFieldValue`, cron, commands) | `@stream-kit/core` |
-| `BaseDirectory`, `SeekMode` | `@stream-kit/plugin` |
+| Types | `@cuespark/plugin` (`import type`) |
+| Helpers (`getFieldValue`, cron, commands) | `@cuespark/core` |
+| `BaseDirectory`, `SeekMode` | `@cuespark/plugin` |
 
 ### Subpath stubs
 
@@ -56,14 +56,14 @@ Type-only subpaths exist for tooling that expects separate entry points:
 
 | Subpath | Purpose |
 |---------|---------|
-| `@stream-kit/plugin/action` | Action-related type stubs |
-| `@stream-kit/plugin/utils` | Utility type stubs |
+| `@cuespark/plugin/action` | Action-related type stubs |
+| `@cuespark/plugin/utils` | Utility type stubs |
 
-Runtime code should import helpers from `@stream-kit/core` and `BaseDirectory` / `SeekMode` from `@stream-kit/plugin`.
+Runtime code should import helpers from `@cuespark/core` and `BaseDirectory` / `SeekMode` from `@cuespark/plugin`.
 
 ## IDE hover and autocomplete
 
-JSDoc in the source types flows into `dist/index.d.ts` when you build this package. Hover on imports from `@stream-kit/plugin` and `@stream-kit/core`, and on `app.` methods in handler `execute` functions, to read parameter descriptions and examples without leaving the editor.
+JSDoc in the source types flows into `dist/index.d.ts` when you build this package. Hover on imports from `@cuespark/plugin` and `@cuespark/core`, and on `app.` methods in handler `execute` functions, to read parameter descriptions and examples without leaving the editor.
 
 ## What this package exports
 
@@ -98,27 +98,27 @@ JSDoc in the source types flows into `dist/index.d.ts` when you build this packa
 - Bot command types: `CommandRecord`, `CommandPermissions`, …
 - TTS: `LocalTtsVoiceInfo`, `LocalTtsRuntimeInfo`
 
-### Runtime re-exports from `@stream-kit/core`
+### Runtime re-exports from `@cuespark/core`
 
 `getFieldValue`, `interpolateVariables`, cron helpers, command parsers, and related types are re-exported so plugin code can use a single import path.
 
 ## Build pipeline
 
 ```bash
-pnpm --filter @stream-kit/plugin build
+pnpm --filter @cuespark/plugin build
 ```
 
 Steps:
 
-1. `svelte-kit sync` on `@stream-kit/app` (types depend on app source paths)
+1. `svelte-kit sync` on `@cuespark/app` (types depend on app source paths)
 2. `dts-bundle-generator` — bundles `src/index.ts` → `dist/index.d.ts` using `tsconfig.api.json`
 3. `scripts/build-runtime.mjs` — bundles `src/runtime.ts` → `dist/index.js` (same entry as `static/plugin-host/plugin.js`)
 
-`pnpm dev` builds `dist/index.d.ts` once in the background and then only rebuilds the runtime (`build:runtime`) when `packages/plugin/src/**` changes. To keep the declarations in sync with app changes while working on the public API, run `pnpm --filter @stream-kit/plugin dev:types`.
+`pnpm dev` builds `dist/index.d.ts` once in the background and then only rebuilds the runtime (`build:runtime`) when `packages/plugin/src/**` changes. To keep the declarations in sync with app changes while working on the public API, run `pnpm --filter @cuespark/plugin dev:types`.
 
 ## Type generation
 
-Declarations are generated from app source via path aliases in `tsconfig.api.json`. The plugin package does not duplicate type definitions; it mirrors the app’s public contract. When the app API changes, rebuild `@stream-kit/plugin` before publishing to npm or syncing the plugin-starter template.
+Declarations are generated from app source via path aliases in `tsconfig.api.json`. The plugin package does not duplicate type definitions; it mirrors the app’s public contract. When the app API changes, rebuild `@cuespark/plugin` before publishing to npm or syncing the plugin-starter template.
 
 ## Further reading
 

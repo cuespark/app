@@ -1,4 +1,4 @@
-import type { CommandRecord, NewCommandRecord } from '@stream-kit/plugin';
+import type { CommandRecord, NewCommandRecord } from '@cuespark/plugin';
 
 import { normalizeCommandNames } from '../../lib/commands-store';
 import {

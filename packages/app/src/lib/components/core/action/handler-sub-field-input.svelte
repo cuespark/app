@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { FormEventHandler } from 'svelte/elements';
 
-	import type { PluginAppApi } from '@stream-kit/plugin';
+	import type { PluginAppApi } from '@cuespark/plugin';
 
 	import {
 		InputCheckbox,
@@ -12,7 +12,7 @@
 		InputSwitch,
 		InputTextSelect,
 		InputTextVariables
-	} from '@stream-kit/ui/input';
+	} from '@cuespark/ui/input';
 
 	import type {
 		HandlerFieldScalarValue,

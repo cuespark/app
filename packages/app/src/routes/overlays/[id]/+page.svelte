@@ -3,13 +3,13 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Eyebrow, Panel } from '@stream-kit/ui/blueprint';
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { InputCheckbox } from '@stream-kit/ui/input';
-	import { InputText } from '@stream-kit/ui/input';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Eyebrow, Panel } from '@cuespark/ui/blueprint';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { InputCheckbox } from '@cuespark/ui/input';
+	import { InputText } from '@cuespark/ui/input';
 
 	import OverlaySettingsForm from '#lib/components/core/overlay/overlay-settings-form.svelte';
 	import { app } from '#lib/core/index.js';
@@ -269,7 +269,7 @@
 			await app.overlay.publishToCloud(overlayId);
 			app.toast.create({
 				title: t('Overlay published'),
-				description: t('Use the cloud URL in OBS. Keep Stream Kit running for live events.'),
+				description: t('Use the cloud URL in OBS. Keep Cuespark running for live events.'),
 				variant: 'success'
 			});
 		} catch (error) {
@@ -335,7 +335,7 @@
 		const confirmed = await app.confirm.ask({
 			title: t('Install recommended actions?'),
 			description: t(
-				'Stream Kit will create {count} action(s) in your Actions list and enable them. You can edit or remove them later.',
+				'Cuespark will create {count} action(s) in your Actions list and enable them. You can edit or remove them later.',
 				{ count: keys.length }
 			),
 			confirmLabel: t('Install')
@@ -604,9 +604,9 @@
 								</div>
 								<p class="mb-3 text-xs text-dark-400">
 									{#if isCloudPublisherConnected}
-										{t('Live events connected. Keep Stream Kit open while streaming.')}
+										{t('Live events connected. Keep Cuespark open while streaming.')}
 									{:else}
-										{t('Waiting for live connection. Events reach OBS when Stream Kit is online.')}
+										{t('Waiting for live connection. Events reach OBS when Cuespark is online.')}
 									{/if}
 								</p>
 								<Button

@@ -9,7 +9,7 @@ export type InstalledPluginManifest = {
 	entry: string;
 	dependencies: string[];
 	optionalDependencies: string[];
-	streamKitVersion?: string;
+	cuesparkVersion?: string;
 	updateManifestUrl?: string;
 	downloadUrl?: string;
 	sha256?: string;

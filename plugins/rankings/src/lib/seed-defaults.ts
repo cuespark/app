@@ -1,5 +1,5 @@
-import type { PluginAppApi, PluginStore } from '@stream-kit/plugin';
-import type { HandlerFieldInstance } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginStore } from '@cuespark/plugin';
+import type { HandlerFieldInstance } from '@cuespark/plugin';
 
 import {
 	HANDLER_IDS,

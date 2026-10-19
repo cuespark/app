@@ -1,5 +1,5 @@
 {
-	"name": "@stream-kit/app-types",
+	"name": "@cuespark/app-types",
 	"version": "0.1.0",
 	"type": "module",
 	"license": "SEE LICENSE IN LICENSE",
@@ -13,6 +13,6 @@
 		"src"
 	],
 	"dependencies": {
-		"@stream-kit/plugin": "workspace:*"
+		"@cuespark/plugin": "workspace:*"
 	}
 }

@@ -1,30 +1,30 @@
-# @stream-kit/ui
+# @cuespark/ui
 
-Shared Svelte 5 UI primitives for Stream Kit.
+Shared Svelte 5 UI primitives for Cuespark.
 
-The app uses this package to render first-party screens and declarative plugin menu pages. Plugin menu page authors should define page schemas from `@stream-kit/plugin`; Stream Kit renders those schemas with these components.
+The app uses this package to render first-party screens and declarative plugin menu pages. Plugin menu page authors should define page schemas from `@cuespark/plugin`; Cuespark renders those schemas with these components.
 
 ## Installation (plugin authors)
 
 Add as a **dev dependency** when you build custom Svelte views or dashboard widgets. Zip plugins that use declarative page blocks only do not need this package.
 
 ```bash
-npm install --save-dev @stream-kit/ui @stream-kit/plugin @stream-kit/core
+npm install --save-dev @cuespark/ui @cuespark/plugin @cuespark/core
 ```
 
-At runtime Stream Kit resolves `@stream-kit/ui` from the plugin host import map (`/plugin-host/@stream-kit/ui/*`). **Do not bundle** `@stream-kit/ui` into your plugin entry. Externalize it in your Vite or Rollup config alongside `svelte`, `@stream-kit/plugin`, and `@stream-kit/core`.
+At runtime Cuespark resolves `@cuespark/ui` from the plugin host import map (`/plugin-host/@cuespark/ui/*`). **Do not bundle** `@cuespark/ui` into your plugin entry. Externalize it in your Vite or Rollup config alongside `svelte`, `@cuespark/plugin`, and `@cuespark/core`.
 
-Match the npm version to the Stream Kit app version you target so types align with the host bundles.
+Match the npm version to the Cuespark app version you target so types align with the host bundles.
 
 ## App Usage
 
 ```svelte
 <script lang="ts">
-	import { Button, Container, Heading, tooltip, tooltipSnippet } from '@stream-kit/ui';
+	import { Button, Container, Heading, tooltip, tooltipSnippet } from '@cuespark/ui';
 </script>
 
 <Container size="md" class="py-8">
-	<Heading level={1} subTitle="Rendered by Stream Kit">
+	<Heading level={1} subTitle="Rendered by Cuespark">
 		Hello
 	</Heading>
 
@@ -38,7 +38,7 @@ Match the npm version to the Stream Kit app version you target so types align wi
 Plugins do not pass Svelte components or HTML for menu pages. They provide declarative page definitions:
 
 ```ts
-import type { Plugin } from '@stream-kit/plugin';
+import type { Plugin } from '@cuespark/plugin';
 
 const plugin: Plugin = (app) => ({
 	name: 'Hello World',
@@ -48,7 +48,7 @@ const plugin: Plugin = (app) => ({
 			icon: 'ri:hand-heart-line',
 			page: {
 				title: 'Hello World',
-				blocks: [{ type: 'text', text: 'Rendered by Stream Kit.' }]
+				blocks: [{ type: 'text', text: 'Rendered by Cuespark.' }]
 			}
 		}
 	]
@@ -63,9 +63,9 @@ Built-in-style plugins with `customViews` or dashboard widgets can import Svelte
 
 ```svelte
 <script lang="ts">
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import type { PluginCustomViewProps } from '@stream-kit/plugin';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import type { PluginCustomViewProps } from '@cuespark/plugin';
 
 	let { app }: PluginCustomViewProps = $props();
 </script>
@@ -79,8 +79,8 @@ External zip plugins cannot register `customViews`; they use declarative page bl
 
 ## Notes
 
-- Components assume the Stream Kit Tailwind theme is present in the host app.
-- This package must not import from `@stream-kit/app`, `#lib`, SvelteKit routes, app stores, app i18n, or Tauri APIs.
+- Components assume the Cuespark Tailwind theme is present in the host app.
+- This package must not import from `@cuespark/app`, `#lib`, SvelteKit routes, app stores, app i18n, or Tauri APIs.
 - Plugin menu pages must not use raw HTML, `{@html}`, or plugin-provided Svelte components.
-- Page block types and the generic `PageBlocks` renderer live in `@stream-kit/ui/blocks`.
+- Page block types and the generic `PageBlocks` renderer live in `@cuespark/ui/blocks`.
 - Button blocks may define an `onClick` handler; the plugin controls that callback.

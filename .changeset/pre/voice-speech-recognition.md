@@ -1,9 +1,9 @@
 ---
-'@stream-kit/app': minor
-'@stream-kit/plugin': minor
-'@stream-kit/script-api': minor
-'@stream-kit/plugin-voice': minor
-'@stream-kit/pocketbase': minor
+'@cuespark/app': minor
+'@cuespark/plugin': minor
+'@cuespark/script-api': minor
+'@cuespark/plugin-voice': minor
+'@cuespark/pocketbase': minor
 ---
 
 Add local speech recognition and the **Voice** plugin.

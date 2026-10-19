@@ -1,4 +1,4 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 /** Chat message from the Bot plugin's shared Twitch + YouTube stream. */
 export type BotChatMessage = {

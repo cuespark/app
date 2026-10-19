@@ -1,4 +1,4 @@
-export const GITHUB_ORG = 'stream-kit-app';
+export const GITHUB_ORG = 'cuespark';
 
 export const PLUGIN_KEYS = [
 	'bot',
@@ -15,17 +15,17 @@ export const PLUGIN_KEYS = [
 ];
 
 export const PLUGIN_DESCRIPTIONS = {
-	bot: 'Stream Kit Bot plugin distribution',
-	core: 'Stream Kit Core Handlers plugin distribution',
-	discord: 'Stream Kit Discord plugin distribution',
-	obs: 'Stream Kit OBS plugin distribution',
-	rankings: 'Stream Kit Rankings plugin distribution',
-	tts: 'Stream Kit TTS plugin distribution',
-	twitch: 'Stream Kit Twitch plugin distribution',
-	websocket: 'Stream Kit WebSocket plugin distribution',
-	youtube: 'Stream Kit YouTube plugin distribution',
-	'ai-actions': 'Stream Kit AI Actions plugin distribution',
-	voice: 'Stream Kit Voice plugin distribution'
+	bot: 'Cuespark Bot plugin distribution',
+	core: 'Cuespark Core Handlers plugin distribution',
+	discord: 'Cuespark Discord plugin distribution',
+	obs: 'Cuespark OBS plugin distribution',
+	rankings: 'Cuespark Rankings plugin distribution',
+	tts: 'Cuespark TTS plugin distribution',
+	twitch: 'Cuespark Twitch plugin distribution',
+	websocket: 'Cuespark WebSocket plugin distribution',
+	youtube: 'Cuespark YouTube plugin distribution',
+	'ai-actions': 'Cuespark AI Actions plugin distribution',
+	voice: 'Cuespark Voice plugin distribution'
 };
 
 export function getRepoName(key) {

@@ -1,1 +1,1 @@
-export { contextToVariables } from '@stream-kit/core';
+export { contextToVariables } from '@cuespark/core';

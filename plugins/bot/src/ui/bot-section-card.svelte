@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import { Panel } from '@stream-kit/ui/blueprint';
+	import { Panel } from '@cuespark/ui/blueprint';
 
-	import { cn } from '@stream-kit/plugin/utils';
+	import { cn } from '@cuespark/plugin/utils';
 
 	type Props = {
 		title: string;

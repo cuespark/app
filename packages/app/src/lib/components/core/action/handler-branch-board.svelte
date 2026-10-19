@@ -13,7 +13,7 @@
 	} from '@dnd-kit-svelte/svelte';
 	import { watch } from 'runed';
 
-	import { Label } from '@stream-kit/ui/input';
+	import { Label } from '@cuespark/ui/input';
 
 	import { cn } from '#lib/utils.js';
 

@@ -24,7 +24,7 @@ pub const MAX_WEBHOOK_BODY_BYTES: usize = 1024 * 1024;
 const RESPONSE_TIMEOUT: Duration = Duration::from_secs(35);
 
 /// Headers and query keys that may carry the webhook secret (or the API token). Never forwarded.
-const SECRET_HEADERS: [&str; 2] = ["x-webhook-secret", "x-stream-kit-token"];
+const SECRET_HEADERS: [&str; 2] = ["x-webhook-secret", "x-cuespark-token"];
 const SECRET_QUERY_KEYS: [&str; 2] = ["secret", "token"];
 
 fn new_request_id() -> String {

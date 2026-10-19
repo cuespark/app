@@ -1,12 +1,12 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import { CopyButton } from '@stream-kit/ui/copy-button';
+	import { CopyButton } from '@cuespark/ui/copy-button';
 	import {
 		Content as PopoverContent,
 		Root as PopoverRoot,
 		Trigger as PopoverTrigger
-	} from '@stream-kit/ui/popover';
+	} from '@cuespark/ui/popover';
 
 	import { cn } from '#lib/utils.js';
 

@@ -1,5 +1,5 @@
-import { getOneOfFieldValue, interpolateVariables } from '@stream-kit/core';
-import type { HandlerFieldDefinition, HandlerFieldInstance } from '@stream-kit/plugin';
+import { getOneOfFieldValue, interpolateVariables } from '@cuespark/core';
+import type { HandlerFieldDefinition, HandlerFieldInstance } from '@cuespark/plugin';
 
 import type { RankingsService } from '../app/lib/rankings.svelte';
 import { contextToVariables } from './get-field-value';

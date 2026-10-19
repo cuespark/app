@@ -414,7 +414,7 @@ fn overlay_not_built_html(overlay_id: &str) -> String {
   <main>
     <h1>Overlay not built</h1>
     <p>The overlay <code>{overlay_id}</code> does not have a <code>dist/index.html</code> file yet.</p>
-    <p>Open the project in your editor from Stream Kit, then run:</p>
+    <p>Open the project in your editor from Cuespark, then run:</p>
     <pre>pnpm install
 pnpm run build</pre>
     <p>Vanilla HTML overlays are served directly from <code>dist/</code> without a build step.</p>

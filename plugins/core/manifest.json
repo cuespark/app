@@ -6,6 +6,6 @@
   "icon": "ri:settings-3-line",
   "entry": "dist/index.js",
   "dependencies": [],
-  "streamKitVersion": ">=0.1.0",
-  "updateManifestUrl": "https://stream-kit.app/api/plugins/core/manifest.json"
+  "cuesparkVersion": ">=0.1.0",
+  "updateManifestUrl": "https://cuespark.app/api/plugins/core/manifest.json"
 }

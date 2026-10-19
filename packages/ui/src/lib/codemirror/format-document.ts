@@ -6,7 +6,7 @@ import { Facet } from '@codemirror/state';
 import { EDITOR_TAB_SIZE, EDITOR_USE_TABS } from './editor-indent';
 import type { CodeLanguage } from './types';
 
-/** Tracks the Stream Kit language mode for client-side formatting. */
+/** Tracks the Cuespark language mode for client-side formatting. */
 export const editorDocumentLanguage = Facet.define<CodeLanguage, CodeLanguage>({
 	combine: (values) => values[0] ?? 'typescript'
 });

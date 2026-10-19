@@ -5,6 +5,6 @@ export default defineConfig({
 	schema: './src/db/schemas/index.ts',
 	out: './drizzle',
 	dbCredentials: {
-		url: 'file:C:/Users/Richa/AppData/Roaming/app.stream-kit/app.db'
+		url: 'file:C:/Users/Richa/AppData/Roaming/app.cuespark/app.db'
 	}
 });

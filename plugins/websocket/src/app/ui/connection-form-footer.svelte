@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Connection } from '../lib/connection.svelte';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { getConnectionsService } from '../lib/get-connections';
 

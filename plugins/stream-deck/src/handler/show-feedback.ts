@@ -1,5 +1,5 @@
-import { withActionVariables } from '@stream-kit/core';
-import type { HandlerDefinitionProps, PluginAppApi } from '@stream-kit/plugin';
+import { withActionVariables } from '@cuespark/core';
+import type { HandlerDefinitionProps, PluginAppApi } from '@cuespark/plugin';
 
 import { emitFeedback } from '../lib/api-bridge';
 import { resolveFieldText } from '../lib/get-field-value';

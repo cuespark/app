@@ -1,5 +1,5 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
-import type { SelectItem } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
+import type { SelectItem } from '@cuespark/plugin';
 
 import { formatObsHotkeyLabel } from './hotkey-labels';
 import { getObsClient } from './obs-call';

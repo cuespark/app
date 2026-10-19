@@ -2,7 +2,7 @@ import {
 	computeCronNextRun,
 	getCronValidationError,
 	isValidCronExpression
-} from '@stream-kit/core';
+} from '@cuespark/core';
 
 import {
 	isValidDateString,

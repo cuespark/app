@@ -1,5 +1,5 @@
-import { interpolateVariables } from '@stream-kit/core';
-import type { HandlerFieldInstance } from '@stream-kit/plugin';
+import { interpolateVariables } from '@cuespark/core';
+import type { HandlerFieldInstance } from '@cuespark/plugin';
 
 export function getFieldValue(fields: HandlerFieldInstance[], key: string): unknown {
 	const field = fields.find((entry) => entry.key === key);

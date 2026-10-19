@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500">
+  <rect width="1600" height="500" fill="#0B0B0E"/>
+  <g transform="translate(330 90) scale(0.3125)">
+    <rect width="1024" height="1024" rx="230" fill="#121214"/>
+    <path d="M782.4 701.4 A330 330 0 1 1 782.4 322.6" fill="none" stroke="#FFB400" stroke-width="104" stroke-linecap="round"/>
+  <g transform="translate(512 512) scale(0.46) translate(-512 -512)"><polygon points="620,120 330,560 520,560 440,904 720,440 530,440" fill="#FFB400"/></g>
+  </g>
+  <text x="720" y="312" font-family="Outfit, Montserrat, Inter, 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="150" fill="#FFFFFF" letter-spacing="-5">cue<tspan fill="#FFB400">spark</tspan></text>
+</svg>

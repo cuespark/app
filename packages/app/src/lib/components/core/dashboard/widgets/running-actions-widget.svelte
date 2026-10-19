@@ -4,8 +4,8 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { WidgetFooterLink, WidgetList, WidgetRow } from '@stream-kit/ui/widget';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { WidgetFooterLink, WidgetList, WidgetRow } from '@cuespark/ui/widget';
 
 	import { findHandler, flattenActionHandlers } from '#lib/core/action/handler-tree.js';
 	import { getApp } from '#lib/core/registry.js';

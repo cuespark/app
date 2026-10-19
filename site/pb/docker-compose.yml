@@ -1,6 +1,6 @@
 services:
     pocketbase:
-        image: ghcr.io/stream-kit-app/pocketbase:latest
+        image: ghcr.io/cuespark/pocketbase:latest
         ports:
             - '8090:8090'
         environment:

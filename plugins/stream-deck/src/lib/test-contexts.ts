@@ -5,7 +5,7 @@ export function createTestEventContext(type: StreamDeckEventType): StreamDeckEve
 		type,
 		context: 'test-context',
 		device: 'test-device',
-		action: 'app.stream-kit.streamdeck.run-action',
+		action: 'app.cuespark.streamdeck.run-action',
 		alias: 'test-button',
 		coordinates: { column: 0, row: 0 },
 		settings: {},

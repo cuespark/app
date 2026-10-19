@@ -55,7 +55,7 @@ Use `app.fs` for logs/assets when needed. Keep domain logic out of Svelte compon
 
 ## Build
 
-Use shared `plugins/create-vite-build-config.js`. Host modules (`@stream-kit/plugin`, `@stream-kit/core`, `svelte`, `@stream-kit/ui`, …) are **externalized** via `isPluginHostExternal` — never bundle them into the plugin dist.
+Use shared `plugins/create-vite-build-config.js`. Host modules (`@cuespark/plugin`, `@cuespark/core`, `svelte`, `@cuespark/ui`, …) are **externalized** via `isPluginHostExternal` — never bundle them into the plugin dist.
 
 ## Runtime
 

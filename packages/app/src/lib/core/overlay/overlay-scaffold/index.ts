@@ -40,26 +40,26 @@ pnpm install
 pnpm run build
 \`\`\`
 
-The built files are written to \`dist/\`. Stream Kit serves that folder to OBS at the browser source URL.`;
+The built files are written to \`dist/\`. Cuespark serves that folder to OBS at the browser source URL.`;
 
 	const devSection =
 		framework === 'vanilla'
-			? `Vanilla overlays are served directly from \`dist/\`. Use **Open in editor** in Stream Kit to edit \`dist/index.html\` and \`dist/app.js\`.`
+			? `Vanilla overlays are served directly from \`dist/\`. Use **Open in editor** in Cuespark to edit \`dist/index.html\` and \`dist/app.js\`.`
 			: `\`\`\`bash
 pnpm install
 pnpm run dev
 \`\`\`
 
-\`pnpm run dev\` proxies WebSocket traffic from \`/ws\` to the Stream Kit overlay server (default \`http://127.0.0.1:${DEFAULT_OVERLAY_PORT}\`). Keep Stream Kit running with the overlay server started while developing.`;
+\`pnpm run dev\` proxies WebSocket traffic from \`/ws\` to the Cuespark overlay server (default \`http://127.0.0.1:${DEFAULT_OVERLAY_PORT}\`). Keep Cuespark running with the overlay server started while developing.`;
 
 	return `# ${name}
 
-Stream Kit overlay project (\`${overlayId}\`).
+Cuespark overlay project (\`${overlayId}\`).
 
 ## OBS browser source
 
-1. Keep Stream Kit running with the overlay server started.
-2. Copy the browser source URL from the Overlays page in Stream Kit.
+1. Keep Cuespark running with the overlay server started.
+2. Copy the browser source URL from the Overlays page in Cuespark.
 3. In OBS, add a **Browser** source and paste the URL.
 
 ${framework === 'vanilla' ? 'This vanilla overlay is ready to use immediately after creation.' : 'Run a production build before using the URL in OBS (see below).'}
@@ -74,7 +74,7 @@ ${buildSection}
 
 ## WebSocket events
 
-Stream Kit sends events over WebSocket. Connect with your overlay id (\`${overlayId}\`):
+Cuespark sends events over WebSocket. Connect with your overlay id (\`${overlayId}\`):
 
 \`\`\`javascript
 const OVERLAY_ID = '${overlayId}';
@@ -98,9 +98,9 @@ Message shape:
 }
 \`\`\`
 
-Each starter uses Vite with \`base: './'\` so built assets load correctly from Stream Kit's \`/o/<overlay-id>/\` URL.
+Each starter uses Vite with \`base: './'\` so built assets load correctly from Cuespark's \`/o/<overlay-id>/\` URL.
 
-Use the **Overlay → Send to Overlay** action handler in Stream Kit to push events from triggers.
+Use the **Overlay → Send to Overlay** action handler in Cuespark to push events from triggers.
 
 ## manifest.json autocomplete
 
@@ -110,7 +110,7 @@ Point \`$schema\` at the public schema (or the local copy shipped next to \`mani
 
 \`\`\`json
 {
-	"$schema": "https://stream-kit.app/schemas/overlay-manifest.schema.json"
+	"$schema": "https://cuespark.app/schemas/overlay-manifest.schema.json"
 }
 \`\`\`
 `;

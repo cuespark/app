@@ -6,9 +6,9 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { masonryItem, tooltip } from '@stream-kit/ui/attachments';
-	import { panelVariants } from '@stream-kit/ui/blueprint';
+	import { Alert } from '@cuespark/ui/alert';
+	import { masonryItem, tooltip } from '@cuespark/ui/attachments';
+	import { panelVariants } from '@cuespark/ui/blueprint';
 
 	import { isWideWidget, toWidgetColumns } from '#lib/core/dashboard/dashboard-layout.js';
 	import { useI18n } from '#lib/i18n.js';

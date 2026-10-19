@@ -1,6 +1,6 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
-import { getGlobalVariables, mergeContextVariables } from '@stream-kit/plugin/action';
-import type { HandlerFieldVariable } from '@stream-kit/ui/types';
+import type { PluginAppApi } from '@cuespark/plugin';
+import { getGlobalVariables, mergeContextVariables } from '@cuespark/plugin/action';
+import type { HandlerFieldVariable } from '@cuespark/ui/types';
 
 const TIMER_CONTEXT_FIELDS = ['timerId', 'name', 'platforms', 'firedAt'] as const;
 

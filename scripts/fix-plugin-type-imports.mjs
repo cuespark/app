@@ -97,7 +97,7 @@ function formatImport(isTypeOnly, names, module) {
 
 function rewriteImports(source) {
 	const importPattern =
-		/import\s+(type\s+)?\{([^}]+)\}\s+from\s+['"]@stream-kit\/core['"];?/g;
+		/import\s+(type\s+)?\{([^}]+)\}\s+from\s+['"]@cuespark\/core['"];?/g;
 
 	return source.replace(importPattern, (match, typeKeyword, specifier) => {
 		const isTypeOnly = Boolean(typeKeyword);
@@ -111,9 +111,9 @@ function rewriteImports(source) {
 
 		const lines = [];
 		if (coreNames.length > 0) {
-			lines.push(formatImport(isTypeOnly, coreNames, '@stream-kit/core'));
+			lines.push(formatImport(isTypeOnly, coreNames, '@cuespark/core'));
 		}
-		lines.push(formatImport(isTypeOnly, pluginNames, '@stream-kit/plugin'));
+		lines.push(formatImport(isTypeOnly, pluginNames, '@cuespark/plugin'));
 
 		return lines.join('\n');
 	});

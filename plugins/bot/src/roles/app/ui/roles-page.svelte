@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { PluginCustomViewProps } from '@cuespark/plugin';
 
-	import { Container } from '@stream-kit/ui/container';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { Container } from '@cuespark/ui/container';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import { Role } from '../lib/role.svelte';
 	import { tryGetRolesService } from '../lib/get-roles';

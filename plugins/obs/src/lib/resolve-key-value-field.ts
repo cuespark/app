@@ -1,5 +1,5 @@
-import type { HandlerFieldInstance, HandlerTriggerContext, KeyValueEntry } from '@stream-kit/plugin';
-import { interpolateVariables } from '@stream-kit/core';
+import type { HandlerFieldInstance, HandlerTriggerContext, KeyValueEntry } from '@cuespark/plugin';
+import { interpolateVariables } from '@cuespark/core';
 
 import { getFieldValue, resolveContextVariables } from '../get-field-value';
 

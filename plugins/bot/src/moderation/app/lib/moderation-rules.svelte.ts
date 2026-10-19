@@ -7,7 +7,7 @@ import {
 	saveModRules
 } from '../../../lib/mod-rules-store';
 
-import type { PluginAppApi, PluginStore } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginStore } from '@cuespark/plugin';
 import { ModRule } from './mod-rule.svelte';
 
 export class ModerationRules {

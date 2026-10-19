@@ -1,7 +1,7 @@
 import type { CorePluginContext } from '../../lib/core-context';
-import type { ConditionGroupNode, FieldValue, HandlerDefinitionProps } from '@stream-kit/plugin';
+import type { ConditionGroupNode, FieldValue, HandlerDefinitionProps } from '@cuespark/plugin';
 
-import { interpolateVariables } from '@stream-kit/core';
+import { interpolateVariables } from '@cuespark/core';
 
 import { getFieldValue } from '../../get-field-value';
 import { evaluateConditionTree } from '../../lib/evaluate-conditions';

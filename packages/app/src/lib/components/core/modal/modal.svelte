@@ -4,7 +4,7 @@
 	import Icon from '@iconify/svelte';
 	import { Dialog } from 'bits-ui';
 
-	import { ScrollArea } from '@stream-kit/ui/scroll-area';
+	import { ScrollArea } from '@cuespark/ui/scroll-area';
 
 	import PluginComponentHost from '#lib/components/core/plugins/plugin-component-host.svelte';
 	import { getModalPanelWidth } from '#lib/components/core/modal/modal-panel-width.js';

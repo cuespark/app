@@ -2,11 +2,11 @@
 	"key": "hello-world",
 	"name": "Hello World",
 	"version": "0.1.0",
-	"description": "Example Stream Kit plugin with a greeting action.",
+	"description": "Example Cuespark plugin with a greeting action.",
 	"icon": "ri:hand-heart-line",
 	"entry": "dist/index.js",
 	"dependencies": [],
-	"streamKitVersion": ">=0.1.0",
+	"cuesparkVersion": ">=0.1.0",
 	"updateManifestUrl": "https://raw.githubusercontent.com/your-org/hello-world-plugin/main/manifest.json",
 	"downloadUrl": "https://github.com/your-org/hello-world-plugin/releases/download/v0.1.0/hello-world.zip"
 }

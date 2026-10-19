@@ -1,6 +1,6 @@
 import type { VoiceIntentContext } from '../../contexts';
 import type { CommandHub } from '../../lib/command-hub';
-import type { TriggerDefinitionProps } from '@stream-kit/plugin';
+import type { TriggerDefinitionProps } from '@cuespark/plugin';
 
 import { createTestVoiceIntentContext } from '../../lib/test-contexts';
 import { validateVoiceContext, voiceIntentConditions } from '../../lib/trigger-conditions';

@@ -13,14 +13,14 @@
 	const lines: Line[] = [
 		{ user: 'moonlit', message: '!rank', platform: 'twitch' },
 		{
-			user: 'StreamKitBot',
+			user: 'CuesparkBot',
 			message: '@moonlit you are Gold III with 4,210 points (#7 this month)',
 			platform: 'twitch',
 			bot: true
 		},
 		{ user: 'Sam Rivers', message: '!quote', platform: 'youtube' },
 		{
-			user: 'StreamKitBot',
+			user: 'CuesparkBot',
 			message: 'Quote #42: "I meant to do that." (2025)',
 			platform: 'youtube',
 			bot: true

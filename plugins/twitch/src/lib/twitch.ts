@@ -1,4 +1,4 @@
-import type { PluginAppApi, PluginStore } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginStore } from '@cuespark/plugin';
 import type { ApiClient } from '@twurple/api';
 import type { TokenInfo } from '@twurple/auth';
 import type { ChatClient } from '@twurple/chat';
@@ -276,8 +276,8 @@ export function createTwitchPluginApi(
 		// TEMPORARY diagnostics.
 		const traceChat = (message: string): void =>
 			(
-				globalThis as { __streamKitTrace?: (scope: string, message: string) => void }
-			).__streamKitTrace?.('twitch', message);
+				globalThis as { __cuesparkTrace?: (scope: string, message: string) => void }
+			).__cuesparkTrace?.('twitch', message);
 		chat.onConnect(() => traceChat('chat connected'));
 		chat.onAuthenticationSuccess(() => traceChat('chat registered'));
 		chat.onJoin((channel, user) => {

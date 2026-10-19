@@ -12,9 +12,9 @@
 	import { watch } from 'runed';
 	import { untrack } from 'svelte';
 
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import {
 		collapsedGroups,

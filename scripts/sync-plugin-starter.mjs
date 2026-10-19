@@ -105,7 +105,7 @@ function clearDirectoryContents(directory) {
 
 const options = parseArgs(process.argv.slice(2));
 
-const stagingDir = mkdtempSync(path.join(tmpdir(), 'stream-kit-plugin-starter-'));
+const stagingDir = mkdtempSync(path.join(tmpdir(), 'cuespark-plugin-starter-'));
 buildStarterTree(stagingDir);
 
 if (options.dryRun) {
@@ -122,7 +122,7 @@ if (!repoExists()) {
 	);
 }
 
-const workDir = mkdtempSync(path.join(tmpdir(), 'stream-kit-plugin-starter-sync-'));
+const workDir = mkdtempSync(path.join(tmpdir(), 'cuespark-plugin-starter-sync-'));
 
 try {
 	run(`git clone --depth 1 https://github.com/${repoSlug}.git "${workDir}"`);

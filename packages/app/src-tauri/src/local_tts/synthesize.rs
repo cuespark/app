@@ -50,7 +50,7 @@ pub fn synthesize_speech(app: &AppHandle, voice_id: &str, text: &str) -> Result<
     let config_path = config_file_path(&dir, voice_id);
 
     let output_path = std::env::temp_dir().join(format!(
-        "stream-kit-tts-{}-{}.wav",
+        "cuespark-tts-{}-{}.wav",
         voice_id.replace('/', "_"),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)

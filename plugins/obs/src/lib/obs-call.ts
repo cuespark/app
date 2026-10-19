@@ -1,4 +1,4 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 import type { OBSWebSocket } from 'obs-websocket-js';
 
 import { getObs } from './plugin-api';

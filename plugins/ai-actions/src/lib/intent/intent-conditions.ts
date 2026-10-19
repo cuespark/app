@@ -1,5 +1,5 @@
 import type { BotChatMessage } from '../plugin-api';
-import type { ConditionDefinition, ConditionGroupNode, FieldValue } from '@stream-kit/plugin';
+import type { ConditionDefinition, ConditionGroupNode, FieldValue } from '@cuespark/plugin';
 
 import { evaluateConditionTree } from '../conditions';
 

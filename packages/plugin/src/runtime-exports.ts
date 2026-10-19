@@ -28,7 +28,7 @@ export {
 	resolveOneOfFieldText,
 	splitCronParts,
 	withActionVariables
-} from '@stream-kit/core';
+} from '@cuespark/core';
 
 export {
 	isRecordsSyncId,

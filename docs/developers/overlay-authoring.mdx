@@ -1,11 +1,11 @@
 ---
 title: Overlay authoring
-description: Manifest schema, settings, events, and action presets for Stream Kit overlays.
+description: Manifest schema, settings, events, and action presets for Cuespark overlays.
 ---
 
 # Overlay authoring
 
-Overlays are local web projects served by Stream Kit. Author overlays by editing the project files and `overlay.manifest.json` in the overlay folder.
+Overlays are local web projects served by Cuespark. Author overlays by editing the project files and `overlay.manifest.json` in the overlay folder.
 
 ## Manifest
 
@@ -13,7 +13,7 @@ Each overlay includes `overlay.manifest.json`. For editor autocomplete, set `$sc
 
 ```json
 {
-	"$schema": "https://stream-kit.app/schemas/overlay-manifest.schema.json",
+	"$schema": "https://cuespark.app/schemas/overlay-manifest.schema.json",
 	"id": "my-alert-overlay",
 	"name": "My Alerts",
 	"framework": "svelte",
@@ -26,7 +26,7 @@ Each overlay includes `overlay.manifest.json`. For editor autocomplete, set `$sc
 }
 ```
 
-Stream Kit also copies `overlay-manifest.schema.json` into new overlay projects for offline use (`./overlay-manifest.schema.json`).
+Cuespark also copies `overlay-manifest.schema.json` into new overlay projects for offline use (`./overlay-manifest.schema.json`).
 
 | Field             | Description                                                                                               |
 | ----------------- | --------------------------------------------------------------------------------------------------------- |
@@ -34,7 +34,7 @@ Stream Kit also copies `overlay-manifest.schema.json` into new overlay projects 
 | `name`            | Display name in the app                                                                                   |
 | `framework`       | Starter template id (`vanilla`, `svelte`, `react`, …)                                                     |
 | `expectedEvents`  | Event names for **Send to Overlay** combobox (app → overlay)                                              |
-| `outgoingEvents`  | Event names this overlay sends to Stream Kit (overlay → app); used for **Message Received** trigger setup |
+| `outgoingEvents`  | Event names this overlay sends to Cuespark (overlay → app); used for **Message Received** trigger setup |
 | `settings`        | Configure page fields (text, switch, select, slider, color, file, sections)                               |
 | `testHandlers`    | Quick test buttons on overlay detail page                                                                 |
 | `requiredPlugins` | Plugin keys required for action presets                                                                   |
@@ -60,7 +60,7 @@ File values use two forms:
 
 Tokens on cloud URLs are refreshed while the app is running.
 
-When a subscription becomes active (or when you open Configure), Stream Kit automatically uploads remaining local OS paths and overlay-relative defaults such as `./alert.webm` from the overlay project into your cloud library and rewrites the setting to a `/api/files/...` ref.
+When a subscription becomes active (or when you open Configure), Cuespark automatically uploads remaining local OS paths and overlay-relative defaults such as `./alert.webm` from the overlay project into your cloud library and rewrites the setting to a `/api/files/...` ref.
 
 ```json
 {
@@ -88,9 +88,9 @@ The overlay runtime connects to `ws://127.0.0.1:PORT/ws?overlayId=...`. Incoming
 { "event": "alert", "payload": { "username": "viewer" } }
 ```
 
-The reserved event `overlay:settings` is only sent from Stream Kit to the overlay.
+The reserved event `overlay:settings` is only sent from Cuespark to the overlay.
 
-## Sending events to Stream Kit
+## Sending events to Cuespark
 
 Use the starter's `connectOverlay()` helper, which returns a `send()` function:
 
@@ -105,7 +105,7 @@ document.getElementById('follow-btn')?.addEventListener('click', () => {
 });
 ```
 
-Stream Kit receives these messages and can run actions via **Overlay → Message Received** (`overlay:overlay:message-received`).
+Cuespark receives these messages and can run actions via **Overlay → Message Received** (`overlay:overlay:message-received`).
 
 Listen for inbound messages manually:
 

@@ -1,11 +1,11 @@
-import type { HandlerFieldInstance, HandlerTriggerContext } from '@stream-kit/core';
-import type { CorePluginApi, PluginAppApi } from '@stream-kit/plugin';
+import type { HandlerFieldInstance, HandlerTriggerContext } from '@cuespark/core';
+import type { CorePluginApi, PluginAppApi } from '@cuespark/plugin';
 
 import {
 	contextToVariables,
 	getFieldValue as getFieldValueCore,
 	interpolateVariables
-} from '@stream-kit/core';
+} from '@cuespark/core';
 
 export const getFieldValue = getFieldValueCore;
 

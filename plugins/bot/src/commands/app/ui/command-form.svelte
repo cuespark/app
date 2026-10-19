@@ -2,8 +2,8 @@
 	import type { Command } from '../lib/command.svelte';
 	import type { CommandSource } from '../lib/stored-command';
 
-	import { getGlobalVariables } from '@stream-kit/plugin/action';
-	import HandlerChainEditor from '@stream-kit/plugin/action-ui/handler-chain-editor.svelte';
+	import { getGlobalVariables } from '@cuespark/plugin/action';
+	import HandlerChainEditor from '@cuespark/plugin/action-ui/handler-chain-editor.svelte';
 	import {
 		InputCheckbox,
 		InputSelect,
@@ -11,7 +11,7 @@
 		InputTextList,
 		InputTextSelect,
 		Label
-	} from '@stream-kit/ui/input';
+	} from '@cuespark/ui/input';
 
 	import { getCommandBaseVariables } from '../lib/command-context-variables';
 	import { getCommandsService } from '../lib/get-commands';

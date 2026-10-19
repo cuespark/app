@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { QueueEditForm } from './queue-edit.svelte';
 
-	import { InputSwitch, InputText } from '@stream-kit/ui/input';
+	import { InputSwitch, InputText } from '@cuespark/ui/input';
 
 	import { useI18n } from '#lib/i18n.js';
 

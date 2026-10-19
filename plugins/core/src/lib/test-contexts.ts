@@ -1,5 +1,5 @@
 import type { AppLifecycleContext, AppLifecycleEvent, ProcessEventContext } from '../contexts';
-import type { ActionQueueEvent, ActionQueueEventContext, HotkeyEventContext } from '@stream-kit/plugin';
+import type { ActionQueueEvent, ActionQueueEventContext, HotkeyEventContext } from '@cuespark/plugin';
 import type { ScheduleEventContext, WebhookEventContext } from '../contexts';
 
 export function createTestAppLifecycleContext(

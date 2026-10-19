@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
 
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
 
 	import { plans } from '#lib/marketing/content.js';
 	import { docsUrl, DOWNLOAD_URL } from '#lib/marketing/links.js';

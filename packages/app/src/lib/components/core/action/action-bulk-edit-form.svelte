@@ -3,7 +3,7 @@
 
 	import { getActionGroups } from '#db/repositories/actions.js';
 
-	import { InputCheckbox, InputSelect, InputTextSelect } from '@stream-kit/ui/input';
+	import { InputCheckbox, InputSelect, InputTextSelect } from '@cuespark/ui/input';
 
 	import { ACTION_BULK_EDIT_NO_QUEUE } from './action-bulk-edit.svelte';
 	import { getApp } from '#lib/core/registry.js';

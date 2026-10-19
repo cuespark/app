@@ -1,4 +1,4 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import type { BotSettings } from '../settings/bot-settings';
 import type { TimerPlatform, TimerRecord, TimerTriggerContext } from '../timers/app/lib/stored-timer';

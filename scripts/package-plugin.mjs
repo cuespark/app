@@ -68,17 +68,17 @@ function resolvePluginKey(explicitKeys) {
 
 function getFilterName(key) {
 	const filters = {
-		bot: '@stream-kit/plugin-bot',
-		core: '@stream-kit/plugin-handlers',
-		discord: '@stream-kit/plugin-discord',
-		obs: '@stream-kit/plugin-obs',
-		rankings: '@stream-kit/plugin-rankings',
-		tts: '@stream-kit/plugin-tts',
-		twitch: '@stream-kit/plugin-twitch',
-		websocket: '@stream-kit/plugin-websocket',
-		youtube: '@stream-kit/plugin-youtube',
-		'ai-actions': '@stream-kit/plugin-ai-actions',
-		voice: '@stream-kit/plugin-voice'
+		bot: '@cuespark/plugin-bot',
+		core: '@cuespark/plugin-handlers',
+		discord: '@cuespark/plugin-discord',
+		obs: '@cuespark/plugin-obs',
+		rankings: '@cuespark/plugin-rankings',
+		tts: '@cuespark/plugin-tts',
+		twitch: '@cuespark/plugin-twitch',
+		websocket: '@cuespark/plugin-websocket',
+		youtube: '@cuespark/plugin-youtube',
+		'ai-actions': '@cuespark/plugin-ai-actions',
+		voice: '@cuespark/plugin-voice'
 	};
 
 	return filters[key];

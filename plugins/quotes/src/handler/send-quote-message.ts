@@ -1,5 +1,5 @@
-import { withActionVariables } from '@stream-kit/core';
-import type { HandlerDefinitionProps, PluginAppApi } from '@stream-kit/plugin';
+import { withActionVariables } from '@cuespark/core';
+import type { HandlerDefinitionProps, PluginAppApi } from '@cuespark/plugin';
 
 import type { QuotesService } from '../app/lib/quotes.svelte';
 import {

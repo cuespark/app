@@ -12,10 +12,10 @@
 	import Icon from '@iconify/svelte';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
-	import { Heading } from '@stream-kit/ui/heading';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
+	import { Heading } from '@cuespark/ui/heading';
 	import {
 		InputCheckbox,
 		InputColor,
@@ -26,7 +26,7 @@
 		InputSwitch,
 		InputText,
 		InputTextSelect
-	} from '@stream-kit/ui/input';
+	} from '@cuespark/ui/input';
 
 	import {
 		hasCloudFileAccess,

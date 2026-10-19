@@ -35,16 +35,16 @@ function ensurePluginHostStyles(): void {
 	const href = getPluginHostUrl('app.css');
 	const link = document.createElement('link');
 	link.rel = 'stylesheet';
-	link.id = 'stream-kit-plugin-host-styles';
+	link.id = 'cuespark-plugin-host-styles';
 	link.href = href;
 	document.head.append(link);
 }
 
 function createPluginHostImportMap(): Record<string, string> {
 	const imports: Record<string, string> = {
-		'@stream-kit/plugin': getPluginHostUrl('plugin.js'),
-		'@stream-kit/plugin/action': getPluginHostUrl('action.js'),
-		'@stream-kit/core': getPluginHostUrl('core.js'),
+		'@cuespark/plugin': getPluginHostUrl('plugin.js'),
+		'@cuespark/plugin/action': getPluginHostUrl('action.js'),
+		'@cuespark/core': getPluginHostUrl('core.js'),
 		'@iconify/svelte': getPluginHostUrl('@iconify/svelte.js'),
 		svelte: getPluginHostUrl('svelte.js'),
 		runed: getPluginHostUrl('runed.js')
@@ -55,7 +55,7 @@ function createPluginHostImportMap(): Record<string, string> {
 	}
 
 	for (const subpath of PLUGIN_HOST_UI_SUBPATHS) {
-		imports[`@stream-kit/ui/${subpath}`] = getPluginHostUrl(`@stream-kit/ui/${subpath}.js`);
+		imports[`@cuespark/ui/${subpath}`] = getPluginHostUrl(`@cuespark/ui/${subpath}.js`);
 	}
 
 	return imports;
@@ -70,7 +70,7 @@ async function ensurePluginImportMap(): Promise<void> {
 
 	const script = document.createElement('script');
 	script.type = 'importmap';
-	script.id = 'stream-kit-plugin-import-map';
+	script.id = 'cuespark-plugin-import-map';
 	script.textContent = JSON.stringify({
 		imports: createPluginHostImportMap()
 	});
@@ -104,7 +104,7 @@ export async function loadInstalledPluginModule(
 	const entryPath = resolveEntryPath(manifest);
 	const url = new URL(convertFileSrc(entryPath));
 	url.searchParams.set(
-		'streamKitPluginLoad',
+		'cuesparkPluginLoad',
 		`${manifest.key}-${manifest.version}-${Date.now()}`
 	);
 	const module = await import(/* @vite-ignore */ url.href);

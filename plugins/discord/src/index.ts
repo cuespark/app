@@ -1,5 +1,5 @@
 import type { DiscordPluginApi, DiscordPluginController } from './lib/discord';
-import type { Plugin } from '@stream-kit/plugin';
+import type { Plugin } from '@cuespark/plugin';
 
 import { configureFieldValueResolver } from './get-field-value';
 import { createSendMessageHandler } from './handler/message/send-message';

@@ -10,10 +10,10 @@ const fontsHref =
 export const metadata: Metadata = {
   metadataBase: new URL(siteLinks.docs),
   title: {
-    default: 'Stream Kit Docs',
-    template: '%s · Stream Kit Docs',
+    default: 'Cuespark Docs',
+    template: '%s · Cuespark Docs',
   },
-  description: 'Guides and reference for Stream Kit, the stream automation app for Twitch, YouTube, OBS and more.',
+  description: 'Guides and reference for Cuespark, the stream automation app for Twitch, YouTube, OBS and more.',
 };
 
 export default function Layout({ children }: LayoutProps<'/'>) {

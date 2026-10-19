@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Button } from '@stream-kit/ui/button';
-	import { InputText } from '@stream-kit/ui/input';
+	import { Button } from '@cuespark/ui/button';
+	import { InputText } from '@cuespark/ui/input';
 
 	type Props = {
 		name: string;

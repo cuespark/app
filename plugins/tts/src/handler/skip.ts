@@ -1,4 +1,4 @@
-import type { HandlerDefinitionProps } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps } from '@cuespark/plugin';
 
 import { elevenlabs } from '../lib/elevenlabs';
 import { local } from '../lib/local';

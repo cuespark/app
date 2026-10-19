@@ -6,14 +6,14 @@
 	import Icon from '@iconify/svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 
-	import { Button } from '@stream-kit/ui/button';
-	import { COPIED_ICON, COPY_ICON } from '@stream-kit/ui/copy-button';
-	import { ToggleGroup, type ToggleGroupItem } from '@stream-kit/ui/toggle-group';
-	import { InputSwitch, InputText } from '@stream-kit/ui/input';
-	import { ScrollArea } from '@stream-kit/ui/scroll-area';
-	import { tooltip } from '@stream-kit/ui/attachments';
+	import { Button } from '@cuespark/ui/button';
+	import { COPIED_ICON, COPY_ICON } from '@cuespark/ui/copy-button';
+	import { ToggleGroup, type ToggleGroupItem } from '@cuespark/ui/toggle-group';
+	import { InputSwitch, InputText } from '@cuespark/ui/input';
+	import { ScrollArea } from '@cuespark/ui/scroll-area';
+	import { tooltip } from '@cuespark/ui/attachments';
 
-	import { cn } from '@stream-kit/plugin/utils';
+	import { cn } from '@cuespark/plugin/utils';
 
 	import { getConnectionsService } from '../lib/get-connections';
 

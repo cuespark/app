@@ -7,8 +7,8 @@ import { platform } from 'node:os';
 import { ensurePocketBase } from './setup-pocketbase.mjs';
 
 const DEFAULT_POCKETBASE_URL = 'http://127.0.0.1:8090';
-const ADMIN_EMAIL = process.env.POCKETBASE_ADMIN_EMAIL ?? 'admin@stream-kit.local';
-const ADMIN_PASSWORD = process.env.POCKETBASE_ADMIN_PASSWORD ?? 'stream-kit-dev';
+const ADMIN_EMAIL = process.env.POCKETBASE_ADMIN_EMAIL ?? 'admin@cuespark.local';
+const ADMIN_PASSWORD = process.env.POCKETBASE_ADMIN_PASSWORD ?? 'cuespark-dev';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pbDir = join(__dirname, '..', 'pb');
 const dataDir = join(pbDir, 'pb_data');

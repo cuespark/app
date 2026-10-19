@@ -1,17 +1,17 @@
 ---
 title: "Plugin getting started"
-description: "This guide walks you through creating your first Stream Kit plugin from the template through local development and distribution."
+description: "This guide walks you through creating your first Cuespark plugin from the template through local development and distribution."
 ---
 
 # Plugin getting started
 
-This guide walks you through creating your first Stream Kit plugin from the template through local development and distribution.
+This guide walks you through creating your first Cuespark plugin from the template through local development and distribution.
 
 For the full API reference, see [Plugin authoring API](/docs/developers/plugin-api). For installing plugins as a user, see [Installing plugins](/docs/developers/installing-plugins).
 
 ## What you build
 
-A Stream Kit plugin is:
+A Cuespark plugin is:
 
 1. A `manifest.json` with a stable `key`
 2. A single ESM entry file (`dist/index.js`) that default-exports a `Plugin` function
@@ -22,7 +22,7 @@ At runtime the app loads your bundle and calls your plugin with a `PluginAppApi`
 ```mermaid
 flowchart LR
   author[Plugin author code] --> dist[index.js bundle]
-  dist --> host[Stream Kit plugin host]
+  dist --> host[Cuespark plugin host]
   host --> appApi[PluginAppApi]
   appApi --> fs[app.fs]
   appApi --> store[PluginStore]
@@ -31,10 +31,10 @@ flowchart LR
 
 ## Step 1 — Use the template
 
-Create a new repository from the [plugin-starter](https://github.com/stream-kit-app/plugin-starter/generate) GitHub template, or clone it manually:
+Create a new repository from the [plugin-starter](https://github.com/cuespark/plugin-starter/generate) GitHub template, or clone it manually:
 
 ```bash
-gh repo create my-stream-kit-plugin --template stream-kit-app/plugin-starter --public
+gh repo create my-cuespark-plugin --template cuespark/plugin-starter --public
 ```
 
 Install dependencies:
@@ -43,22 +43,22 @@ Install dependencies:
 pnpm install
 ```
 
-Start from [`src/minimal.ts`](https://github.com/stream-kit-app/plugin-starter/blob/main/src/minimal.ts) for a short example, or use [`src/index.ts`](https://github.com/stream-kit-app/plugin-starter/blob/main/src/index.ts) when you need the full declarative page block showcase.
+Start from [`src/minimal.ts`](https://github.com/cuespark/plugin-starter/blob/main/src/minimal.ts) for a short example, or use [`src/index.ts`](https://github.com/cuespark/plugin-starter/blob/main/src/index.ts) when you need the full declarative page block showcase.
 
 Add the SDK packages as dev dependencies (included in the template):
 
 ```bash
-pnpm add -D @stream-kit/plugin
-pnpm add @stream-kit/core
+pnpm add -D @cuespark/plugin
+pnpm add @cuespark/core
 ```
 
 For custom Svelte views or dashboard widgets (built-in-style plugins only), also add:
 
 ```bash
-pnpm add -D @stream-kit/ui
+pnpm add -D @cuespark/ui
 ```
 
-Zip plugins that use declarative page blocks only do not need `@stream-kit/ui`.
+Zip plugins that use declarative page blocks only do not need `@cuespark/ui`.
 
 Update `manifest.json`:
 
@@ -77,7 +77,7 @@ Rules for `key`:
 - Used for install paths, settings files, and handler/trigger IDs
 - Do not change it after release without a migration plan
 
-Declare plugins you depend on in `manifest.json` too. The manifest is the only place Stream Kit reads them from:
+Declare plugins you depend on in `manifest.json` too. The manifest is the only place Cuespark reads them from:
 
 ```json
 {
@@ -89,12 +89,12 @@ Declare plugins you depend on in `manifest.json` too. The manifest is the only p
 - `dependencies` — your plugin only starts when these plugins are installed and enabled.
 - `optionalDependencies` — plugins you use when they're available (via `app.plugins.tryGet`). They don't block startup.
 
-Stream Kit loads and starts plugins after both kinds of dependencies.
+Cuespark loads and starts plugins after both kinds of dependencies.
 
 ## Step 2 — Write the plugin entry
 
 ```ts
-import type { Plugin } from '@stream-kit/plugin';
+import type { Plugin } from '@cuespark/plugin';
 
 import { createGreetHandler } from './handler/greet';
 
@@ -139,11 +139,11 @@ Plugins bundle to one ESM file. **Do not bundle** modules the app provides at ru
 
 ```ts
 external: [
-	'@stream-kit/plugin',
-	'@stream-kit/plugin/action',
-	'@stream-kit/core',
+	'@cuespark/plugin',
+	'@cuespark/plugin/action',
+	'@cuespark/core',
 	'svelte',
-	'@stream-kit/ui',
+	'@cuespark/ui',
 	'bits-ui',
 	'runed',
 	'@iconify/svelte'
@@ -159,9 +159,9 @@ dist/
 └── index.js
 ```
 
-## Step 4 — Run locally in Stream Kit
+## Step 4 — Run locally in Cuespark
 
-1. Start Stream Kit (desktop app)
+1. Start Cuespark (desktop app)
 2. Build your plugin in watch mode: `pnpm dev`
 3. Link the plugin:
    - Open **Plugins**, enable **Developer mode** in Settings
@@ -194,26 +194,26 @@ Users install the zip from the **Plugins** page. See [Installing plugins](/docs/
 
 | Need | Import from | Example |
 |------|-------------|---------|
-| Types (`Plugin`, `PluginAppApi`, handlers, triggers) | `@stream-kit/plugin` | `import type { Plugin } from '@stream-kit/plugin'` |
-| Runtime helpers | `@stream-kit/core` | `import { getFieldValue } from '@stream-kit/core'` |
-| `BaseDirectory`, `SeekMode` | `@stream-kit/plugin` | `import { BaseDirectory } from '@stream-kit/plugin'` |
-| Svelte UI (custom views/widgets only) | `@stream-kit/ui` | `import { Button } from '@stream-kit/ui/button'` |
+| Types (`Plugin`, `PluginAppApi`, handlers, triggers) | `@cuespark/plugin` | `import type { Plugin } from '@cuespark/plugin'` |
+| Runtime helpers | `@cuespark/core` | `import { getFieldValue } from '@cuespark/core'` |
+| `BaseDirectory`, `SeekMode` | `@cuespark/plugin` | `import { BaseDirectory } from '@cuespark/plugin'` |
+| Svelte UI (custom views/widgets only) | `@cuespark/ui` | `import { Button } from '@cuespark/ui/button'` |
 | Platform APIs | `app` parameter | `app.fs.readTextFile(...)`, `app.toast.create(...)` |
 
 **Never** import `@tauri-apps/*` in plugin code. The app owns all platform logic.
 
-`@stream-kit/plugin` types come from the published `dist/index.d.ts`. At runtime the app resolves `@stream-kit/plugin` to `/plugin-host/plugin.js` through the import map.
+`@cuespark/plugin` types come from the published `dist/index.d.ts`. At runtime the app resolves `@cuespark/plugin` to `/plugin-host/plugin.js` through the import map.
 
 ## IDE hover and autocomplete
 
-API documentation is embedded as JSDoc in `@stream-kit/plugin` and `@stream-kit/core`. Use `import type` for types and hover on `app.` methods, `getFieldValue`, `BaseDirectory.AppData`, and handler field definitions to see descriptions and examples in your editor.
+API documentation is embedded as JSDoc in `@cuespark/plugin` and `@cuespark/core`. Use `import type` for types and hover on `app.` methods, `getFieldValue`, `BaseDirectory.AppData`, and handler field definitions to see descriptions and examples in your editor.
 
 ## Filesystem (`app.fs`)
 
 Use `app.fs` for reading and writing files. Paths are usually **relative** to a `BaseDirectory`:
 
 ```ts
-import { BaseDirectory } from '@stream-kit/plugin';
+import { BaseDirectory } from '@cuespark/plugin';
 
 await app.fs.mkdir('logs', { baseDir: BaseDirectory.AppData, recursive: true });
 
@@ -270,6 +270,6 @@ Zip plugins should use declarative page blocks (`text`, `form`, `button`, `card`
 
 - [Plugin authoring API](/docs/developers/plugin-api) — full contract, lifecycle hooks, widgets, i18n
 - [Installing plugins](/docs/developers/installing-plugins) — zip install from the Plugins page
-- [@stream-kit/plugin on npm](https://www.npmjs.com/package/@stream-kit/plugin) — types and API contract
-- [@stream-kit/ui on npm](https://www.npmjs.com/package/@stream-kit/ui) — Svelte UI primitives for custom views (optional)
-- [Plugin starter template](https://github.com/stream-kit-app/plugin-starter) — GitHub template repository
+- [@cuespark/plugin on npm](https://www.npmjs.com/package/@cuespark/plugin) — types and API contract
+- [@cuespark/ui on npm](https://www.npmjs.com/package/@cuespark/ui) — Svelte UI primitives for custom views (optional)
+- [Plugin starter template](https://github.com/cuespark/plugin-starter) — GitHub template repository

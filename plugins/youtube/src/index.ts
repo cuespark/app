@@ -1,5 +1,5 @@
 import type { YouTubePluginApi, YouTubePluginController } from './lib/youtube';
-import type { Plugin } from '@stream-kit/plugin';
+import type { Plugin } from '@cuespark/plugin';
 
 import { createDeleteMessageHandler } from './handler/chat/delete-message';
 import { createSendMessageHandler } from './handler/chat/send-message';

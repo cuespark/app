@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Webhook } from './webhook.svelte';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { InputSelect, InputText } from '@stream-kit/ui/input';
+	import { Alert } from '@cuespark/ui/alert';
+	import { InputSelect, InputText } from '@cuespark/ui/input';
 
 	import { normalizeWebhookPath } from '../../lib/webhooks/types';
 	import { webhooks } from '../../lib/webhooks/webhooks.svelte';

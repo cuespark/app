@@ -11,7 +11,7 @@ alwaysApply: true
 
 | Need | Use |
 | --- | --- |
-| Filesystem | `app.fs` + `BaseDirectory` from `@stream-kit/plugin` |
+| Filesystem | `app.fs` + `BaseDirectory` from `@cuespark/plugin` |
 | Processes | `app.process` |
 | OAuth | `app.oauth` |
 | Hotkeys | `app.hotkeys` |

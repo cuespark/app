@@ -1,4 +1,4 @@
-# Stream Kit — Roadmap / TODO
+# Cuespark — Roadmap / TODO
 
 > Versie 0.1.0 — laatst bijgewerkt: 19 oktober 2026 (AI-fundament + [AI-roadmap](AI-ROADMAP.md))
 > Doel: volwaardig alternatief voor StreamElements én Streamer.bot
@@ -21,7 +21,7 @@ Legenda: `[x]` klaar · `[~]` deels klaar · `[ ]` nog open
 - [x] Overlays — lokale browser-source server + ready-made widget templates
 - [~] Cloud-hosted overlays — auto-publish + site host + WS-bridge; site op Cloudflare Workers met Durable Object rooms (`OverlayRoom`); `/app` dashboard / public cloud media later
 - [x] Marketing site op Cloudflare Workers — `@sveltejs/adapter-cloudflare`, `wrangler.jsonc`, CI deploy (`deploy-site.yml`); PocketBase blijft Docker + tunnel
-- [x] Marketing site blueprint UI — Cloudflare-achtige rails/rules/crosshairs via `@stream-kit/ui/blueprint`; homepage + `/plugins` herontwerp; design foundation voor toekomstig `/app` dashboard
+- [x] Marketing site blueprint UI — Cloudflare-achtige rails/rules/crosshairs via `@cuespark/ui/blueprint`; homepage + `/plugins` herontwerp; design foundation voor toekomstig `/app` dashboard
 - [x] Desktop app blueprint alignment — shell chrome (sidebar rail, page header, toolbar), shared UI surfaces/controls, app cards → `Panel tone="solid"`; plugin-local cards later
 - [x] Rankings plugin (punten, tiers, watch-time, leaderboard, overlay)
 - [x] Quotes plugin (opgeslagen quotes, UI, seeded chat commands)
@@ -34,7 +34,7 @@ Legenda: `[x]` klaar · `[~]` deels klaar · `[ ]` nog open
 - [x] Dashboard (`/`) — stat cards, verbindingen, pluginstatus, running-actions widget
 - [x] i18n (NL + EN)
 - [x] Inbound WebSocket API server (remote control; plugin-extensible via `app.api`)
-- [x] Stream Kit account (PocketBase login/register/profile, password reset, email verificatie-UI, account delete + `app.auth` voor plugins)
+- [x] Cuespark account (PocketBase login/register/profile, password reset, email verificatie-UI, account delete + `app.auth` voor plugins)
 - [x] Cloud user files (`user_files` + `app.userFiles`, plan quota, profile file manager, protected files + token URLs, handler + overlay-settings Upload/Cloud; auto-migrate actions/overlay file fields; **opt-in offline AppData-cache** + `resolveLocalPath` / lokale paden bij playback)
 - [x] Cloud sync actions/queues (`user_actions` / `user_action_queues` + `app.configSync`, revision LWW, offline retry/backoff, 30-dagen cancel grace, profile status)
 - [x] Account & cloud hardening — FASE 1–5 + multi-PC sync: plugin records (`app.records` / `user_plugin_records`), overlay project sync (`user_overlay_projects`), dashboard widgets, installed-plugin catalog restore, settings account/device/secret split; platform credentials blijven per PC
@@ -76,7 +76,7 @@ Legenda: `[x]` klaar · `[~]` deels klaar · `[ ]` nog open
 ### Hardware & systeem
 
 - [x] Globale hotkeys (app-breed, niet alleen OBS)
-- [x] Stream Deck integratie — Stream Kit-plugin + Elgato companion (`integrations/stream-deck`); Marketplace-distributie nog open
+- [x] Stream Deck integratie — Cuespark-plugin + Elgato companion (`integrations/stream-deck`); Marketplace-distributie nog open
 - [ ] MIDI triggers/handlers
 - [ ] Voice control (optioneel)
 
@@ -120,7 +120,7 @@ Legenda: `[x]` klaar · `[~]` deels klaar · `[ ]` nog open
 
 ## P3 — Ecosysteem & power features
 
-- [~] Community plugin marketplace — site `/plugins` marketplace UI (sidebar filters, detail Overview/Reviews, ratings schema); desktop Stream Kit account auth klaar (`app.auth`); site cookie-auth + echte community uploads nog open
+- [~] Community plugin marketplace — site `/plugins` marketplace UI (sidebar filters, detail Overview/Reviews, ratings schema); desktop Cuespark account auth klaar (`app.auth`); site cookie-auth + echte community uploads nog open
 - [ ] Action templates & delen
 - [~] Remote control / companion app — inbound WebSocket API server (actions/commands/vars/collections/queues/overlays + plugin `app.api`); dedicated companion app nog open
 - [ ] Speaker.bot / Meld Studio integratie

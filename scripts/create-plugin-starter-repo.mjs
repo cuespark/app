@@ -7,7 +7,7 @@ import { GITHUB_ORG } from './plugin-distribution-config.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoName = 'plugin-starter';
 const repoSlug = `${GITHUB_ORG}/${repoName}`;
-const description = 'Starter template for Stream Kit plugins';
+const description = 'Starter template for Cuespark plugins';
 const dryRun = process.argv.includes('--dry-run');
 
 function run(command) {

@@ -1,8 +1,8 @@
-import type { HandlerDefinitionProps } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps } from '@cuespark/plugin';
 
 import type { VariableScope } from '../../lib/plugin-api';
 
-import { interpolateVariables } from '@stream-kit/core';
+import { interpolateVariables } from '@cuespark/core';
 
 
 

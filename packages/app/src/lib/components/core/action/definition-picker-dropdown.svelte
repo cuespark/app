@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Button } from '@stream-kit/ui/button';
-	import * as Dropdown from '@stream-kit/ui/dropdown';
+	import { Button } from '@cuespark/ui/button';
+	import * as Dropdown from '@cuespark/ui/dropdown';
 
 	import { tooltip } from '#lib/attachments/index.js';
 

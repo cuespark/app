@@ -59,7 +59,7 @@ function pathnameFallback(pathname: string): ResolvedPageTitle {
 	const segment = pathname.split('/').filter(Boolean).at(-1);
 
 	return {
-		title: segment ? segment.replace(/-/g, ' ') : translate('Stream Kit'),
+		title: segment ? segment.replace(/-/g, ' ') : translate('Cuespark'),
 		segments: []
 	};
 }

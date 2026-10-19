@@ -5,7 +5,7 @@ description: "Ops notes for the shared PocketBase backend used by the site and t
 
 # PocketBase (site + app)
 
-Ops notes for the shared PocketBase backend used by `@stream-kit/site` and the desktop app account/cloud features. Schema/layout details also live in `.cursor/rules/pocketbase.mdc` and [Site](./site.mdx).
+Ops notes for the shared PocketBase backend used by `@cuespark/site` and the desktop app account/cloud features. Schema/layout details also live in `.cursor/rules/pocketbase.mdc` and [Site](./site.mdx).
 
 ## Superuser (Docker)
 
@@ -18,7 +18,7 @@ The desktop app talks to PocketBase using `PUBLIC_POCKETBASE_URL` from `$app/env
 Root `pnpm dev` bootstraps this automatically:
 
 1. Creates `packages/app/.env` and `site/.env` from their `.env.example` files when missing
-2. Starts PocketBase on `http://127.0.0.1:8090` (localhost only) with a local superuser (`admin@stream-kit.local` / `stream-kit-dev` by default — override with `POCKETBASE_ADMIN_EMAIL` / `POCKETBASE_ADMIN_PASSWORD`)
+2. Starts PocketBase on `http://127.0.0.1:8090` (localhost only) with a local superuser (`admin@cuespark.local` / `cuespark-dev` by default — override with `POCKETBASE_ADMIN_EMAIL` / `POCKETBASE_ADMIN_PASSWORD`)
 3. Seeds a `pro` plan if missing and grants active memberships to users without an entitled plan (`SK_DEV_SEED=plan` for plan only, `SK_DEV_SEED=0` to skip)
 
 Dev seed and the PocketBase task refuse non-localhost `PUBLIC_POCKETBASE_URL` values so a remote/production instance cannot be seeded by accident.
@@ -30,7 +30,7 @@ PUBLIC_POCKETBASE_URL=http://127.0.0.1:8090
 PUBLIC_SITE_URL=http://localhost:5173
 ```
 
-Release / `tauri build` uses committed `packages/app/.env.production` (`https://api.stream-kit.app` and `https://stream-kit.app`), which overrides localhost values from `.env`. The Vite production build fails if those URLs are wrong.
+Release / `tauri build` uses committed `packages/app/.env.production` (`https://api.cuespark.app` and `https://cuespark.app`), which overrides localhost values from `.env`. The Vite production build fails if those URLs are wrong.
 
 ## Auth rate limits
 

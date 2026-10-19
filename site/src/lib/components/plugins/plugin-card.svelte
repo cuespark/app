@@ -3,8 +3,8 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
 
 	import { PLUGIN_CATEGORY_LABELS } from '#lib/plugins/marketplace.js';
 
@@ -17,7 +17,7 @@
 			description?: string;
 			icon: string;
 			version: string;
-			streamKitVersion?: string;
+			cuesparkVersion?: string;
 			downloadUrl?: string;
 			category?: PluginCategory | null;
 			averageRating?: number;
@@ -70,9 +70,9 @@
 		</div>
 	</a>
 
-	{#if plugin.streamKitVersion}
+	{#if plugin.cuesparkVersion}
 		<div class="border-t border-rule px-4 py-2.5 text-xs text-muted-foreground">
-			Requires Stream Kit {plugin.streamKitVersion}
+			Requires Cuespark {plugin.cuesparkVersion}
 		</div>
 	{/if}
 

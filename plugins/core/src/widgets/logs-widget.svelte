@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { CorePluginApi } from '../lib/plugin-api';
-	import type { PluginWidgetProps } from '@stream-kit/plugin';
+	import type { PluginWidgetProps } from '@cuespark/plugin';
 
-	import { WidgetStat } from '@stream-kit/ui/widget';
+	import { WidgetStat } from '@cuespark/ui/widget';
 
 	let { app }: PluginWidgetProps = $props();
 

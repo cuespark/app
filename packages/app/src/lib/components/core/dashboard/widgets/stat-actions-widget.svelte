@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PluginWidgetProps } from '#lib/core/plugins/types.js';
 
-	import { WidgetStat } from '@stream-kit/ui/widget';
+	import { WidgetStat } from '@cuespark/ui/widget';
 
 	import { getApp } from '#lib/core/registry.js';
 

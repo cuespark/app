@@ -1,9 +1,9 @@
 ---
-'@stream-kit/app': minor
-'@stream-kit/plugin': minor
-'@stream-kit/plugin-handlers': minor
-'@stream-kit/script-api': minor
-'@stream-kit/ui': minor
+'@cuespark/app': minor
+'@cuespark/plugin': minor
+'@cuespark/plugin-handlers': minor
+'@cuespark/script-api': minor
+'@cuespark/ui': minor
 ---
 
 Add HTTP requests and webhooks to actions. The new **HTTP request** handler calls any URL with a method, headers and body, and exposes `httpStatus`, `httpOk`, `httpBody` and `httpHeaders` to later handlers.
@@ -12,4 +12,4 @@ Webhooks are managed on a new **Core → Webhooks** page. Each one has a name, a
 
 Plugins get `app.http.request()`, which runs from the app backend so it isn't blocked by CORS. They also get `app.api.registerWebhook(path, listener, { secret })` and `app.api.getWebhookUrl(path)`.
 
-`InputText` from `@stream-kit/ui/input` takes an `actions` prop: extra icon buttons joined to the right of the field, after the copy and show-password buttons. Those buttons now form one group with a single rounded end instead of separate rounded segments.
+`InputText` from `@cuespark/ui/input` takes an `actions` prop: extra icon buttons joined to the right of the field, after the copy and show-password buttons. Those buttons now form one group with a single rounded end instead of separate rounded segments.

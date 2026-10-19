@@ -5,9 +5,9 @@
 	import Icon from '@iconify/svelte';
 	import { onDestroy } from 'svelte';
 
-	import { Button } from '@stream-kit/ui/button';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { Label, resolveSelectItems } from '@stream-kit/ui/input';
+	import { Button } from '@cuespark/ui/button';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { Label, resolveSelectItems } from '@cuespark/ui/input';
 
 	import { SelectValuesPicker } from './select-values-picker.svelte';
 	import SelectValuesPickerForm from './select-values-picker-form.svelte';

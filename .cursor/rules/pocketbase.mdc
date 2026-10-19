@@ -6,12 +6,12 @@ alwaysApply: false
 
 # PocketBase
 
-PocketBase is the shared backend for the public site catalog and Stream Kit account auth.
+PocketBase is the shared backend for the public site catalog and Cuespark account auth.
 
 | Consumer | Allowed use |
 | --- | --- |
-| `@stream-kit/site` | Server-side services for catalog, reviews, file URLs |
-| `@stream-kit/app` (`packages/app/src/lib/core/auth`, `user-files`, `config-sync`) | Public JS client for `users` auth, `user_files`, and config sync collections |
+| `@cuespark/site` | Server-side services for catalog, reviews, file URLs |
+| `@cuespark/app` (`packages/app/src/lib/core/auth`, `user-files`, `config-sync`) | Public JS client for `users` auth, `user_files`, and config sync collections |
 | Plugins | Via `app.auth` only — never import `pocketbase` directly |
 
 Do **not** put catalog CRUD, admin/superuser clients, or migrations in `packages/app` or plugins.
@@ -25,7 +25,7 @@ Do **not** put catalog CRUD, admin/superuser clients, or migrations in `packages
 | `site/pb/pb_data/` | Local DB + uploads (gitignored) |
 | `site/pb/pocketbase(.exe)` | Downloaded binary (gitignored) |
 | `site/pb/PB_VERSION` | PocketBase binary version (shared by local setup + Docker) |
-| `site/pb/package.json` | `@stream-kit/pocketbase` — changeset-versioned image package |
+| `site/pb/package.json` | `@cuespark/pocketbase` — changeset-versioned image package |
 | `site/pb/Dockerfile` | Production image (binary + hooks + migrations) |
 | `site/pb/docker-compose.yml` | Dockhand / Compose example with `pb_data` volume |
 | `site/scripts/setup-pocketbase.mjs` | Downloads binary from `PB_VERSION` |
@@ -33,7 +33,7 @@ Do **not** put catalog CRUD, admin/superuser clients, or migrations in `packages
 | `site/scripts/seed-plugins.mjs` | Seeds plugins + uploads release zips to `files` |
 | `packages/app/src/lib/core/auth/` | Desktop app auth service (`PUBLIC_POCKETBASE_URL`) |
 
-Dev: root `pnpm dev` (or `pnpm dev:site`) starts PocketBase via `@stream-kit/pocketbase#dev` plus the site. Admin UI: `http://127.0.0.1:8090/_/`. Bootstrap creates `packages/app/.env` / `site/.env` and seeds a local `pro` plan when missing (see `site/scripts/run-pocketbase.mjs`). Seed refuses non-localhost URLs; use `SK_DEV_SEED=0` / `plan` / `full`. If port 8090 is already taken, the task exits so Turbo owns a single process.
+Dev: root `pnpm dev` (or `pnpm dev:site`) starts PocketBase via `@cuespark/pocketbase#dev` plus the site. Admin UI: `http://127.0.0.1:8090/_/`. Bootstrap creates `packages/app/.env` / `site/.env` and seeds a local `pro` plan when missing (see `site/scripts/run-pocketbase.mjs`). Seed refuses non-localhost URLs; use `SK_DEV_SEED=0` / `plan` / `full`. If port 8090 is already taken, the task exits so Turbo owns a single process.
 
 App local env: set `PUBLIC_POCKETBASE_URL=http://127.0.0.1:8090` in `packages/app/.env` (see `.env.example`; created automatically by `pnpm bootstrap`).
 
@@ -42,7 +42,7 @@ App local env: set `PUBLIC_POCKETBASE_URL=http://127.0.0.1:8090` in `packages/ap
 - **Always** add a migration in `site/pb/pb_migrations/` — do not hand-edit `pb_data`.
 - Start migrations with `/// <reference path="../pb_data/types.d.ts" />`.
 - Use the `migrate(up, down)` pattern; keep collection IDs stable when editing existing migrations.
-- Field names: **camelCase** (`streamKitVersion`, `isLatest`, `publishedAt`, `mimeType`).
+- Field names: **camelCase** (`cuesparkVersion`, `isLatest`, `publishedAt`, `mimeType`).
 - Document collection/field changes in `contributing/pocketbase.mdx`.
 
 ### Collections
@@ -50,7 +50,7 @@ App local env: set `PUBLIC_POCKETBASE_URL=http://127.0.0.1:8090` in `packages/ap
 - **`users`** — default PocketBase auth collection (`avatar`, `name`, `email`, `password`, …). Shared by the desktop app and site marketplace.
 - **`plugins`** — stable identity: `key` (unique), `name` (unique), `description`, `icon`, `author` → `_pb_users_auth_`, marketplace fields: `content` (markdown README), `category` (select), `tags` (multi-select), `averageRating`, `ratingCount`.
 - **`files`** — release zips: `file` (upload), `mimeType`, `size`, `sha256`, `originalName` (metadata filled by `files.pb.js` hook).
-- **`plugin_versions`** — releases linked to `plugins` (cascade delete): `version`, `streamKitVersion`, `entry`, `file` → `files`, `changelog`, `isLatest`, `publishedAt`. Unique on `(plugin, version)`.
+- **`plugin_versions`** — releases linked to `plugins` (cascade delete): `version`, `cuesparkVersion`, `entry`, `file` → `files`, `changelog`, `isLatest`, `publishedAt`. Unique on `(plugin, version)`.
 - **`plugin_reviews`** — user ratings/comments: `plugin` → `plugins` (cascade), `user` → `users`, `rating` (1–5), `body`. Unique on `(plugin, user)`. Public read; create/update/delete requires auth and `user = @request.auth.id`.
 - **`subscriptions`** — admin catalog of plans that unlock cloud features: `key` (unique), `name`, `description`, `icon`, `enabled`, `bullets` (JSON string array for plan card benefits), `maxFileBytes`, `maxStorageBytes`, `aiDailyCredits` (daily AI credits; 0/empty = server default `AI_DAILY_CREDITS`, else 500), `aiDisabled` (bool, turns AI off for the plan; the app exposes it as `subscription.aiEnabled`). Public list/view when `enabled = true`; write is superuser-only.
 - **`user_subscriptions`** — membership history: `user` → `users`, `subscription` → `subscriptions`, `purchasedAt`, `cancelledAt`, **`endsAt`** (grace end after cancel), `status` (`active` \| `cancelled` \| `expired`). Users can list/view own rows; create/update/delete are superuser-only until purchase flows exist. Owners cancel via `POST /api/subscriptions/{id}/cancel` (`user_subscriptions.pb.js`), which sets `status` → `cancelled`, `cancelledAt` and `endsAt` = now + 30 days server-side — never let clients write `endsAt`. Cloud entitlement = `status = "active"` **or** `status = "cancelled"` with `endsAt` still in the future.
@@ -125,13 +125,13 @@ Globals (`$app`, `$dbx`, `BadRequestError`, `DynamicModel`, …) *are* available
 
 ## Version bumps
 
-When upgrading the PocketBase **binary**, update `site/pb/PB_VERSION`, delete the old local binary, and re-run `pnpm --filter @stream-kit/site pb:setup`. Bump `@stream-kit/pocketbase` via changesets so the Docker image rebuilds with the new binary.
+When upgrading the PocketBase **binary**, update `site/pb/PB_VERSION`, delete the old local binary, and re-run `pnpm --filter @cuespark/site pb:setup`. Bump `@cuespark/pocketbase` via changesets so the Docker image rebuilds with the new binary.
 
-When changing **hooks or migrations**, add a changeset for `@stream-kit/pocketbase` (`pnpm changeset`). After the version PR merges on `main`, `release.yml` triggers `publish-pocketbase.yml`, which pushes `ghcr.io/stream-kit-app/pocketbase` tagged with the package version (`0.1.1`, `v0.1.1`, `latest`). The workflow skips if that version tag already exists on GHCR.
+When changing **hooks or migrations**, add a changeset for `@cuespark/pocketbase` (`pnpm changeset`). After the version PR merges on `main`, `release.yml` triggers `publish-pocketbase.yml`, which pushes `ghcr.io/cuespark/pocketbase` tagged with the package version (`0.1.1`, `v0.1.1`, `latest`). The workflow skips if that version tag already exists on GHCR.
 
 ### Production (Docker / Dockhand)
 
-- Image: `ghcr.io/stream-kit-app/pocketbase` (production hooks + migrations baked in; **not** `pb_data`; excludes local schema codegen `main.pb.js` / `lib/` / …)
+- Image: `ghcr.io/cuespark/pocketbase` (production hooks + migrations baked in; **not** `pb_data`; excludes local schema codegen `main.pb.js` / `lib/` / …)
 - Persist `/pb/pb_data` as a volume (see `site/pb/docker-compose.yml`)
 - Dockhand: add GHCR (`https://ghcr.io`) with a PAT that has `read:packages` if the package is private
 - Point the Cloudflare Tunnel at the container HTTP port (`8090`)

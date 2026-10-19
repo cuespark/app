@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { CorePluginApi } from '../lib/plugin-api';
-	import type { PluginAppApi } from '@stream-kit/plugin';
+	import type { PluginAppApi } from '@cuespark/plugin';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	type Props = {
 		app: PluginAppApi;

@@ -1,8 +1,8 @@
 /** Why an AI call failed. Read it from `error.code` on errors thrown by `app.ai`. */
 export type AiErrorCode =
-	/** AI is not configured in this build (no Stream Kit cloud URL). */
+	/** AI is not configured in this build (no Cuespark cloud URL). */
 	| 'unavailable'
-	/** No Stream Kit account is signed in. */
+	/** No Cuespark account is signed in. */
 	| 'unauthenticated'
 	/** The signed-in account has no active subscription. */
 	| 'subscription-required'
@@ -93,12 +93,12 @@ export type AiTranslateResult = {
 export type AiTask = 'generate-text' | 'classify' | 'translate';
 
 /**
- * Backend that runs AI tasks. The Stream Kit cloud is the only provider today;
+ * Backend that runs AI tasks. The Cuespark cloud is the only provider today;
  * a bring-your-own-key provider can implement this later.
  */
 export interface AiProvider {
 	readonly id: string;
-	/** Whether calls spend Stream Kit AI credits. */
+	/** Whether calls spend Cuespark AI credits. */
 	readonly metered: boolean;
 	isReady(): boolean;
 	generateText(

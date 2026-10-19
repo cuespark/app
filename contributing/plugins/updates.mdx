@@ -1,21 +1,21 @@
 ---
 title: "Plugin updates"
-description: "Stream Kit can check installed plugins for updates by fetching each plugin's remote `manifest.json`. First-party plugins use the site manifest API; third-party "
+description: "Cuespark can check installed plugins for updates by fetching each plugin's remote `manifest.json`. First-party plugins use the site manifest API; third-party "
 ---
 
 # Plugin updates
 
-Stream Kit can check installed plugins for updates by fetching each plugin's remote `manifest.json`. First-party plugins use the site manifest API; third-party authors can still host their own manifests on GitHub, GitLab, or any HTTPS server.
+Cuespark can check installed plugins for updates by fetching each plugin's remote `manifest.json`. First-party plugins use the site manifest API; third-party authors can still host their own manifests on GitHub, GitLab, or any HTTPS server.
 
 ## How it works
 
 1. The author publishes release metadata (and a zip) at a stable manifest URL.
 2. The installed plugin stores `updateManifestUrl` from its manifest on disk.
-3. Stream Kit fetches the remote manifest and compares `version` (semver) with the installed version.
+3. Cuespark fetches the remote manifest and compares `version` (semver) with the installed version.
 4. If a newer version is available and `downloadUrl` is set in the remote response, the user can update with one click.
 5. The app downloads the zip, verifies optional `sha256`, replaces `{app_data}/plugins/{key}/`, and reloads the plugin registration. Plugin settings (`plugin.{key}.json`) are preserved when the key stays the same.
 
-Dev-linked plugins are included in update checks. In development mode (`pnpm dev`), Stream Kit shows available updates but does not download or install them.
+Dev-linked plugins are included in update checks. In development mode (`pnpm dev`), Cuespark shows available updates but does not download or install them.
 
 ## Manifest fields for updates
 
@@ -26,7 +26,7 @@ Add these optional fields to `manifest.json`:
 | `updateManifestUrl` | Yes | HTTPS URL to the published manifest |
 | `downloadUrl` | Yes in remote manifest response | HTTPS URL to the zip (not stored in repo manifests for first-party plugins) |
 | `sha256` | No | Lowercase hex SHA-256 digest of the zip file (provided by remote manifest) |
-| `streamKitVersion` | Recommended | Semver range the plugin supports (for example `>=0.1.0`). Prerelease app builds (for example `0.1.0-alpha.6`) satisfy `>=0.1.0` when their release components meet the requirement. A constraint that names a prerelease of the same release (`>=0.1.0-alpha.25`) is compared exactly, so raise it when a plugin starts using a new host API or `@stream-kit/ui` subpath. The update check skips releases this app does not satisfy. |
+| `cuesparkVersion` | Recommended | Semver range the plugin supports (for example `>=0.1.0`). Prerelease app builds (for example `0.1.0-alpha.6`) satisfy `>=0.1.0` when their release components meet the requirement. A constraint that names a prerelease of the same release (`>=0.1.0-alpha.25`) is compared exactly, so raise it when a plugin starts using a new host API or `@cuespark/ui` subpath. The update check skips releases this app does not satisfy. |
 
 ### Third-party example (self-hosted)
 
@@ -36,7 +36,7 @@ Add these optional fields to `manifest.json`:
   "name": "Hello World",
   "version": "0.1.1",
   "entry": "dist/index.js",
-  "streamKitVersion": ">=0.1.0",
+  "cuesparkVersion": ">=0.1.0",
   "updateManifestUrl": "https://raw.githubusercontent.com/your-org/hello-world-plugin/main/manifest.json",
   "downloadUrl": "https://github.com/your-org/hello-world-plugin/releases/download/v0.1.1/hello-world.zip",
   "sha256": "optional-hex-digest"
@@ -54,8 +54,8 @@ Official plugins in this monorepo only set `updateManifestUrl`. Release zips and
   "version": "0.1.1-alpha.2",
   "entry": "dist/index.js",
   "dependencies": ["core"],
-  "streamKitVersion": ">=0.1.0",
-  "updateManifestUrl": "https://stream-kit.app/api/plugins/twitch/manifest.json"
+  "cuesparkVersion": ">=0.1.0",
+  "updateManifestUrl": "https://cuespark.app/api/plugins/twitch/manifest.json"
 }
 ```
 
@@ -68,7 +68,7 @@ For local testing against the site dev server, point `updateManifestUrl` at `htt
 ### Third-party (self-hosted)
 
 1. Bump `version` in `manifest.json`.
-2. Build the plugin zip (`pnpm package` in a [plugin-starter](https://github.com/stream-kit-app/plugin-starter) project, or your plugin's package script).
+2. Build the plugin zip (`pnpm package` in a [plugin-starter](https://github.com/cuespark/plugin-starter) project, or your plugin's package script).
 3. Upload the zip to a release (GitHub Releases, GitLab Releases, etc.).
 4. Set `downloadUrl` to the release asset URL in the hosted manifest.
 5. Optionally compute and set `sha256` for the zip.
@@ -76,11 +76,11 @@ For local testing against the site dev server, point `updateManifestUrl` at `htt
 
 Keep `updateManifestUrl` stable across releases. Only `version`, `downloadUrl`, and `sha256` need to change per release in the remote manifest.
 
-### Official Stream Kit plugins (PocketBase)
+### Official Cuespark plugins (PocketBase)
 
 1. Add a changeset for the plugin package. `pnpm version-packages` copies the bumped `package.json` version into `plugins/{key}/manifest.json`; do not edit the manifest version by hand.
 2. Build the plugin zip (`pnpm package:plugins` or per-plugin package script).
-3. Upload the zip to PocketBase (`files` collection) via the admin UI or `pnpm --filter @stream-kit/site pb:seed`.
+3. Upload the zip to PocketBase (`files` collection) via the admin UI or `pnpm --filter @cuespark/site pb:seed`.
 4. Create or update the `plugin_versions` record, link the `files` record, and set `isLatest = true`.
 
 The site manifest API (`/api/plugins/{key}/manifest.json`) serves the update metadata to the desktop app automatically.
@@ -90,26 +90,26 @@ The site manifest API (`/api/plugins/{key}/manifest.json`) serves the update met
 - Manifest: `https://raw.githubusercontent.com/your-org/my-plugin/main/manifest.json`
 - Zip: `https://github.com/your-org/my-plugin/releases/download/v0.2.0/my-plugin.zip`
 
-## Official Stream Kit plugins
+## Official Cuespark plugins
 
-First-party plugins are catalogued on the site and stored in PocketBase. Source and development stay in the [stream-kit-app/app](https://github.com/stream-kit-app/app) monorepo.
+First-party plugins are catalogued on the site and stored in PocketBase. Source and development stay in the [cuespark/app](https://github.com/cuespark/app) monorepo.
 
 | Plugin | Update manifest |
 |--------|-----------------|
-| Bot | `https://stream-kit.app/api/plugins/bot/manifest.json` |
-| Core Handlers | `https://stream-kit.app/api/plugins/core/manifest.json` |
-| OBS | `https://stream-kit.app/api/plugins/obs/manifest.json` |
-| TTS | `https://stream-kit.app/api/plugins/tts/manifest.json` |
-| Twitch | `https://stream-kit.app/api/plugins/twitch/manifest.json` |
-| WebSocket | `https://stream-kit.app/api/plugins/websocket/manifest.json` |
-| YouTube | `https://stream-kit.app/api/plugins/youtube/manifest.json` |
+| Bot | `https://cuespark.app/api/plugins/bot/manifest.json` |
+| Core Handlers | `https://cuespark.app/api/plugins/core/manifest.json` |
+| OBS | `https://cuespark.app/api/plugins/obs/manifest.json` |
+| TTS | `https://cuespark.app/api/plugins/tts/manifest.json` |
+| Twitch | `https://cuespark.app/api/plugins/twitch/manifest.json` |
+| WebSocket | `https://cuespark.app/api/plugins/websocket/manifest.json` |
+| YouTube | `https://cuespark.app/api/plugins/youtube/manifest.json` |
 
-Distribution-only GitHub repos under [stream-kit-app](https://github.com/stream-kit-app) may still host release zips used by the seed script. The desktop app fetches updates from the site manifest API, not from GitHub raw manifests.
+Distribution-only GitHub repos under [cuespark](https://github.com/cuespark) may still host release zips used by the seed script. The desktop app fetches updates from the site manifest API, not from GitHub raw manifests.
 
 To seed the local PocketBase catalog from GitHub release zips:
 
 ```bash
-POCKETBASE_ADMIN_EMAIL=you@example.com POCKETBASE_ADMIN_PASSWORD=your-password pnpm --filter @stream-kit/site pb:seed
+POCKETBASE_ADMIN_EMAIL=you@example.com POCKETBASE_ADMIN_PASSWORD=your-password pnpm --filter @cuespark/site pb:seed
 ```
 
 To publish distribution repos from the monorepo (legacy GitHub workflow):
@@ -127,7 +127,7 @@ node scripts/publish-plugin-distribution.mjs --plugin bot
 
 CI publishes all plugins automatically when an app release tag (`v*`) is pushed, or manually via the **Publish Plugins** workflow.
 
-Missing `stream-kit-app/plugin-*` repos are created on the fly when the publish token may create repositories in the organisation; otherwise create them up front with `pnpm create:plugin-repos`. A plugin that fails to publish no longer aborts the others — the run continues and exits non-zero with a summary of the failed repos.
+Missing `cuespark/plugin-*` repos are created on the fly when the publish token may create repositories in the organisation; otherwise create them up front with `pnpm create:plugin-repos`. A plugin that fails to publish no longer aborts the others — the run continues and exits non-zero with a summary of the failed repos.
 
 ## GitLab example
 
@@ -138,7 +138,7 @@ Missing `stream-kit-app/plugin-*` repos are created on the fly when the publish 
 
 - **Plugins** page: **Check for updates** checks all installed plugins that have `updateManifestUrl`.
 - Plugin cards show **Update available** when a newer version is found.
-- On startup, Stream Kit can check silently when **Check for plugin updates on startup** is enabled (default).
+- On startup, Cuespark can check silently when **Check for plugin updates on startup** is enabled (default).
 
 ## Security
 

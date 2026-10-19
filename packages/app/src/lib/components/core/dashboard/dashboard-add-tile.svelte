@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
 
-	import { masonryItem } from '@stream-kit/ui/attachments';
+	import { masonryItem } from '@cuespark/ui/attachments';
 
 	import { useI18n } from '#lib/i18n.js';
 

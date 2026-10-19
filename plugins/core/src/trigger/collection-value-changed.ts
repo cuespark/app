@@ -1,4 +1,4 @@
-import type { ConditionGroupNode, TriggerDefinitionProps } from '@stream-kit/plugin';
+import type { ConditionGroupNode, TriggerDefinitionProps } from '@cuespark/plugin';
 
 import type { CollectionStore } from '../lib/collections/collection-store';
 import type { CollectionChangedContext } from '../lib/collections/types';

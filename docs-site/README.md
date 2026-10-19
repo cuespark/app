@@ -1,6 +1,6 @@
-# Stream Kit Docs (`@stream-kit/docs`)
+# Cuespark Docs (`@cuespark/docs`)
 
-Fumadocs documentation site for [docs.stream-kit.app](https://docs.stream-kit.app).
+Fumadocs documentation site for [docs.cuespark.app](https://docs.cuespark.app).
 
 ## Stack
 
@@ -25,10 +25,10 @@ pnpm preview:docs
 
 ## Deploy
 
-Static output: `docs-site/out/` → Cloudflare Pages project `stream-kit-docs` (`docs.stream-kit.app`).
+Static output: `docs-site/out/` → Cloudflare Pages project `cuespark-docs` (`docs.cuespark.app`).
 
 ```sh
-pnpm --filter @stream-kit/docs deploy   # local: build + wrangler pages deploy
+pnpm --filter @cuespark/docs deploy   # local: build + wrangler pages deploy
 ```
 
 CI: `.github/workflows/deploy-docs.yml` runs from `docs-site/` (Wrangler is a package `devDependency`) so the monorepo root install does not need to add Wrangler on the fly.

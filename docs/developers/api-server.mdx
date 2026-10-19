@@ -1,11 +1,11 @@
 ---
 title: WebSocket API Server
-description: Connect remote clients to Stream Kit over a local WebSocket API — actions, commands, variables, collections, queues, overlays, and plugin extensions.
+description: Connect remote clients to Cuespark over a local WebSocket API — actions, commands, variables, collections, queues, overlays, and plugin extensions.
 ---
 
 # WebSocket API Server
 
-Stream Kit can host an inbound **WebSocket API server** for remote control and integrations. This is separate from the [WebSocket plugin](/docs/plugins/websocket), which opens **outbound** connections to external servers.
+Cuespark can host an inbound **WebSocket API server** for remote control and integrations. This is separate from the [WebSocket plugin](/docs/plugins/websocket), which opens **outbound** connections to external servers.
 
 Configure the server under **Settings → API Server**.
 
@@ -13,7 +13,7 @@ Configure the server under **Settings → API Server**.
 
 | Setting | Description |
 | --- | --- |
-| Enable | Start the server when Stream Kit boots |
+| Enable | Start the server when Cuespark boots |
 | Port | Default `7892` (overlays use `7891`) |
 | Bind address | `127.0.0.1` (localhost) or `0.0.0.0` (LAN) |
 | Access token | Required. Generated on first enable; regenerate anytime |
@@ -139,7 +139,7 @@ Any method works. Bodies are limited to 1 MB.
 Plugins register methods and emit events through `app.api`. Names are prefixed with `plugin:<pluginKey>:`:
 
 ```ts
-import type { Plugin } from '@stream-kit/plugin';
+import type { Plugin } from '@cuespark/plugin';
 
 const plugin: Plugin = (app) => {
 	app.api.registerMethod('getLeaderboard', async () => {

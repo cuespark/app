@@ -1,5 +1,5 @@
 import type { TwitchPluginApi, TwitchPluginController } from './lib/twitch';
-import type { Plugin } from '@stream-kit/plugin';
+import type { Plugin } from '@cuespark/plugin';
 
 import { createCommercialHandler } from './handler/channel/commercial';
 import { createModAddHandler, createModRemoveHandler } from './handler/channel/moderator';

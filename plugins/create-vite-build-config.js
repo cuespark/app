@@ -28,11 +28,11 @@ export async function createPluginViteBuildConfig(options = {}) {
 				'$lib': path.resolve(appRoot, 'lib'),
 				'$app/env/public': path.resolve(pluginStubs, 'app-env-public.ts'),
 				'$app/env': path.resolve(pluginStubs, 'app-env.ts'),
-				'@stream-kit/plugin/action-ui': path.resolve(
+				'@cuespark/plugin/action-ui': path.resolve(
 					appRoot,
 					'lib/components/core/action'
 				),
-				'@stream-kit/plugin/utils': path.resolve(appRoot, 'lib/utils.ts')
+				'@cuespark/plugin/utils': path.resolve(appRoot, 'lib/utils.ts')
 			}
 		},
 		build: {

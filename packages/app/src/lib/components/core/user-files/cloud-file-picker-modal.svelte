@@ -5,9 +5,9 @@
 	import { watch } from 'runed';
 	import { SvelteSet } from 'svelte/reactivity';
 
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { InputText } from '@stream-kit/ui/input';
-	import { ScrollArea } from '@stream-kit/ui/scroll-area';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { InputText } from '@cuespark/ui/input';
+	import { ScrollArea } from '@cuespark/ui/scroll-area';
 
 	import { isPocketBaseAutoCancelled } from '#lib/core/auth/auth-utils.js';
 	import { getApp } from '#lib/core/registry.js';
@@ -218,7 +218,7 @@
 				<EmptyState
 					icon="ri:cloud-off-line"
 					title={t('No cloud files yet')}
-					description={t('Upload a file to store it in your Stream Kit account.')}
+					description={t('Upload a file to store it in your Cuespark account.')}
 				/>
 			{/if}
 		{:else if filteredFiles.length === 0}

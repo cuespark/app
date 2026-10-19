@@ -2,7 +2,7 @@ import type {
 	PluginAppApi,
 	PluginAppRecordCollectionApi,
 	PluginStore
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
 import type {
 	CollectionChangedContext,

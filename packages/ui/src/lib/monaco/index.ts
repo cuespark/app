@@ -1,10 +1,10 @@
 export { configureMonacoTypescript } from './configure-types';
 export type { ConfigureMonacoTypescriptOptions } from './configure-types';
 export {
-	defineStreamKitMonacoThemes,
-	STREAM_KIT_MONACO_THEMES,
-	streamKitMonacoLightTheme,
-	streamKitMonacoTheme
+	defineCuesparkMonacoThemes,
+	CUESPARK_MONACO_THEMES,
+	cuesparkMonacoLightTheme,
+	cuesparkMonacoTheme
 } from './theme';
 export { ensureMonacoEnvironment } from './setup';
 export { warmupMonacoTypescript } from './warmup-typescript';

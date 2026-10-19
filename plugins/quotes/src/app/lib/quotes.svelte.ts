@@ -1,4 +1,4 @@
-import type { PluginAppApi, PluginStore } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginStore } from '@cuespark/plugin';
 import { SvelteDate, SvelteMap } from 'svelte/reactivity';
 
 import { interpolateTemplate } from '../../lib/get-field-value';

@@ -14,7 +14,7 @@ import type {
 import streamDeck from '@elgato/streamdeck';
 
 import { trackAction, untrackAction } from './feedback';
-import { streamKitClient } from './stream-kit-client';
+import { cuesparkClient } from './cuespark-client';
 import type { ActionSettings } from './types';
 
 type AppearEvent = WillAppearEvent<ActionSettings>;
@@ -51,7 +51,7 @@ export async function handleWillAppear(ev: AppearEvent): Promise<void> {
 	trackAction(ev.action as TrackedAction, settings.alias);
 
 	try {
-		await streamKitClient.registerButton({
+		await cuesparkClient.registerButton({
 			context: ev.action.id,
 			device: ev.action.device.id,
 			actionUUID: ev.action.manifestId,
@@ -59,7 +59,7 @@ export async function handleWillAppear(ev: AppearEvent): Promise<void> {
 			coordinates,
 			settings: settings as Record<string, unknown>
 		});
-		await streamKitClient.reportEvent({
+		await cuesparkClient.reportEvent({
 			type: 'willAppear',
 			context: ev.action.id,
 			device: ev.action.device.id,
@@ -79,7 +79,7 @@ export async function handleWillDisappear(ev: DisappearEvent): Promise<void> {
 	untrackAction(ev.action.id);
 
 	try {
-		await streamKitClient.reportEvent({
+		await cuesparkClient.reportEvent({
 			type: 'willDisappear',
 			context: ev.action.id,
 			device: ev.action.device.id,
@@ -88,7 +88,7 @@ export async function handleWillDisappear(ev: DisappearEvent): Promise<void> {
 			coordinates: readCoordinates(ev.payload),
 			settings: settings as Record<string, unknown>
 		});
-		await streamKitClient.unregisterButton(ev.action.id);
+		await cuesparkClient.unregisterButton(ev.action.id);
 	} catch (error) {
 		streamDeck.logger.warn(`unregisterButton failed: ${String(error)}`);
 	}
@@ -101,7 +101,7 @@ export async function handleDidReceiveSettings(
 	trackAction(ev.action as TrackedAction, settings.alias);
 
 	try {
-		await streamKitClient.registerButton({
+		await cuesparkClient.registerButton({
 			context: ev.action.id,
 			device: ev.action.device.id,
 			actionUUID: ev.action.manifestId,
@@ -141,15 +141,15 @@ function baseEvent(
 }
 
 export async function reportKeyDown(ev: KeyDownEvent<ActionSettings>): Promise<void> {
-	await streamKitClient.reportEvent(baseEvent(ev, 'keyDown'));
+	await cuesparkClient.reportEvent(baseEvent(ev, 'keyDown'));
 }
 
 export async function reportKeyUp(ev: KeyUpEvent<ActionSettings>): Promise<void> {
-	await streamKitClient.reportEvent(baseEvent(ev, 'keyUp'));
+	await cuesparkClient.reportEvent(baseEvent(ev, 'keyUp'));
 }
 
 export async function reportDialRotate(ev: DialRotateEvent<ActionSettings>): Promise<void> {
-	await streamKitClient.reportEvent(
+	await cuesparkClient.reportEvent(
 		baseEvent(ev, 'dialRotate', {
 			ticks: ev.payload.ticks,
 			pressed: ev.payload.pressed
@@ -158,13 +158,13 @@ export async function reportDialRotate(ev: DialRotateEvent<ActionSettings>): Pro
 }
 
 export async function reportDialDown(ev: DialDownEvent<ActionSettings>): Promise<void> {
-	await streamKitClient.reportEvent(baseEvent(ev, 'dialDown'));
+	await cuesparkClient.reportEvent(baseEvent(ev, 'dialDown'));
 }
 
 export async function reportDialUp(ev: DialUpEvent<ActionSettings>): Promise<void> {
-	await streamKitClient.reportEvent(baseEvent(ev, 'dialUp'));
+	await cuesparkClient.reportEvent(baseEvent(ev, 'dialUp'));
 }
 
 export async function reportTouchTap(ev: TouchTapEvent<ActionSettings>): Promise<void> {
-	await streamKitClient.reportEvent(baseEvent(ev, 'touchTap'));
+	await cuesparkClient.reportEvent(baseEvent(ev, 'touchTap'));
 }

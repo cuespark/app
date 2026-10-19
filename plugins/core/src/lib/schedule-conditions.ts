@@ -1,5 +1,5 @@
-import type { ConditionDefinition, ConditionGroupNode } from '@stream-kit/plugin';
-import { DEFAULT_CRON_PRESETS, getCronValidationError } from '@stream-kit/core';
+import type { ConditionDefinition, ConditionGroupNode } from '@cuespark/plugin';
+import { DEFAULT_CRON_PRESETS, getCronValidationError } from '@cuespark/core';
 
 import { computeNextRun, validateScheduleDateTime } from './compute-next-run';
 import { WEEKDAY_VALUES } from './schedule-date-time';

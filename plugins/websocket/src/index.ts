@@ -1,5 +1,5 @@
 import type { WebSocketPluginApi, WebSocketPluginController } from './lib/connection-manager';
-import type { Plugin, PluginPageDefinition } from '@stream-kit/plugin';
+import type { Plugin, PluginPageDefinition } from '@cuespark/plugin';
 
 import { Connection } from './app/lib/connection.svelte';
 import { Connections } from './app/lib/connections.svelte';

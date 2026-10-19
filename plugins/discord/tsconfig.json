@@ -11,7 +11,7 @@
 		"esModuleInterop": true,
 		"forceConsistentCasingInFileNames": true,
 		"paths": {
-			"@stream-kit/plugin": ["../../packages/plugin/dist/index.d.ts"],
+			"@cuespark/plugin": ["../../packages/plugin/dist/index.d.ts"],
 			"$db/*": ["../../packages/app/src/db/*"],
 			"$lib/*": ["../../packages/app/src/lib/*"]
 		}

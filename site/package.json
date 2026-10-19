@@ -1,5 +1,5 @@
 {
-	"name": "@stream-kit/site",
+	"name": "@cuespark/site",
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
@@ -21,7 +21,7 @@
 	},
 	"dependencies": {
 		"@iconify/svelte": "^5.2.2",
-		"@stream-kit/ui": "workspace:*",
+		"@cuespark/ui": "workspace:*",
 		"fflate": "0.8.3",
 		"isomorphic-dompurify": "^4.4.0",
 		"marked": "^18.0.14",
@@ -32,7 +32,7 @@
 		"zod": "^4.6.5"
 	},
 	"peerDependencies": {
-		"@stream-kit/ui": "workspace:*"
+		"@cuespark/ui": "workspace:*"
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "^5.20261003.1",

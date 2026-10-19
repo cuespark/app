@@ -1,6 +1,6 @@
 export type InputSize = 'xs' | 'sm' | 'md' | 'lg';
 
-/** Outer control height — matches `@stream-kit/ui` button sizes exactly. */
+/** Outer control height — matches `@cuespark/ui` button sizes exactly. */
 export const inputShellSizeClasses: Record<InputSize, string> = {
 	xs: 'h-7',
 	sm: 'h-8',

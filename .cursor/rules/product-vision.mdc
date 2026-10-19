@@ -1,11 +1,11 @@
 ---
-description: What Stream Kit is — a general automation platform, not a streaming tool. Read before designing any feature.
+description: What Cuespark is — a general automation platform, not a streaming tool. Read before designing any feature.
 alwaysApply: true
 ---
 
 # Product vision
 
-Stream Kit is an **event-driven automation platform**: _when X happens → (if condition) → do Y_. Every external service — Twitch, YouTube, Discord, OBS, Stream Deck, HTTP, the OS — is a **plugin**. Live streaming is the first vertical we serve, not the product.
+Cuespark is an **event-driven automation platform**: _when X happens → (if condition) → do Y_. Every external service — Twitch, YouTube, Discord, OBS, Stream Deck, HTTP, the OS — is a **plugin**. Live streaming is the first vertical we serve, not the product.
 
 The core model is `trigger → condition → handler`, composed into actions and run through queues. Nothing in that model knows what a "stream", "viewer" or "chat" is.
 

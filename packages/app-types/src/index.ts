@@ -1,1 +1,1 @@
-export type * from '@stream-kit/plugin';
+export type * from '@cuespark/plugin';

@@ -28,7 +28,7 @@ export async function ensurePluginHostTooltipProvider(): Promise<void> {
 	tooltipMountPromise = (async () => {
 		const [{ mount }, tooltipModule] = await Promise.all([
 			importPluginHostSvelte(),
-			import(/* @vite-ignore */ getPluginHostUrl('@stream-kit/ui/tooltip.js')) as Promise<{
+			import(/* @vite-ignore */ getPluginHostUrl('@cuespark/ui/tooltip.js')) as Promise<{
 				TooltipProvider: import('svelte').Component;
 			}>
 		]);
@@ -37,11 +37,11 @@ export async function ensurePluginHostTooltipProvider(): Promise<void> {
 			return;
 		}
 
-		let target = document.getElementById('stream-kit-plugin-host-tooltip');
+		let target = document.getElementById('cuespark-plugin-host-tooltip');
 
 		if (!target) {
 			target = document.createElement('div');
-			target.id = 'stream-kit-plugin-host-tooltip';
+			target.id = 'cuespark-plugin-host-tooltip';
 			document.body.append(target);
 		}
 

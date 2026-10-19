@@ -151,7 +151,7 @@ export type PluginVersionsRecord = {
 	isLatest?: boolean
 	plugin: RecordIdString
 	publishedAt: IsoDateString
-	streamKitVersion: string
+	cuesparkVersion: string
 	updatedAt: IsoAutoDateString
 	version: string
 }

@@ -3,7 +3,7 @@
 	import { onDestroy } from 'svelte';
 	import { watch } from 'runed';
 
-	import { cn } from '@stream-kit/plugin/utils';
+	import { cn } from '@cuespark/plugin/utils';
 
 	import { DEFAULT_RANK_ICON, getRankIconKind } from '../../lib/rank-icon';
 	import { getRankingsService } from '../lib/get-rankings';

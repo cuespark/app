@@ -1,7 +1,7 @@
 {
-	"name": "@stream-kit/script-api",
+	"name": "@cuespark/script-api",
 	"version": "0.1.0-alpha.7",
-	"description": "Ambient TypeScript definitions for Stream Kit action scripts",
+	"description": "Ambient TypeScript definitions for Cuespark action scripts",
 	"type": "module",
 	"license": "MIT",
 	"private": true,

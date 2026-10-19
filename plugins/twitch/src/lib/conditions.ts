@@ -1,10 +1,10 @@
-import type { ConditionDefinition, FieldValue, HandlerFieldVariable } from '@stream-kit/plugin';
+import type { ConditionDefinition, FieldValue, HandlerFieldVariable } from '@cuespark/plugin';
 
 import {
 	hasCommandArgPlaceholders,
 	matchCommandPattern,
 	parseCommand
-} from '@stream-kit/core';
+} from '@cuespark/core';
 
 import { matchText } from '../match-text';
 import { USER_TEXT_VARIABLES } from './variables';

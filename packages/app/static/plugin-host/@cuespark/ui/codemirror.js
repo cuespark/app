@@ -40996,7 +40996,7 @@ function FH(e) {
 	}), n;
 }
 mH.registerLanguage("javascript", CH), mH.registerLanguage("js", CH), mH.registerLanguage("typescript", FH), mH.registerLanguage("ts", FH), mH.registerLanguage("json", TH);
-var IH = "data-stream-kit-highlighted";
+var IH = "data-cuespark-highlighted";
 function LH(e) {
 	e.querySelectorAll("pre code").forEach((e) => {
 		e instanceof HTMLElement && !e.hasAttribute(IH) && (mH.highlightElement(e), e.setAttribute(IH, ""));
@@ -41090,4 +41090,4 @@ async function GH(e) {
 	};
 }
 //#endregion
-export { x_ as EDITOR_TAB_SIZE, S_ as EDITOR_USE_TABS, T_ as VIRTUAL_EDITORCONFIG, E_ as VIRTUAL_PRETTIERRC, N_ as applyFormattedDocument, nA as createEditorView, GH as createLanguageServerConnection, C_ as editorIndentUnit, aA as formatEditorDocument, M_ as formatSourceText, Qk as getLanguageExtensions, iA as openEditorSearch, F_ as streamKitEditorExtensions, tA as streamKitEditorTheme, rA as syncEditorDocument };
+export { x_ as EDITOR_TAB_SIZE, S_ as EDITOR_USE_TABS, T_ as VIRTUAL_EDITORCONFIG, E_ as VIRTUAL_PRETTIERRC, N_ as applyFormattedDocument, nA as createEditorView, GH as createLanguageServerConnection, F_ as cuesparkEditorExtensions, tA as cuesparkEditorTheme, C_ as editorIndentUnit, aA as formatEditorDocument, M_ as formatSourceText, Qk as getLanguageExtensions, iA as openEditorSearch, rA as syncEditorDocument };

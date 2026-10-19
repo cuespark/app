@@ -79,7 +79,7 @@ export default {
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Stream Kit Overlay</title>
+		<title>Cuespark Overlay</title>
 		<style>
 			html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
 		</style>
@@ -107,7 +107,7 @@ mount(App, { target: document.body });
 			content: `<script lang="ts">
 	import { connectOverlay } from './overlay';
 
-	let title = $state('Stream Kit Overlay');
+	let title = $state('Cuespark Overlay');
 	let fontSize = $state(16);
 	let lastEvent = $state('Waiting for events…');
 

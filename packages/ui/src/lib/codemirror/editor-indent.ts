@@ -1,7 +1,7 @@
 import { indentUnit } from '@codemirror/language';
 import { EditorState, type Extension } from '@codemirror/state';
 
-/** Matches the Stream Kit repo Prettier config (`.prettierrc`). */
+/** Matches the Cuespark repo Prettier config (`.prettierrc`). */
 export const EDITOR_TAB_SIZE = 4;
 export const EDITOR_USE_TABS = true;
 

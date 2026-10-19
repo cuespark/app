@@ -1,5 +1,5 @@
 import type { ObsPluginApi, ObsPluginController } from './lib/obs';
-import type { Plugin } from '@stream-kit/plugin';
+import type { Plugin } from '@cuespark/plugin';
 
 import { configureFieldValueResolver } from './get-field-value';
 import {
@@ -230,7 +230,7 @@ const plugin: Plugin = (app) => {
 				type: 'alert',
 				name: 'Waiting for OBS',
 				description:
-					'OBS Studio is not available yet. Stream Kit will keep trying to connect every 5 seconds.',
+					'OBS Studio is not available yet. Cuespark will keep trying to connect every 5 seconds.',
 				variant: 'default',
 				visible: () => publicApi.isWaitingForConnection
 			},

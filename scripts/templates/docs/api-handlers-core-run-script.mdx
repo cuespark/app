@@ -11,7 +11,7 @@ description: "Execute custom TypeScript in an action handler chain with full app
 | **Plugin** | Core Handlers |
 | **Category** | Script |
 
-Run custom TypeScript inside an action handler chain. Scripts receive the full Stream Kit **`app`** API (same as plugins) and the trigger **`context`** for the current run. The in-app editor uses Monaco with TypeScript IntelliSense; use **Open in editor** to edit the script in Cursor or VS Code with auto-sync back to Stream Kit.
+Run custom TypeScript inside an action handler chain. Scripts receive the full Cuespark **`app`** API (same as plugins) and the trigger **`context`** for the current run. The in-app editor uses Monaco with TypeScript IntelliSense; use **Open in editor** to edit the script in Cursor or VS Code with auto-sync back to Cuespark.
 
 ## When to use
 
@@ -22,7 +22,7 @@ Use **Run script** when built-in handlers are not enough: custom logic, combinin
 Export a default async function that receives a single `ScriptContext` object:
 
 ```typescript
-import type { ScriptContext } from '@stream-kit/script-api';
+import type { ScriptContext } from '@cuespark/script-api';
 
 export default async ({ app, context }: ScriptContext) => {
   const [{ trigger, data, actionVariables }] = context;
@@ -103,7 +103,7 @@ Thrown errors and timeouts do not stop the handler chain unless a later handler 
 ### Show a toast with trigger data
 
 ```typescript
-import type { ScriptContext } from '@stream-kit/script-api';
+import type { ScriptContext } from '@cuespark/script-api';
 
 export default async ({ app, context }: ScriptContext) => {
   const [{ data }] = context;
@@ -120,7 +120,7 @@ export default async ({ app, context }: ScriptContext) => {
 Mutate `actionVariables` in place, or **return** a plain object — both become `{key}` placeholders for later handlers. Objects/numbers are stringified.
 
 ```typescript
-import type { ScriptContext } from '@stream-kit/script-api';
+import type { ScriptContext } from '@cuespark/script-api';
 
 export default async ({ context }: ScriptContext) => {
   const [{ data, actionVariables }] = context;
@@ -144,7 +144,7 @@ Use `{greeting}` or `{normalizedMessage}` in subsequent handler fields.
 ### Call a plugin API
 
 ```typescript
-import type { ScriptContext } from '@stream-kit/script-api';
+import type { ScriptContext } from '@cuespark/script-api';
 
 export default async ({ app, context }: ScriptContext) => {
   const twitch = app.plugins.tryGet('twitch');

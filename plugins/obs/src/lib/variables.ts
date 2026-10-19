@@ -1,4 +1,4 @@
-import type { HandlerFieldVariable } from '@stream-kit/plugin';
+import type { HandlerFieldVariable } from '@cuespark/plugin';
 
 export const SCENE_VARIABLE: HandlerFieldVariable = {
 	key: 'scene',

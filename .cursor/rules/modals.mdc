@@ -7,7 +7,7 @@ globs:
 
 # App modals
 
-In `@stream-kit/app`, use the **built-in modal system** (`app.createModal` / `app.modals`) for dialogs and slide-over panels. Do **not** add standalone `bits-ui` `Dialog` wrappers in app components unless you are editing the modal shell itself (`#lib/components/core/modal/modal.svelte`).
+In `@cuespark/app`, use the **built-in modal system** (`app.createModal` / `app.modals`) for dialogs and slide-over panels. Do **not** add standalone `bits-ui` `Dialog` wrappers in app components unless you are editing the modal shell itself (`#lib/components/core/modal/modal.svelte`).
 
 ## Opening a modal
 
@@ -41,5 +41,5 @@ Follow existing examples: `ActionForm` + `ActionFormFooter`, `QuoteForm` + `Quot
 ## When not to use app modals
 
 - **Confirmations** → `app.confirm.ask()` (`ConfirmDialog` in layout).
-- **Small popovers/tooltips** → `@stream-kit/ui/popover` or `tooltip` attachment.
+- **Small popovers/tooltips** → `@cuespark/ui/popover` or `tooltip` attachment.
 - **Plugin zip content** → declarative page blocks; built-in npm plugins may use `app.modal.create` via plugin API.

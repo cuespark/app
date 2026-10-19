@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { Button } from '@stream-kit/ui/button';
-	import * as Dropdown from '@stream-kit/ui/dropdown';
+	import { Button } from '@cuespark/ui/button';
+	import * as Dropdown from '@cuespark/ui/dropdown';
 
 	import { getApp } from '#lib/core/registry.js';
 	import { useI18n } from '#lib/i18n.js';

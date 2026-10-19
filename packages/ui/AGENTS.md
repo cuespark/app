@@ -1,10 +1,10 @@
-# @stream-kit/ui
+# @cuespark/ui
 
-This package contains app-agnostic Svelte 5 UI primitives for Stream Kit.
+This package contains app-agnostic Svelte 5 UI primitives for Cuespark.
 
-Declarative plugin menu pages are rendered by the app with this package. Plugin authors should define page schemas through `@stream-kit/plugin`; they should not import Svelte components from this package for menu pages.
+Declarative plugin menu pages are rendered by the app with this package. Plugin authors should define page schemas through `@cuespark/plugin`; they should not import Svelte components from this package for menu pages.
 
-The package is published to npm for plugin authors who build custom Svelte views or dashboard widgets. At runtime the app provides `@stream-kit/ui` through the plugin host import map — consumers externalize it at build time.
+The package is published to npm for plugin authors who build custom Svelte views or dashboard widgets. At runtime the app provides `@cuespark/ui` through the plugin host import map — consumers externalize it at build time.
 
 Rules for changes in this package:
 

@@ -1,11 +1,11 @@
 ---
 title: "Release pipeline"
-description: "Stream Kit uses [Changesets](https://github.com/changesets/changesets) for versioning and GitHub Actions for building and publishing releases. The app is curren"
+description: "Cuespark uses [Changesets](https://github.com/changesets/changesets) for versioning and GitHub Actions for building and publishing releases. The app is curren"
 ---
 
 # Release pipeline
 
-Stream Kit uses [Changesets](https://github.com/changesets/changesets) for versioning and GitHub Actions for building and publishing releases. The app is currently on the **alpha** pre-release channel (`0.1.0-alpha.x`).
+Cuespark uses [Changesets](https://github.com/changesets/changesets) for versioning and GitHub Actions for building and publishing releases. The app is currently on the **alpha** pre-release channel (`0.1.0-alpha.x`).
 
 ## Overview
 
@@ -16,7 +16,7 @@ PR with changeset → merge to main → Version Packages PR → merge → git ta
                                                                                               ↓
                                                                                     Microsoft Store (optional)
                                                                                               ↓
-                                                                              npm (@stream-kit/plugin, @stream-kit/core, @stream-kit/ui)
+                                                                              npm (@cuespark/plugin, @cuespark/core, @cuespark/ui)
                                                                                               ↓
                                                                               plugin zips → GitHub distribution repos → PocketBase (`plugin_versions`)
 ```
@@ -28,8 +28,8 @@ Everything after the Version Packages merge is automatic; there is no manual "pu
 | [`.github/workflows/release.yml`](../.github/workflows/release.yml)             | Push to `main`                   | Opens or updates a **Version Packages** PR; on merge, creates a `v*` git tag and dispatches the build |
 | [`.github/workflows/build-release.yml`](../.github/workflows/build-release.yml) | Push tag `v*` or manual dispatch | Builds signed Windows installers, updater signatures, and `latest.json`; optionally publishes an MSIX bundle to the Microsoft Store |
 | [`.github/workflows/publish-updater-feed.yml`](../.github/workflows/publish-updater-feed.yml) | Dispatched by Build Release, or a manually published GitHub Release | Copies `latest.json` and the installer to the persistent `updater` tag so in-app auto-update can find alpha prereleases |
-| [`.github/workflows/publish-npm.yml`](../.github/workflows/publish-npm.yml)       | Push tag `v*`                    | Publishes `@stream-kit/plugin`, `@stream-kit/core`, and `@stream-kit/ui` to the public npm registry   |
-| [`.github/workflows/publish-plugins.yml`](../.github/workflows/publish-plugins.yml) | Push tag `v*` or manual dispatch | Publishes first-party plugin zips to the GitHub distribution repos and registers each version in PocketBase, which backs `stream-kit.app/api/plugins/<key>/manifest.json` (the feed installed plugins poll) |
+| [`.github/workflows/publish-npm.yml`](../.github/workflows/publish-npm.yml)       | Push tag `v*`                    | Publishes `@cuespark/plugin`, `@cuespark/core`, and `@cuespark/ui` to the public npm registry   |
+| [`.github/workflows/publish-plugins.yml`](../.github/workflows/publish-plugins.yml) | Push tag `v*` or manual dispatch | Publishes first-party plugin zips to the GitHub distribution repos and registers each version in PocketBase, which backs `cuespark.app/api/plugins/<key>/manifest.json` (the feed installed plugins poll) |
 
 ## Adding a changeset
 
@@ -39,16 +39,16 @@ When your PR includes a user-facing change, add a changeset:
 pnpm changeset
 ```
 
-### Desktop app (`@stream-kit/app`)
+### Desktop app (`@cuespark/app`)
 
-1. Select **@stream-kit/app** only.
+1. Select **@cuespark/app** only.
 2. Choose the bump type: `patch`, `minor`, or `major`.
 3. Write a short summary for the changelog.
 4. Commit the generated `.changeset/*.md` file with your PR.
 
-Packages like `@stream-kit/site` are ignored. Workspace deps are not versioned unless you add a changeset for them.
+Packages like `@cuespark/site` are ignored. Workspace deps are not versioned unless you add a changeset for them.
 
-### Plugin SDK (`@stream-kit/plugin`, `@stream-kit/core`, `@stream-kit/ui`)
+### Plugin SDK (`@cuespark/plugin`, `@cuespark/core`, `@cuespark/ui`)
 
 When you change the public plugin API, shared runtime helpers, or UI primitives in [`packages/plugin/`](../packages/plugin/), [`packages/core/`](../packages/core/), or [`packages/ui/`](../packages/ui/):
 
@@ -65,8 +65,8 @@ After the Version Packages PR merges, CI publishes all three packages to npm whe
 3. Review the version bump and changelog, then merge the Version Packages PR.
 4. The Release workflow pushes a tag like `v0.1.0-alpha.1` to GitHub.
 5. The Release workflow explicitly dispatches **Build Release**, **Publish npm** and **Publish Plugins** for that tag.
-6. **Build Release** publishes the GitHub Release right away (prerelease for alpha tags) and dispatches **Publish updater feed**, which copies `latest.json` and the Windows installer (as `stream-kit-setup.exe`) to the persistent `updater` release. Installed apps find the update there and the site download buttons always get the newest `.exe`. GitHub `/releases/latest` is not used: alpha tags are prereleases, and that endpoint ignores them.
-7. **Publish Plugins** uploads each plugin zip to its GitHub distribution repo and then runs [`site/scripts/publish-plugin-pocketbase.mjs`](../site/scripts/publish-plugin-pocketbase.mjs), which uploads the zip to the PocketBase `files` collection and marks the new `plugin_versions` record as latest. Installed plugins check `https://stream-kit.app/api/plugins/<key>/manifest.json`, and that endpoint reads PocketBase, so a release only shows up in the app after this step. It needs the `POCKETBASE_ADMIN_EMAIL` and `POCKETBASE_ADMIN_PASSWORD` repository secrets (a PocketBase superuser on `api.stream-kit.app`).
+6. **Build Release** publishes the GitHub Release right away (prerelease for alpha tags) and dispatches **Publish updater feed**, which copies `latest.json` and the Windows installer (as `cuespark-setup.exe`) to the persistent `updater` release. Installed apps find the update there and the site download buttons always get the newest `.exe`. GitHub `/releases/latest` is not used: alpha tags are prereleases, and that endpoint ignores them.
+7. **Publish Plugins** uploads each plugin zip to its GitHub distribution repo and then runs [`site/scripts/publish-plugin-pocketbase.mjs`](../site/scripts/publish-plugin-pocketbase.mjs), which uploads the zip to the PocketBase `files` collection and marks the new `plugin_versions` record as latest. Installed plugins check `https://cuespark.app/api/plugins/<key>/manifest.json`, and that endpoint reads PocketBase, so a release only shows up in the app after this step. It needs the `POCKETBASE_ADMIN_EMAIL` and `POCKETBASE_ADMIN_PASSWORD` repository secrets (a PocketBase superuser on `api.cuespark.app`).
 
 Want to ship a hotfix for a single plugin? Run **Publish Plugins** manually with the `plugin` input; it is idempotent and skips versions that are already published.
 
@@ -110,7 +110,7 @@ Commit the result, then continue with the normal release flow.
 
 ## Version sync
 
-[`packages/app/package.json`](../packages/app/package.json) is versioned independently by Changesets. [`@stream-kit/plugin`](../packages/plugin/package.json), [`@stream-kit/core`](../packages/core/package.json), and [`@stream-kit/ui`](../packages/ui/package.json) share a linked version.
+[`packages/app/package.json`](../packages/app/package.json) is versioned independently by Changesets. [`@cuespark/plugin`](../packages/plugin/package.json), [`@cuespark/core`](../packages/core/package.json), and [`@cuespark/ui`](../packages/ui/package.json) share a linked version.
 
 After each `changeset version`, [`scripts/sync-app-version.mjs`](../scripts/sync-app-version.mjs) copies the app version to:
 
@@ -122,7 +122,7 @@ After each `changeset version`, [`scripts/sync-app-version.mjs`](../scripts/sync
 
 ## Auto-updates
 
-The desktop app checks [https://github.com/stream-kit-app/app/releases/download/updater/latest.json](https://github.com/stream-kit-app/app/releases/download/updater/latest.json) after launch (and from **Settings → Updates**). Windows GitHub installs download the NSIS updater artifact, prompt to install, then restart.
+The desktop app checks [https://github.com/cuespark/app/releases/download/updater/latest.json](https://github.com/cuespark/app/releases/download/updater/latest.json) after launch (and from **Settings → Updates**). Windows GitHub installs download the NSIS updater artifact, prompt to install, then restart.
 
 Microsoft Store / MSIX installs skip this check — those updates go through the Store.
 
@@ -133,7 +133,7 @@ The in-app updater only works for builds signed with the current updater key. Ex
 Generate a keypair once (do **not** commit the private key):
 
 ```bash
-pnpm --filter @stream-kit/app tauri signer generate -w "$HOME/.tauri/stream-kit.key"
+pnpm --filter @cuespark/app tauri signer generate -w "$HOME/.tauri/cuespark.key"
 ```
 
 - Put the **public** key in [`packages/app/src-tauri/tauri.conf.json`](../packages/app/src-tauri/tauri.conf.json) (`plugins.updater.pubkey`).
@@ -148,7 +148,7 @@ pnpm --filter @stream-kit/app tauri signer generate -w "$HOME/.tauri/stream-kit.
 Release-style local builds need the same env vars:
 
 ```bash
-export TAURI_SIGNING_PRIVATE_KEY="$(cat ~/.tauri/stream-kit.key)"
+export TAURI_SIGNING_PRIVATE_KEY="$(cat ~/.tauri/cuespark.key)"
 # optional: export TAURI_SIGNING_PRIVATE_KEY_PASSWORD="..."
 pnpm build
 pnpm tauri build
@@ -157,7 +157,7 @@ pnpm tauri build
 To skip updater artifacts (unsigned local installer only):
 
 ```bash
-pnpm --filter @stream-kit/app tauri build -- --config "{\"bundle\":{\"createUpdaterArtifacts\":false}}"
+pnpm --filter @cuespark/app tauri build -- --config "{\"bundle\":{\"createUpdaterArtifacts\":false}}"
 ```
 
 ## Local builds
@@ -173,7 +173,7 @@ Build a Microsoft Store MSIX bundle:
 
 ```bash
 pnpm build
-pnpm --filter @stream-kit/app tauri:windows:build -- --arch x64 --runner pnpm
+pnpm --filter @cuespark/app tauri:windows:build -- --arch x64 --runner pnpm
 ```
 
 Output:
@@ -183,7 +183,7 @@ Output:
 
 ## npm publish (plugin SDK)
 
-`@stream-kit/plugin`, `@stream-kit/core`, and `@stream-kit/ui` are published to the **public** npm registry under the `@stream-kit` scope. They ship with an MIT license (see `packages/plugin/LICENSE`, `packages/core/LICENSE`, and `packages/ui/LICENSE`), separate from the source-available license on the main app repository.
+`@cuespark/plugin`, `@cuespark/core`, and `@cuespark/ui` are published to the **public** npm registry under the `@cuespark` scope. They ship with an MIT license (see `packages/plugin/LICENSE`, `packages/core/LICENSE`, and `packages/ui/LICENSE`), separate from the source-available license on the main app repository.
 
 ### Manual publish
 
@@ -192,11 +192,11 @@ pnpm build:packages
 pnpm publish:npm
 ```
 
-Requires `NPM_TOKEN` in the environment and publish access to the `@stream-kit` scope.
+Requires `NPM_TOKEN` in the environment and publish access to the `@cuespark` scope.
 
 ### Plugin starter template
 
-The public GitHub template for external plugin authors lives at [stream-kit-app/plugin-starter](https://github.com/stream-kit-app/plugin-starter). The monorepo keeps [`packages/plugin-template/`](../packages/plugin-template/) for internal development.
+The public GitHub template for external plugin authors lives at [cuespark/plugin-starter](https://github.com/cuespark/plugin-starter). The monorepo keeps [`packages/plugin-template/`](../packages/plugin-template/) for internal development.
 
 After changing the template, sync to GitHub:
 
@@ -220,23 +220,23 @@ Then enable **Template repository** in the GitHub repo settings for the **Use th
 | ------------------------ | ------------------------------------------------------------------------------------------------ |
 | `GITHUB_TOKEN`           | Provided by GitHub Actions for releases and changesets                                           |
 | `CHANGESET_GITHUB_TOKEN` | Optional PAT for creating Changesets PRs and pushing tags when org settings block `GITHUB_TOKEN` |
-| `NPM_TOKEN`              | npm automation token with publish access to `@stream-kit/plugin`, `@stream-kit/core`, and `@stream-kit/ui` |
-| `PLUGIN_PUBLISH_TOKEN`   | PAT with `repo` scope to push manifests and releases to `stream-kit-app/plugin-*` distribution repos (required for **Publish Plugins** CI; `GITHUB_TOKEN` cannot write to other repositories) |
+| `NPM_TOKEN`              | npm automation token with publish access to `@cuespark/plugin`, `@cuespark/core`, and `@cuespark/ui` |
+| `PLUGIN_PUBLISH_TOKEN`   | PAT with `repo` scope to push manifests and releases to `cuespark/plugin-*` distribution repos (required for **Publish Plugins** CI; `GITHUB_TOKEN` cannot write to other repositories) |
 | `TAURI_SIGNING_PRIVATE_KEY` | Private minisign key used to sign Tauri updater artifacts (required for **Build Release**) |
 | `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Password for the updater private key (empty if the key has no password) |
 
 ### Plugin distribution repos (required for Publish Plugins CI)
 
-The **Publish Plugins** workflow pushes `manifest.json` updates and release zips to `stream-kit-app/plugin-{bot,core,obs,...}`. Configure **`PLUGIN_PUBLISH_TOKEN`** as a fine-grained or classic PAT that can write to those repositories in the `stream-kit-app` org.
+The **Publish Plugins** workflow pushes `manifest.json` updates and release zips to `cuespark/plugin-{bot,core,obs,...}`. Configure **`PLUGIN_PUBLISH_TOKEN`** as a fine-grained or classic PAT that can write to those repositories in the `cuespark` org.
 
 Without this secret, CI cannot publish plugin distribution artifacts. The default `GITHUB_TOKEN` only has access to the `app` repository.
 
 **Setup checklist:**
 
-1. Create a classic PAT with `repo` scope, or a fine-grained PAT with **Contents: Read and write** on every `stream-kit-app/plugin-*` repository.
+1. Create a classic PAT with `repo` scope, or a fine-grained PAT with **Contents: Read and write** on every `cuespark/plugin-*` repository.
 2. Ensure the PAT owner account is a collaborator with **Write** or **Maintain** on each distribution repo (or is an org owner with base permissions that include repository write access).
-3. Add the PAT as repository secret **`PLUGIN_PUBLISH_TOKEN`** on `stream-kit-app/app`.
-4. Re-run **Publish Plugins**. The workflow verifies push access to `stream-kit-app/plugin-bot` before publishing.
+3. Add the PAT as repository secret **`PLUGIN_PUBLISH_TOKEN`** on `cuespark/app`.
+4. Re-run **Publish Plugins**. The workflow verifies push access to `cuespark/plugin-bot` before publishing.
 
 If CI reports `Permission denied to <account>`, the token is valid but that GitHub account lacks `contents:write` on the target distribution repository.
 
@@ -265,8 +265,8 @@ See [Publish app updates to Microsoft Store with GitHub Actions](https://learn.m
 1. Enroll as a [Microsoft Store developer](https://learn.microsoft.com/en-us/windows/apps/get-started/sign-up).
 2. Register the app in [Partner Center](https://partner.microsoft.com/dashboard/apps-and-games/overview) as an MSIX app.
 3. Update [`packages/app/src-tauri/gen/windows/bundle.config.json`](../packages/app/src-tauri/gen/windows/bundle.config.json):
-    - Set `publisher` to the exact Partner Center publisher CN (replace the `CN=Stream Kit B.V.` placeholder).
-    - Ensure `publisherDisplayName` matches Partner Center (`Stream Kit B.V.`).
+    - Set `publisher` to the exact Partner Center publisher CN (replace the `CN=Cuespark B.V.` placeholder).
+    - Ensure `publisherDisplayName` matches Partner Center (`Cuespark B.V.`).
 4. Configure GitHub secrets and set `MSSTORE_PUBLISH=true`.
 5. Merge a Version Packages PR; CI builds the MSIX bundle once, uploads it to GitHub Releases, and submits it to Partner Center.
 
@@ -280,5 +280,5 @@ See [Publish app updates to Microsoft Store with GitHub Actions](https://learn.m
 
 ## Notes
 
-- `bundle.publisher` in Tauri config must not match `productName` (`Stream Kit`); use `Stream Kit B.V.`.
+- `bundle.publisher` in Tauri config must not match `productName` (`Cuespark`); use `Cuespark B.V.`.
 - GitHub Releases are created as **drafts**; publish manually after verifying artifacts. The in-app updater feed updates only after that publish.

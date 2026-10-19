@@ -1,7 +1,7 @@
-import { extractCommandArgNames } from '@stream-kit/core';
-import type { PluginAppApi } from '@stream-kit/plugin';
-import { getGlobalVariables, mergeContextVariables } from '@stream-kit/plugin/action';
-import type { HandlerFieldVariable } from '@stream-kit/ui/types';
+import { extractCommandArgNames } from '@cuespark/core';
+import type { PluginAppApi } from '@cuespark/plugin';
+import { getGlobalVariables, mergeContextVariables } from '@cuespark/plugin/action';
+import type { HandlerFieldVariable } from '@cuespark/ui/types';
 
 const COMMAND_CONTEXT_FIELDS = [
 	'user',

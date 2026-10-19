@@ -1,4 +1,4 @@
-import type { PluginAppApi, PluginStore } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginStore } from '@cuespark/plugin';
 
 import type { QuoteRecord } from './types';
 

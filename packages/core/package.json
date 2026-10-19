@@ -1,17 +1,17 @@
 {
-	"name": "@stream-kit/core",
+	"name": "@cuespark/core",
 	"version": "0.2.0-alpha.11",
-	"description": "Platform-neutral runtime utilities for Stream Kit plugins",
+	"description": "Platform-neutral runtime utilities for Cuespark plugins",
 	"type": "module",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/stream-kit-app/app.git",
+		"url": "git+https://github.com/cuespark/app.git",
 		"directory": "packages/core"
 	},
-	"homepage": "https://docs.stream-kit.app/developers/plugin-api",
+	"homepage": "https://docs.cuespark.app/developers/plugin-api",
 	"bugs": {
-		"url": "https://github.com/stream-kit-app/app/issues"
+		"url": "https://github.com/cuespark/app/issues"
 	},
 	"publishConfig": {
 		"access": "public"
@@ -47,7 +47,7 @@
 		}
 	},
 	"devDependencies": {
-		"@stream-kit/app": "workspace:*",
+		"@cuespark/app": "workspace:*",
 		"@twurple/api": "^8.2.0",
 		"@twurple/auth": "^8.2.0",
 		"@twurple/chat": "^8.2.0",

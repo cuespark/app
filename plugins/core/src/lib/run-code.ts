@@ -1,11 +1,11 @@
-import type { HandlerTriggerContext } from '@stream-kit/core';
-import { contextToVariables } from '@stream-kit/core';
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { HandlerTriggerContext } from '@cuespark/core';
+import { contextToVariables } from '@cuespark/core';
+import type { PluginAppApi } from '@cuespark/plugin';
 import { transform } from 'sucrase';
 
 export const SCRIPT_TEMPLATE = `export default defineScript(async ({ app, context }) => {
 \tconst [{ trigger, data, actionVariables }] = context;
-\t// app: full Stream Kit API (toast, fs, plugins, actions, …)
+\t// app: full Cuespark API (toast, fs, plugins, actions, …)
 \t// trigger: ID of the trigger that fired
 \t// data: trigger payload (typed in the editor when triggers are configured)
 \t// actionVariables: mutable action-scoped variables for this run

@@ -1,4 +1,4 @@
-import type { ConditionDefinition, FieldValue } from '@stream-kit/plugin';
+import type { ConditionDefinition, FieldValue } from '@cuespark/plugin';
 
 import { getValueAtPath } from './json-path';
 import { matchText } from './match-text';

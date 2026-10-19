@@ -1,23 +1,23 @@
-<img src="banner.png" alt="Stream Kit" width="100%" />
+<img src="banner.png" alt="Cuespark" width="100%" />
 
-[![Version](https://img.shields.io/badge/version-0.1.0--alpha.0-blue)](https://github.com/stream-kit-app/app)
+[![Version](https://img.shields.io/badge/version-0.1.0--alpha.0-blue)](https://github.com/cuespark/app)
 [![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)](#current-status)
 [![License](https://img.shields.io/badge/license-Source%20Available-orange)](#license)
 
 > [!WARNING]
 > **Work in progress**
 >
-> Stream Kit is in **active development**. Features, APIs, and the user interface may change at any time. Not everything described below is fully implemented or stable yet.
+> Cuespark is in **active development**. Features, APIs, and the user interface may change at any time. Not everything described below is fully implemented or stable yet.
 >
 > Treat the app as an **experimental project** for now — not a production-ready tool.
 
-**Stream Kit** is a desktop application for streamers who want to automate, extend, and personalize their live streams. The app combines a powerful **action system** (when X happens → do Y) with a **plugin architecture**, so you can connect and extend Twitch, YouTube, and other services without building everything yourself.
+**Cuespark** is a desktop automation platform: when something happens, do something. It combines a powerful **action system** (triggers → conditions → handlers) with a **plugin architecture**, so you can wire up Twitch, YouTube, Discord, OBS, Stream Deck, webhooks, hotkeys and anything else without building everything yourself.
 
-Think of Stream Kit as a central hub for stream automation: from chat reactions and TTS to moderation, polls, and channel points — all configurable through a visual interface.
+Think of Cuespark as the central hub for your automations. Live streaming is the first thing it is great at — chat reactions, TTS, moderation, polls, channel points — but the same engine runs Discord bots, OBS scenes, desktop hotkeys and webhooks, all configurable through a visual interface.
 
 ## Table of contents
 
-- [What can Stream Kit do?](#what-can-stream-kit-do)
+- [What can Cuespark do?](#what-can-cuespark-do)
     - [Actions](#actions--the-heart-of-the-app)
     - [Plugins](#plugins--platforms-and-extensions)
     - [Bot & commands](#bot--commands)
@@ -29,7 +29,7 @@ Think of Stream Kit as a central hub for stream automation: from chat reactions 
 - [Current status](#current-status)
 - [License](#license)
 
-## What can Stream Kit do?
+## What can Cuespark do?
 
 ### Actions — the heart of the app
 
@@ -45,7 +45,7 @@ Actions are grouped, stored in a local database, and activated automatically whe
 
 ### Plugins — platforms and extensions
 
-Stream Kit is built around plugins. Each plugin can register triggers, handlers, settings, and its own API.
+Cuespark is built around plugins. Each plugin can register triggers, handlers, settings, and its own API.
 
 #### Built-in plugins
 
@@ -62,11 +62,11 @@ Stream Kit is built around plugins. Each plugin can register triggers, handlers,
 You can also install **external plugins** as `.zip` files from the Plugins page.
 
 > [!TIP]
-> Want to build your own plugin? Use the [plugin-starter](https://github.com/stream-kit-app/plugin-starter/generate) GitHub template. Install `@stream-kit/plugin` and `@stream-kit/core` from npm for types and runtime helpers. Add `@stream-kit/ui` when you build custom Svelte views.
+> Want to build your own plugin? Use the [plugin-starter](https://github.com/cuespark/plugin-starter/generate) GitHub template. Install `@cuespark/plugin` and `@cuespark/core` from npm for types and runtime helpers. Add `@cuespark/ui` when you build custom Svelte views.
 
 ### Bot & commands
 
-Chat bot features are managed by the **Bot** plugin (`@stream-kit/plugin-bot`): custom commands, timers, moderation, custom roles, and built-in system commands. Open **Bot** in the sidebar (Overview, Commands, Timers, Moderation, Roles).
+Chat bot features are managed by the **Bot** plugin (`@cuespark/plugin-bot`): custom commands, timers, moderation, custom roles, and built-in system commands. Open **Bot** in the sidebar (Overview, Commands, Timers, Moderation, Roles).
 
 Use **Actions** for event-driven automation (triggers, conditions, handlers). Use **Bot → Commands** for chat-triggered shortcuts with their own handler lists.
 
@@ -81,7 +81,7 @@ Use **Actions** for event-driven automation (triggers, conditions, handlers). Us
 
 ## Who is this for?
 
-| Audience        | What Stream Kit offers                                                                             |
+| Audience        | What Cuespark offers                                                                             |
 | --------------- | -------------------------------------------------------------------------------------------------- |
 | **Streamers**   | More control over chat, automations, and interactions — without complex scripts or scattered tools |
 | **Power users** | Conditional logic: if this and that, then that                                                     |
@@ -104,7 +104,7 @@ The goal is not to replace existing tools one-to-one, but to provide an **open, 
 ## Project structure
 
 ```
-stream-kit/
+cuespark/
 ├── packages/
 │   ├── app/              # Main application (SvelteKit + Tauri)
 │   ├── core/             # Shared utilities (e.g. variable interpolation)
@@ -112,7 +112,7 @@ stream-kit/
 │   ├── app-types/        # Type-only exports for plugin authors
 │   └── plugin-template/  # Internal dev copy of plugin-starter template
 ├── plugins/
-│   ├── core/             # Handlers plugin (audio, scripts) — npm: @stream-kit/plugin-handlers
+│   ├── core/             # Handlers plugin (audio, scripts) — npm: @cuespark/plugin-handlers
 │   ├── commands/         # Chat commands plugin
 │   ├── twitch/           # Twitch plugin
 │   ├── youtube/          # YouTube plugin
@@ -170,7 +170,7 @@ pnpm run dev:packages   # Package/plugin watchers only
 ## Current status
 
 > [!CAUTION]
-> Stream Kit is at version **0.1.0**. The limitations below apply until a stable release is available.
+> Cuespark is at version **0.1.0**. The limitations below apply until a stable release is available.
 
 | Topic             | Status                                                                       |
 | ----------------- | ---------------------------------------------------------------------------- |

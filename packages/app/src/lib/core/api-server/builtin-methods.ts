@@ -59,7 +59,7 @@ export function registerBuiltinApiMethods(
 	}
 ): void {
 	router.register('server.hello', () => ({
-		name: 'Stream Kit API',
+		name: 'Cuespark API',
 		version: 1
 	}));
 

@@ -1,5 +1,5 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
-import type { HandlerDefinitionProps } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
+import type { HandlerDefinitionProps } from '@cuespark/plugin';
 
 import { getFieldValue, resolveFieldText } from '../../get-field-value';
 import { resolveBroadcasterId } from '../../lib/handler-helpers';

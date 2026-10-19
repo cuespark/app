@@ -1,4 +1,4 @@
-declare module '@stream-kit/core' {
+declare module '@cuespark/core' {
 	export function interpolateVariables(
 		template: string,
 		variables: Record<string, unknown>

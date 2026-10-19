@@ -565,7 +565,7 @@ function main() {
 		path.join(docsApiDir, 'index.mdx'),
 		`---
 title: API Reference
-description: Complete reference of Stream Kit triggers and handlers with stable IDs and variables.
+description: Complete reference of Cuespark triggers and handlers with stable IDs and variables.
 ---
 
 # API Reference

@@ -13,7 +13,7 @@ import type {
 
 import { createAiError } from './ai-error';
 
-/** Status codes of the Stream Kit cloud AI routes (`site/pb/pb_hooks/shared/ai-core.js`). */
+/** Status codes of the Cuespark cloud AI routes (`site/pb/pb_hooks/shared/ai-core.js`). */
 function codeForStatus(status: number): AiErrorCode {
 	switch (status) {
 		case 400:
@@ -33,9 +33,9 @@ function codeForStatus(status: number): AiErrorCode {
 	}
 }
 
-/** Runs AI tasks on the Stream Kit cloud with the signed-in account's AI credits. */
+/** Runs AI tasks on the Cuespark cloud with the signed-in account's AI credits. */
 export class CloudAiProvider implements AiProvider {
-	readonly id = 'stream-kit-cloud';
+	readonly id = 'cuespark-cloud';
 	readonly metered = true;
 
 	#auth: Auth;

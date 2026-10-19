@@ -1,5 +1,5 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
-import type { Action, ActionTrigger } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
+import type { Action, ActionTrigger } from '@cuespark/plugin';
 
 import type { WsConnectionStateContext } from '../contexts';
 

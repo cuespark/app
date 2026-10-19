@@ -4,10 +4,10 @@
 
 	import Icon from '@iconify/svelte';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Panel } from '@stream-kit/ui/blueprint';
-	import { Button } from '@stream-kit/ui/button';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Panel } from '@cuespark/ui/blueprint';
+	import { Button } from '@cuespark/ui/button';
 
 	import MarkdownContent from '#lib/components/plugins/markdown-content.svelte';
 	import ReviewForm from '#lib/components/plugins/review-form.svelte';
@@ -34,10 +34,10 @@
 </script>
 
 <svelte:head>
-	<title>{plugin.name} — Stream Kit Plugins</title>
+	<title>{plugin.name} — Cuespark Plugins</title>
 	<meta
 		name="description"
-		content={plugin.description || `${plugin.name} plugin for Stream Kit`}
+		content={plugin.description || `${plugin.name} plugin for Cuespark`}
 	/>
 </svelte:head>
 
@@ -91,9 +91,9 @@
 						<span>No ratings yet</span>
 					{/if}
 				</div>
-				{#if plugin.streamKitVersion}
+				{#if plugin.cuesparkVersion}
 					<Badge variant="outline" size="sm" class="text-muted-foreground">
-						Requires Stream Kit {plugin.streamKitVersion}
+						Requires Cuespark {plugin.cuesparkVersion}
 					</Badge>
 				{/if}
 			</div>

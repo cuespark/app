@@ -1,4 +1,4 @@
-import type { PluginAppApi, PluginAppRecordCollectionApi, PluginStore } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginAppRecordCollectionApi, PluginStore } from '@cuespark/plugin';
 
 import {
 	DEFAULT_RANKINGS_SETTINGS,

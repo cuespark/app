@@ -6,7 +6,7 @@ import { Action, Actions } from './action.svelte';
 
 export { Action, Actions, ActionHandler, ActionTrigger, type ActionProps };
 export { HandlerDefinition, HandlerDefinitions } from './handler';
-export { interpolateVariables } from '@stream-kit/core';
+export { interpolateVariables } from '@cuespark/core';
 export type {
 	HandlerFieldDefinition,
 	HandlerFieldInstance,

@@ -11,7 +11,7 @@ const MAX_CATALOG_CHARS = 400000;
 const MAX_ATTEMPT_CHARS = 60000;
 const MAX_ERRORS = 50;
 
-const SYSTEM_PROMPT = `You build automations ("actions") for Stream Kit, a desktop streaming toolkit.
+const SYSTEM_PROMPT = `You build automations ("actions") for Cuespark, a desktop streaming toolkit.
 The user describes an automation in natural language (often Dutch or English). You return one action as JSON matching the output schema.
 
 An action has:

@@ -1,6 +1,6 @@
 import { PersistedState } from 'runed';
 
-const STORAGE_KEY = 'stream-kit:action-groups-collapsed';
+const STORAGE_KEY = 'cuespark:action-groups-collapsed';
 
 type CollapsedGroups = Record<string, boolean>;
 

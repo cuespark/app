@@ -1,5 +1,5 @@
 import type { ChatMessageContext } from '../contexts';
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 import type { ChatClient, ChatMessage } from '@twurple/chat';
 
 import { getBroadcasterId } from './broadcaster';
@@ -9,8 +9,8 @@ import { chatMessageToContext } from './variables';
 
 /** TEMPORARY diagnostics, written by the app to AppData/logs/debug-trace.log. */
 function trace(message: string, data?: unknown): void {
-	(globalThis as { __streamKitTrace?: (scope: string, message: string, data?: unknown) => void })
-		.__streamKitTrace?.('twitch', message, data);
+	(globalThis as { __cuesparkTrace?: (scope: string, message: string, data?: unknown) => void })
+		.__cuesparkTrace?.('twitch', message, data);
 }
 
 type RawMessageHandler = (context: ChatMessageContext) => void;

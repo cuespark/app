@@ -188,14 +188,14 @@ function migratePluginStoreMapsKey(store) {
 
 function defaultDbPath() {
 	if (process.platform === 'win32') {
-		return join(process.env.APPDATA ?? join(homedir(), 'AppData', 'Roaming'), 'app.stream-kit', 'app.db');
+		return join(process.env.APPDATA ?? join(homedir(), 'AppData', 'Roaming'), 'app.cuespark', 'app.db');
 	}
 
 	if (process.platform === 'darwin') {
-		return join(homedir(), 'Library', 'Application Support', 'app.stream-kit', 'app.db');
+		return join(homedir(), 'Library', 'Application Support', 'app.cuespark', 'app.db');
 	}
 
-	return join(homedir(), '.local', 'share', 'app.stream-kit', 'app.db');
+	return join(homedir(), '.local', 'share', 'app.cuespark', 'app.db');
 }
 
 function defaultAppDataDir() {
@@ -206,10 +206,10 @@ function parseArgs(argv) {
 	const dbFlagIndex = argv.indexOf('--db');
 	const appDataDir =
 		process.platform === 'win32'
-			? join(process.env.APPDATA ?? join(homedir(), 'AppData', 'Roaming'), 'app.stream-kit')
+			? join(process.env.APPDATA ?? join(homedir(), 'AppData', 'Roaming'), 'app.cuespark')
 			: process.platform === 'darwin'
-				? join(homedir(), 'Library', 'Application Support', 'app.stream-kit')
-				: join(homedir(), '.local', 'share', 'app.stream-kit');
+				? join(homedir(), 'Library', 'Application Support', 'app.cuespark')
+				: join(homedir(), '.local', 'share', 'app.cuespark');
 
 	if (dbFlagIndex === -1) {
 		return { dbPath: join(appDataDir, 'app.db'), appDataDir };

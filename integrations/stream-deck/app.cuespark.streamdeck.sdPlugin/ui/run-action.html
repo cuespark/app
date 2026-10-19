@@ -2,7 +2,7 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<title>Dial Control</title>
+		<title>Run Action</title>
 		<link rel="stylesheet" href="pi.css" />
 		<script src="sdpi-components.js"></script>
 	</head>
@@ -23,20 +23,17 @@
 			</sdpi-checkbox>
 		</sdpi-item>
 
-		<div class="pi-section">Dial</div>
+		<div class="pi-section">Action</div>
 		<sdpi-item label="Action ID">
-			<sdpi-textfield setting="actionId" placeholder="Optional"></sdpi-textfield>
-		</sdpi-item>
-		<sdpi-item label="Run on rotate">
-			<sdpi-checkbox setting="runActionOnRotate">Run action when the dial rotates</sdpi-checkbox>
+			<sdpi-textfield setting="actionId" placeholder="42"></sdpi-textfield>
 		</sdpi-item>
 		<sdpi-item label="Alias">
-			<sdpi-textfield setting="alias" placeholder="volume-dial"></sdpi-textfield>
+			<sdpi-textfield setting="alias" placeholder="scene-brb"></sdpi-textfield>
 		</sdpi-item>
 
 		<div class="pi-note">
-			Dial events are always reported to Stream Kit. Set an action ID if you also want Stream Kit to run
-			an action on push or rotate.
+			Enable <strong>Settings → API Server</strong> in Cuespark, paste the access token above, then set
+			the numeric action ID from Actions. An optional alias lets Cuespark handlers target this key.
 		</div>
 	</body>
 </html>

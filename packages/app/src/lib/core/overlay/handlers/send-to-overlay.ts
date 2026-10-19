@@ -8,7 +8,7 @@ import type {
 } from '../../action/handler/types';
 import type { HandlerFieldValue, ResolvedHandlerFieldDefinition } from '../../action/handler/field';
 import { getHandlerFieldDefinition, getHandlerFieldValue, resolveOneOfFieldValue } from '../../action/handler-field';
-import { interpolateVariables, isOneOfFieldValue } from '@stream-kit/core';
+import { interpolateVariables, isOneOfFieldValue } from '@cuespark/core';
 
 const JSON_NUMBER_PATTERN = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/;
 const SINGLE_VARIABLE_PATTERN = /^\{([a-zA-Z_][a-zA-Z0-9_]*)\}$/;

@@ -8,7 +8,7 @@
 @custom-variant light (&:where(.light, .light *));
 
 /*
- * Stream Kit palette — copy of packages/app/src/routes/layout.css (keep in sync, see theme-tokens.mdc).
+ * Cuespark palette — copy of packages/app/src/routes/layout.css (keep in sync, see theme-tokens.mdc).
  * Dark is the default; `.light` (set by next-themes on <html>) mirrors the scales like the app does.
  */
 @theme {
@@ -30,7 +30,7 @@
   --color-primary-300: oklch(0.54 0.17 280);
   --color-primary-400: oklch(0.46 0.18 280);
 
-  --color-brand-500: #fffa00;
+  --color-brand-500: #ffb400;
 
   --color-background: var(--color-dark-950);
   --color-foreground: oklch(0.98 0.003 275);
@@ -106,7 +106,7 @@
   --color-sidebar: oklch(0.965 0.004 275);
 }
 
-/* Fumadocs tokens mapped onto the Stream Kit palette (both themes resolve through the tokens above). */
+/* Fumadocs tokens mapped onto the Cuespark palette (both themes resolve through the tokens above). */
 :root,
 .dark,
 .light {
@@ -161,7 +161,7 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0 !important;
 }
 
-/* Eyebrow — mono section label, same recipe as @stream-kit/ui Eyebrow */
+/* Eyebrow — mono section label, same recipe as @cuespark/ui Eyebrow */
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: 11px;

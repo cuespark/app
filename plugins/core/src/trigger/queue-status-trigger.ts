@@ -1,5 +1,5 @@
-import type { ActionQueueEvent, ActionQueueEventContext, PluginAppApi } from '@stream-kit/plugin';
-import type { TriggerDefinitionProps } from '@stream-kit/plugin';
+import type { ActionQueueEvent, ActionQueueEventContext, PluginAppApi } from '@cuespark/plugin';
+import type { TriggerDefinitionProps } from '@cuespark/plugin';
 
 import { evaluateQueueFilterMatch, queueFilterCondition } from '../lib/queue-conditions';
 import { createActivate, createDeactivate, createOnTest, evaluateWith } from '../lib/trigger-helpers';

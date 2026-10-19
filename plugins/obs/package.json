@@ -1,5 +1,5 @@
 {
-	"name": "@stream-kit/plugin-obs",
+	"name": "@cuespark/plugin-obs",
 	"version": "0.2.0-alpha.7",
 	"type": "module",
 	"license": "SEE LICENSE IN LICENSE",
@@ -18,12 +18,12 @@
 		"dev": "vite build --config vite.build.config.js --watch"
 	},
 	"dependencies": {
-		"@stream-kit/core": "workspace:*",
+		"@cuespark/core": "workspace:*",
 		"obs-websocket-js": "^5.0.8"
 	},
 	"devDependencies": {
-		"@stream-kit/app": "workspace:*",
-		"@stream-kit/plugin": "workspace:*",
+		"@cuespark/app": "workspace:*",
+		"@cuespark/plugin": "workspace:*",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"svelte": "^5.57.1",
 		"typescript": "~6.0.3",

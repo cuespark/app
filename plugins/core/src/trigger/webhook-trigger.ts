@@ -1,4 +1,4 @@
-import type { Action, ActionTrigger, TriggerDefinitionProps } from '@stream-kit/plugin';
+import type { Action, ActionTrigger, TriggerDefinitionProps } from '@cuespark/plugin';
 
 import type { WebhookEventContext } from '../contexts';
 import { createOnTest, evaluateWith } from '../lib/trigger-helpers';

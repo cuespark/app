@@ -18,10 +18,10 @@
 		ResolvedConditionDefinition,
 		SelectItemsSource
 	} from '#lib/core/action/trigger/condition.js';
-	import type { PluginAppApi } from '@stream-kit/plugin';
+	import type { PluginAppApi } from '@cuespark/plugin';
 	import type { FormEventHandler } from 'svelte/elements';
 
-	import { tooltip } from '@stream-kit/ui/attachments';
+	import { tooltip } from '@cuespark/ui/attachments';
 	import {
 		InputCheckbox,
 		InputCode,
@@ -36,7 +36,7 @@
 		InputTextVariables,
 		InputOneOf,
 		InputSlider
-	} from '@stream-kit/ui/input';
+	} from '@cuespark/ui/input';
 
 	import ConditionGroup from './condition-group.svelte';
 	import HandlerSubFieldInput from './handler-sub-field-input.svelte';

@@ -1,6 +1,6 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
-import type { ConditionGroupNode, TriggerDefinitionProps } from '@stream-kit/plugin';
-import type { ResolvedConditionDefinition } from '@stream-kit/plugin/action';
+import type { PluginAppApi } from '@cuespark/plugin';
+import type { ConditionGroupNode, TriggerDefinitionProps } from '@cuespark/plugin';
+import type { ResolvedConditionDefinition } from '@cuespark/plugin/action';
 
 import type { ModerationRules } from '../moderation/app/lib/moderation-rules.svelte';
 import type { ChatModerationContext } from '../lib/moderation-engine';

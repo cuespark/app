@@ -3,7 +3,7 @@ import type {
 	PluginSettingsFieldItem,
 	SettingsFieldValue,
 	SpeechConfig
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
 export const PLUGIN_KEY = 'voice';
 
@@ -186,7 +186,7 @@ function settingsFields(app: PluginAppApi): PluginSettingsFieldItem[] {
 				{
 					type: 'switch',
 					key: 'listen-on-start',
-					name: 'Start listening when Stream Kit starts',
+					name: 'Start listening when Cuespark starts',
 					defaultValue: true
 				}
 			]

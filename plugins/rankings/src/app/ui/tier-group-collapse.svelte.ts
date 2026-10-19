@@ -1,6 +1,6 @@
 import { PersistedState } from 'runed';
 
-const STORAGE_KEY = 'stream-kit:rankings-tiers-collapsed';
+const STORAGE_KEY = 'cuespark:rankings-tiers-collapsed';
 
 type CollapsedGroups = Record<string, boolean>;
 

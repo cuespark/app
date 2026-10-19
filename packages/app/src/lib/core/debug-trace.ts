@@ -3,7 +3,7 @@ import { BaseDirectory, mkdir, writeTextFile } from '@tauri-apps/plugin-fs';
 /**
  * TEMPORARY diagnostics for the TTS queue stall. Appends timestamped lines to
  * AppData/logs/debug-trace.log so a release build can be inspected afterwards.
- * Plugins reach it through `globalThis.__streamKitTrace` (they can't import app code).
+ * Plugins reach it through `globalThis.__cuesparkTrace` (they can't import app code).
  * Also mirrors console.warn / console.error into the file. Remove once resolved.
  */
 
@@ -13,7 +13,7 @@ const FLUSH_DELAY_MS = 1_000;
 type TraceFn = (scope: string, message: string, data?: unknown) => void;
 
 declare global {
-	var __streamKitTrace: TraceFn | undefined;
+	var __cuesparkTrace: TraceFn | undefined;
 }
 
 let pending: string[] = [];
@@ -94,7 +94,7 @@ export function installDebugTrace(): void {
 	}
 
 	installed = true;
-	globalThis.__streamKitTrace = trace;
+	globalThis.__cuesparkTrace = trace;
 
 	for (const level of ['warn', 'error'] as const) {
 		const original = console[level].bind(console);

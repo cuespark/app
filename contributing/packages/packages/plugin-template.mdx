@@ -1,15 +1,15 @@
 ---
-title: "@stream-kit/plugin-template"
+title: "@cuespark/plugin-template"
 description: "Internal development copy of the public plugin-starter template. External authors should use the GitHub template repository."
 ---
 
-# @stream-kit/plugin-template
+# @cuespark/plugin-template
 
-Internal development copy of the public [plugin-starter](https://github.com/stream-kit-app/plugin-starter) template. Demonstrates handlers, settings, menu pages with every supported block type, and packaging for distribution.
+Internal development copy of the public [plugin-starter](https://github.com/cuespark/plugin-starter) template. Demonstrates handlers, settings, menu pages with every supported block type, and packaging for distribution.
 
 **Location:** `packages/plugin-template/` (monorepo only)  
-**Public template:** [stream-kit-app/plugin-starter](https://github.com/stream-kit-app/plugin-starter/generate)  
-**NPM SDK:** `@stream-kit/plugin`, `@stream-kit/core`, `@stream-kit/ui` (published to npm)
+**Public template:** [cuespark/plugin-starter](https://github.com/cuespark/plugin-starter/generate)  
+**NPM SDK:** `@cuespark/plugin`, `@cuespark/core`, `@cuespark/ui` (published to npm)
 
 ## What it includes
 
@@ -28,7 +28,7 @@ Plugin key: `hello-world`
 
 **New to plugin development?** Start with [Plugin getting started](/docs/plugins/getting-started).
 
-1. External authors: create a repo from [plugin-starter](https://github.com/stream-kit-app/plugin-starter/generate).
+1. External authors: create a repo from [plugin-starter](https://github.com/cuespark/plugin-starter/generate).
 2. Monorepo contributors: use `packages/plugin-template/` in-place for experimentation.
 
 3. Use [`src/minimal.ts`](../../packages/plugin-template/src/minimal.ts) as your starting point, or keep `src/index.ts` for the full block showcase.
@@ -45,7 +45,7 @@ pnpm install
 pnpm build
 ```
 
-6. Link in Stream Kit:
+6. Link in Cuespark:
    - Open **Plugins**, enable **Developer mode**
    - Click **Link dev plugin** and select this folder’s `manifest.json`
    - Enable the plugin and turn on **Dev mode** on the plugin card
@@ -55,11 +55,11 @@ When `pnpm dev` rebuilds `dist/index.js`, the app mirrors the output and reloads
 ## Example plugin shape
 
 ```ts
-import type { Plugin } from '@stream-kit/plugin';
+import type { Plugin } from '@cuespark/plugin';
 
 const plugin: Plugin = (app) => ({
 	name: 'Hello World',
-	description: 'Example Stream Kit plugin.',
+	description: 'Example Cuespark plugin.',
 	icon: 'ri:hand-heart-line',
 	handlers: [/* … */],
 	menuItems: [/* declarative pages */],
@@ -83,16 +83,16 @@ dist/
 
 External modules (not bundled):
 
-- `@stream-kit/plugin`, `@stream-kit/plugin/action`
-- `@stream-kit/core`
-- `svelte`, `@stream-kit/ui`, `bits-ui`, `runed`, `@iconify/svelte`
+- `@cuespark/plugin`, `@cuespark/plugin/action`
+- `@cuespark/core`
+- `svelte`, `@cuespark/ui`, `bits-ui`, `runed`, `@iconify/svelte`
 
 ## Package for distribution
 
 Monorepo copy:
 
 ```bash
-pnpm --filter @stream-kit/plugin-template package
+pnpm --filter @cuespark/plugin-template package
 ```
 
 Public template (standalone repo):
@@ -116,7 +116,7 @@ plugin.zip
     └── index.js
 ```
 
-Users install the zip from the **Plugins** page in Stream Kit.
+Users install the zip from the **Plugins** page in Cuespark.
 
 ## Scripts
 
@@ -131,9 +131,9 @@ Users install the zip from the **Plugins** page in Stream Kit.
 
 | Package | Role |
 |---------|------|
-| `@stream-kit/core` | Runtime helpers in handler logic |
-| `@stream-kit/plugin` (dev) | Types and API contract |
-| `@stream-kit/app` (dev) | Type resolution during development in the monorepo |
+| `@cuespark/core` | Runtime helpers in handler logic |
+| `@cuespark/plugin` (dev) | Types and API contract |
+| `@cuespark/app` (dev) | Type resolution during development in the monorepo |
 
 ## Further reading
 

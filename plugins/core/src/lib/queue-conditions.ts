@@ -1,6 +1,6 @@
-import type { ConditionDefinition, FieldValue, PluginAppApi } from '@stream-kit/plugin';
-import type { ActionQueueEventContext } from '@stream-kit/plugin';
-import type { HandlerFieldDefinition } from '@stream-kit/plugin';
+import type { ConditionDefinition, FieldValue, PluginAppApi } from '@cuespark/plugin';
+import type { ActionQueueEventContext } from '@cuespark/plugin';
+import type { HandlerFieldDefinition } from '@cuespark/plugin';
 
 const QUEUE_ANY = 'any';
 

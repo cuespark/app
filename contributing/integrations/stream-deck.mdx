@@ -5,14 +5,14 @@ description: Build and link the Elgato Stream Deck companion plugin in the monor
 
 # Stream Deck Elgato plugin
 
-The Stream Kit-side plugin lives at `plugins/stream-deck`. The Elgato companion (runs inside the Stream Deck app) lives at `integrations/stream-deck`.
+The Cuespark-side plugin lives at `plugins/stream-deck`. The Elgato companion (runs inside the Stream Deck app) lives at `integrations/stream-deck`.
 
 ## Commands
 
 ```bash
-pnpm --filter @stream-kit/streamdeck-plugin build
-pnpm --filter @stream-kit/streamdeck-plugin check
-pnpm --filter @stream-kit/streamdeck-plugin watch
+pnpm --filter @cuespark/streamdeck-plugin build
+pnpm --filter @cuespark/streamdeck-plugin check
+pnpm --filter @cuespark/streamdeck-plugin watch
 ```
 
 Install the [Stream Deck CLI](https://github.com/elgatosf/cli) for linking:
@@ -20,14 +20,14 @@ Install the [Stream Deck CLI](https://github.com/elgatosf/cli) for linking:
 ```bash
 npm i -g @elgato/cli
 streamdeck dev
-pnpm --filter @stream-kit/streamdeck-plugin run link
-pnpm --filter @stream-kit/streamdeck-plugin run restart
+pnpm --filter @cuespark/streamdeck-plugin run link
+pnpm --filter @cuespark/streamdeck-plugin run restart
 ```
 
-`streamdeck restart` requires **developer mode** (`streamdeck dev`). Plugin logs: `integrations/stream-deck/app.stream-kit.streamdeck.sdPlugin/logs/`.
+`streamdeck restart` requires **developer mode** (`streamdeck dev`). Plugin logs: `integrations/stream-deck/app.cuespark.streamdeck.sdPlugin/logs/`.
 
 Icons are generated with `node integrations/stream-deck/scripts/generate-icons.mjs`.
 
 ## Protocol
 
-The Elgato plugin connects to Stream Kit’s API Server (`ws://host:port/ws?token=…`), calls `actions.runById` / `plugin:stream-deck:*`, and subscribes to `plugin:stream-deck.*` for key feedback.
+The Elgato plugin connects to Cuespark’s API Server (`ws://host:port/ws?token=…`), calls `actions.runById` / `plugin:stream-deck:*`, and subscribes to `plugin:stream-deck.*` for key feedback.

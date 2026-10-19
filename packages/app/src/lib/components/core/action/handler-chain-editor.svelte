@@ -5,8 +5,8 @@
 		HandlerChainFormErrors
 	} from './handler-chain-editor.types';
 	import type { TranslateFn } from './resolve-translate';
-	import type { PluginAppApi } from '@stream-kit/plugin';
-	import type { HandlerFieldVariable } from '@stream-kit/ui/types';
+	import type { PluginAppApi } from '@cuespark/plugin';
+	import type { HandlerFieldVariable } from '@cuespark/ui/types';
 	import type { ActionHandler, HandlerBranch } from '#lib/core/action/action-handler.svelte.js';
 	import type { Action } from '#lib/core/action/action.svelte.js';
 	import type { HandlerDndLayout } from '#lib/core/action/handler-chain-dnd.js';
@@ -21,9 +21,9 @@
 	import { watch } from 'runed';
 	import { untrack } from 'svelte';
 
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { Label } from '@stream-kit/ui/input';
-	import { VariablePopover } from '@stream-kit/ui/variable-popover';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { Label } from '@cuespark/ui/input';
+	import { VariablePopover } from '@cuespark/ui/variable-popover';
 
 	import {
 		applyHandlerDndLayout,

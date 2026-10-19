@@ -13,10 +13,10 @@
 @custom-variant has-focus (&:has(:focus));
 
 /*
- * Stream Kit palette
+ * Cuespark palette
  * dark scale — deep ink (indigo-tinted graphite, hue 275; chroma grows toward the dark end)
  * primary scale — soft indigo (hue 280) for UI; complements the yellow brand
- * brand scale — logo yellow (#fffa00 at 500) for logo/marketing only
+ * brand scale — logo amber (#ffb400 at 500) for logo/marketing only
  * Secondary: soft orchid — badges, secondary actions, highlights
  * success scale — vivid emerald (hue 152)
  * warning scale — warm amber (hue 85)
@@ -49,18 +49,18 @@
 	--color-primary-900: oklch(0.11 0.08 280);
 	--color-primary-950: oklch(0.06 0.06 280);
 
-	/* brand scale — 500 is exactly #fffa00; shades derived via color-mix */
-	--color-brand-50: color-mix(in srgb, #fffa00 12%, white);
-	--color-brand-100: color-mix(in srgb, #fffa00 25%, white);
-	--color-brand-200: color-mix(in srgb, #fffa00 38%, white);
-	--color-brand-300: color-mix(in srgb, #fffa00 52%, white);
-	--color-brand-400: color-mix(in srgb, #fffa00 75%, white);
-	--color-brand-500: #fffa00;
-	--color-brand-600: color-mix(in srgb, #fffa00 88%, black);
-	--color-brand-700: color-mix(in srgb, #fffa00 72%, black);
-	--color-brand-800: color-mix(in srgb, #fffa00 56%, black);
-	--color-brand-900: color-mix(in srgb, #fffa00 40%, black);
-	--color-brand-950: color-mix(in srgb, #fffa00 24%, black);
+	/* brand scale — 500 is exactly #ffb400; shades derived via color-mix */
+	--color-brand-50: color-mix(in srgb, #ffb400 12%, white);
+	--color-brand-100: color-mix(in srgb, #ffb400 25%, white);
+	--color-brand-200: color-mix(in srgb, #ffb400 38%, white);
+	--color-brand-300: color-mix(in srgb, #ffb400 52%, white);
+	--color-brand-400: color-mix(in srgb, #ffb400 75%, white);
+	--color-brand-500: #ffb400;
+	--color-brand-600: color-mix(in srgb, #ffb400 88%, black);
+	--color-brand-700: color-mix(in srgb, #ffb400 72%, black);
+	--color-brand-800: color-mix(in srgb, #ffb400 56%, black);
+	--color-brand-900: color-mix(in srgb, #ffb400 40%, black);
+	--color-brand-950: color-mix(in srgb, #ffb400 24%, black);
 
 	/* success scale — chroma tapers at extremes, peaks around 300–400 */
 	--color-success-50: oklch(0.78 0.06 152);
@@ -376,7 +376,7 @@
 
 	/* Monaco hover/suggest/context menus must sit above app modals (z-51) and expanded editors (z-60).
 	   Overflow host must carry `.monaco-editor` so Monaco's built-in suggest/hover CSS matches. */
-	.stream-kit-monaco-overflow-host.monaco-editor {
+	.cuespark-monaco-overflow-host.monaco-editor {
 		position: fixed;
 		inset: 0;
 		z-index: 200;
@@ -414,7 +414,7 @@
 		--vscode-textCodeBlock-background: #1f2937;
 	}
 
-	html[data-theme='light'] .stream-kit-monaco-overflow-host.monaco-editor {
+	html[data-theme='light'] .cuespark-monaco-overflow-host.monaco-editor {
 		color: #1f2937;
 		--vscode-editorWidget-background: #ffffff;
 		--vscode-editorWidget-foreground: #1f2937;
@@ -447,15 +447,15 @@
 		--vscode-textCodeBlock-background: #f3f4f6;
 	}
 
-	.stream-kit-monaco-overflow-host > * {
+	.cuespark-monaco-overflow-host > * {
 		pointer-events: auto;
 	}
 
-	.stream-kit-monaco-overflow-host .suggest-widget,
-	.stream-kit-monaco-overflow-host .monaco-hover,
-	.stream-kit-monaco-overflow-host .parameter-hints-widget,
-	.stream-kit-monaco-overflow-host .overflowingContentWidgets,
-	.stream-kit-monaco-overflow-host .overflowingOverlayWidgets,
+	.cuespark-monaco-overflow-host .suggest-widget,
+	.cuespark-monaco-overflow-host .monaco-hover,
+	.cuespark-monaco-overflow-host .parameter-hints-widget,
+	.cuespark-monaco-overflow-host .overflowingContentWidgets,
+	.cuespark-monaco-overflow-host .overflowingOverlayWidgets,
 	.suggest-widget,
 	.parameter-hints-widget,
 	.monaco-hover,

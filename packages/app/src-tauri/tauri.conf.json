@@ -1,8 +1,8 @@
 {
 	"$schema": "https://schema.tauri.app/config/2",
-	"productName": "Stream Kit",
+	"productName": "Cuespark",
 	"version": "0.1.0-alpha.26",
-	"identifier": "app.stream-kit",
+	"identifier": "app.cuespark",
 	"build": {
 		"beforeDevCommand": "pnpm dev:vite",
 		"devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
 		"windows": [
 			{
 				"label": "main",
-				"title": "Stream Kit",
+				"title": "Cuespark",
 				"width": 300,
 				"height": 340,
 				"center": true,
@@ -35,7 +35,7 @@
 	},
 	"bundle": {
 		"active": true,
-		"publisher": "Stream Kit B.V.",
+		"publisher": "Cuespark",
 		"targets": [
 			"nsis",
 			"msi"
@@ -53,7 +53,7 @@
 		"updater": {
 			"pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDUwMTA4NkM5RkI1NkMyODEKUldTQndsYjd5WVlRVU9jV0VmT21jWGZHMEZ6RUhlYlRGdTM2RE12dk1QSDgwM1pQQ0hxZUFBdmoK",
 			"endpoints": [
-				"https://github.com/stream-kit-app/app/releases/download/updater/latest.json"
+				"https://github.com/cuespark/app/releases/download/updater/latest.json"
 			],
 			"windows": {
 				"installMode": "passive"

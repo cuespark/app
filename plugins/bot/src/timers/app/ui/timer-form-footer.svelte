@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Timer } from '../lib/timer.svelte';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { getTimersService } from '../lib/get-timers';
 

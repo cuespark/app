@@ -4,9 +4,9 @@
 	import Icon from '@iconify/svelte';
 	import { goto } from '$app/navigation';
 
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
-	import { InputSelect, InputText, Label } from '@stream-kit/ui/input';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
+	import { InputSelect, InputText, Label } from '@cuespark/ui/input';
 
 	import {
 		PLUGIN_CATEGORIES,

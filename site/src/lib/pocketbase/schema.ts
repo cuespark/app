@@ -41,7 +41,7 @@ export const pluginVersionsSchema = z.object({
     id: z.string().regex(/^[a-z0-9]+$/).length(15).optional(),
     plugin: z.string().regex(/^[a-z0-9]+$/).length(15),
     version: z.string().min(1).max(5000),
-    streamKitVersion: z.string().min(1).max(5000),
+    cuesparkVersion: z.string().min(1).max(5000),
     entry: z.string().min(1).max(5000),
     changelog: z.string().optional(),
     isLatest: z.boolean().optional(),

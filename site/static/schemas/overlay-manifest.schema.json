@@ -1,15 +1,15 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
-	"$id": "https://stream-kit.app/schemas/overlay-manifest.schema.json",
-	"title": "Stream Kit overlay manifest",
-	"description": "Metadata for a Stream Kit overlay project. User settings values are stored in the Stream Kit app database; this file defines the schema and test handlers.",
+	"$id": "https://cuespark.app/schemas/overlay-manifest.schema.json",
+	"title": "Cuespark overlay manifest",
+	"description": "Metadata for a Cuespark overlay project. User settings values are stored in the Cuespark app database; this file defines the schema and test handlers.",
 	"type": "object",
 	"additionalProperties": false,
 	"required": ["id", "name", "framework", "expectedEvents"],
 	"properties": {
 		"$schema": {
 			"type": "string",
-			"description": "JSON Schema reference for editor autocomplete. Use https://stream-kit.app/schemas/overlay-manifest.schema.json or a local ./overlay-manifest.schema.json copy."
+			"description": "JSON Schema reference for editor autocomplete. Use https://cuespark.app/schemas/overlay-manifest.schema.json or a local ./overlay-manifest.schema.json copy."
 		},
 		"id": {
 			"type": "string",
@@ -20,7 +20,7 @@
 		"name": {
 			"type": "string",
 			"minLength": 1,
-			"description": "Display name shown in Stream Kit. Renaming in the app updates this field."
+			"description": "Display name shown in Cuespark. Renaming in the app updates this field."
 		},
 		"framework": {
 			"type": "string",
@@ -41,7 +41,7 @@
 		},
 		"outgoingEvents": {
 			"type": "array",
-			"description": "Event names this overlay sends to Stream Kit over WebSocket (excluding reserved overlay:settings).",
+			"description": "Event names this overlay sends to Cuespark over WebSocket (excluding reserved overlay:settings).",
 			"items": {
 				"type": "string",
 				"minLength": 1,
@@ -53,7 +53,7 @@
 		"version": {
 			"type": "integer",
 			"minimum": 0,
-			"description": "Increment when adding or changing settings fields. Stream Kit merges new defaults into saved user config."
+			"description": "Increment when adding or changing settings fields. Cuespark merges new defaults into saved user config."
 		},
 		"settings": {
 			"type": "array",

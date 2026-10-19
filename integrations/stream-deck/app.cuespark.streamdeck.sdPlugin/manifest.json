@@ -1,14 +1,14 @@
 {
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
-	"Name": "Stream Kit",
+	"Name": "Cuespark",
 	"Version": "0.1.0.0",
-	"Author": "Stream Kit",
-	"Category": "Stream Kit",
+	"Author": "Cuespark",
+	"Category": "Cuespark",
 	"CategoryIcon": "imgs/plugin/category-icon",
 	"CodePath": "bin/plugin.js",
-	"Description": "Trigger Stream Kit actions from your Stream Deck, fire Stream Kit triggers, and update keys from Stream Kit handlers.",
+	"Description": "Trigger Cuespark actions from your Stream Deck, fire Cuespark triggers, and update keys from Cuespark handlers.",
 	"Icon": "imgs/plugin/marketplace",
-	"UUID": "app.stream-kit.streamdeck",
+	"UUID": "app.cuespark.streamdeck",
 	"SDKVersion": 2,
 	"Software": {
 		"MinimumVersion": "6.9"
@@ -30,9 +30,9 @@
 	"Actions": [
 		{
 			"Name": "Run Action",
-			"UUID": "app.stream-kit.streamdeck.run-action",
+			"UUID": "app.cuespark.streamdeck.run-action",
 			"Icon": "imgs/actions/run/icon",
-			"Tooltip": "Run a Stream Kit action by id",
+			"Tooltip": "Run a Cuespark action by id",
 			"PropertyInspectorPath": "ui/run-action.html",
 			"Controllers": ["Keypad"],
 			"States": [
@@ -44,9 +44,9 @@
 		},
 		{
 			"Name": "Toggle Action",
-			"UUID": "app.stream-kit.streamdeck.toggle-action",
+			"UUID": "app.cuespark.streamdeck.toggle-action",
 			"Icon": "imgs/actions/toggle/icon",
-			"Tooltip": "Toggle between two Stream Kit actions",
+			"Tooltip": "Toggle between two Cuespark actions",
 			"PropertyInspectorPath": "ui/toggle-action.html",
 			"Controllers": ["Keypad"],
 			"States": [
@@ -64,9 +64,9 @@
 		},
 		{
 			"Name": "Dial Control",
-			"UUID": "app.stream-kit.streamdeck.dial-control",
+			"UUID": "app.cuespark.streamdeck.dial-control",
 			"Icon": "imgs/actions/dial/icon",
-			"Tooltip": "Report dial rotation and optionally run a Stream Kit action",
+			"Tooltip": "Report dial rotation and optionally run a Cuespark action",
 			"PropertyInspectorPath": "ui/dial-control.html",
 			"Controllers": ["Encoder"],
 			"Encoder": {

@@ -1,4 +1,4 @@
-import type { Plugin, PluginPageDefinition } from '@stream-kit/plugin';
+import type { Plugin, PluginPageDefinition } from '@cuespark/plugin';
 
 import VoiceSettingsPage from './app/ui/voice-settings-page.svelte';
 import {

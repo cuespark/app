@@ -1,5 +1,5 @@
-import type { ConditionDefinition } from '@stream-kit/plugin';
-import type { HandlerFieldDefinition } from '@stream-kit/plugin';
+import type { ConditionDefinition } from '@cuespark/plugin';
+import type { HandlerFieldDefinition } from '@cuespark/plugin';
 
 export function hotkeyCondition(): ConditionDefinition {
 	return {

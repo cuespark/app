@@ -1,4 +1,4 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 import type { EventSubWsListener } from '@twurple/eventsub-ws';
 
 import { getTwitch } from './plugin-api';

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Role } from '../lib/role.svelte';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { getRolesService } from '../lib/get-roles';
 

@@ -11,7 +11,7 @@ export type { ActionExecutionPhase, ActionExecutionState };
 // Overlapping trigger runs share one execution; reference-count them so the UI
 // is only reset after the last concurrent run finishes. Kept in a WeakMap rather
 // than as class fields so ActionExecution's public shape stays structurally
-// compatible with the type exported from `@stream-kit/core`.
+// compatible with the type exported from `@cuespark/core`.
 type RunBookkeeping = { activeRuns: number; resetToken: number };
 
 const runBookkeeping = new WeakMap<ActionExecution, RunBookkeeping>();

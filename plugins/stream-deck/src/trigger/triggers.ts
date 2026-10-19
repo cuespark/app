@@ -1,4 +1,4 @@
-import type { TriggerDefinitionProps } from '@stream-kit/plugin';
+import type { TriggerDefinitionProps } from '@cuespark/plugin';
 
 import { streamDeckFilterConditions, validateStreamDeckEvent } from '../lib/conditions';
 import { streamDeck } from '../lib/instances';

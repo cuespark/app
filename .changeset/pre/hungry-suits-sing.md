@@ -1,5 +1,5 @@
 ---
-'@stream-kit/docs': patch
+'@cuespark/docs': patch
 ---
 
 fix some build errors

@@ -1,4 +1,4 @@
-import type { HandlerFieldDefinition, PluginAppApi, SelectItem } from '@stream-kit/plugin';
+import type { HandlerFieldDefinition, PluginAppApi, SelectItem } from '@cuespark/plugin';
 
 import {
 	loadFilterItems,

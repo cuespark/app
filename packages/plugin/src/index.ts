@@ -196,7 +196,7 @@ export type {
 	SelectItemsSource
 } from '../../app/src/lib/core/action/trigger/condition';
 export * from './runtime-exports';
-export type { CommandMatch, ParsedCommandMessage } from '@stream-kit/core';
+export type { CommandMatch, ParsedCommandMessage } from '@cuespark/core';
 export type {
 	HandlerFieldDefinition,
 	HandlerFieldInstance,
@@ -212,7 +212,7 @@ export type {
 	TextSelectTextFieldValue,
 	VariableDefinition
 } from '../../app/src/lib/core/action/handler/field';
-export type { CronFieldKey, CronPreset } from '@stream-kit/core';
+export type { CronFieldKey, CronPreset } from '@cuespark/core';
 export type { PluginDbClient } from '../../app/src/lib/core/plugins/plugin-app-api.types';
 export type { FileHandle } from '../../app/src/lib/core/filesystem/file-handle';
 export {

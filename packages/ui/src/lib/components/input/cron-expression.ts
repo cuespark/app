@@ -1,4 +1,4 @@
-export type { CronFieldKey, CronPreset } from '@stream-kit/core';
+export type { CronFieldKey, CronPreset } from '@cuespark/core';
 export {
 	CRON_FIELD_COUNT,
 	CRON_FIELD_KEYS,
@@ -9,4 +9,4 @@ export {
 	isValidCronExpression,
 	normalizeCronExpression,
 	splitCronParts
-} from '@stream-kit/core';
+} from '@cuespark/core';

@@ -4,7 +4,7 @@ import type {
 	SelectItem,
 	SettingsContext,
 	SettingsVisibilityContext
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
 import { createVoiceOneOfField } from '../voice-one-of-field';
 import { fetchStreamElementsVoices } from './api';

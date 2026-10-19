@@ -1,6 +1,6 @@
 import type { ChatIntentContext } from '../../contexts';
 import type { IntentHub } from '../../lib/intent/intent-hub';
-import type { TriggerDefinitionProps } from '@stream-kit/plugin';
+import type { TriggerDefinitionProps } from '@cuespark/plugin';
 
 import {
 	intentConditionDefinitions,

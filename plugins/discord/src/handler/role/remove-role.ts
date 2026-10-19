@@ -1,4 +1,4 @@
-import type { HandlerDefinitionProps, PluginAppApi } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps, PluginAppApi } from '@cuespark/plugin';
 
 import { resolveFieldText } from '../../get-field-value';
 import { getDiscord } from '../../lib/plugin-api';

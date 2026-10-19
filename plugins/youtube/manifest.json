@@ -7,6 +7,6 @@
   "entry": "dist/index.js",
   "dependencies": [],
   "optionalDependencies": ["core"],
-  "streamKitVersion": ">=0.1.0",
-  "updateManifestUrl": "https://stream-kit.app/api/plugins/youtube/manifest.json"
+  "cuesparkVersion": ">=0.1.0",
+  "updateManifestUrl": "https://cuespark.app/api/plugins/youtube/manifest.json"
 }

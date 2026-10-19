@@ -1,5 +1,5 @@
-import { interpolateVariables } from '@stream-kit/core';
-import { type FieldValue } from '@stream-kit/plugin';
+import { interpolateVariables } from '@cuespark/core';
+import { type FieldValue } from '@cuespark/plugin';
 
 import { contextToVariables } from './lib/variables';
 

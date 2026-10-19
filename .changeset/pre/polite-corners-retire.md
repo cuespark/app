@@ -1,17 +1,17 @@
 ---
-'@stream-kit/script-api': minor
-'@stream-kit/plugin-websocket': minor
-'@stream-kit/plugin-rankings': minor
-'@stream-kit/plugin': minor
-'@stream-kit/plugin-discord': minor
-'@stream-kit/plugin-quotes': minor
-'@stream-kit/app': minor
-'@stream-kit/plugin-handlers': minor
-'@stream-kit/ui': minor
-'@stream-kit/plugin-bot': minor
-'@stream-kit/plugin-obs': minor
-'@stream-kit/plugin-tts': minor
-'@stream-kit/pocketbase': minor
+'@cuespark/script-api': minor
+'@cuespark/plugin-websocket': minor
+'@cuespark/plugin-rankings': minor
+'@cuespark/plugin': minor
+'@cuespark/plugin-discord': minor
+'@cuespark/plugin-quotes': minor
+'@cuespark/app': minor
+'@cuespark/plugin-handlers': minor
+'@cuespark/ui': minor
+'@cuespark/plugin-bot': minor
+'@cuespark/plugin-obs': minor
+'@cuespark/plugin-tts': minor
+'@cuespark/pocketbase': minor
 ---
 
 feat; cloud features, design updates and much more

@@ -11,7 +11,7 @@ hljs.registerLanguage('typescript', typescript);
 hljs.registerLanguage('ts', typescript);
 hljs.registerLanguage('json', json);
 
-const HIGHLIGHTED_ATTR = 'data-stream-kit-highlighted';
+const HIGHLIGHTED_ATTR = 'data-cuespark-highlighted';
 
 function highlightTooltipMarkup(container: ParentNode): void {
 	container.querySelectorAll('pre code').forEach((element) => {

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import { Eyebrow, Panel } from '@stream-kit/ui/blueprint';
+	import { Eyebrow, Panel } from '@cuespark/ui/blueprint';
 
-	import { cn } from '@stream-kit/plugin/utils';
+	import { cn } from '@cuespark/plugin/utils';
 
 	type Props = {
 		title: string;

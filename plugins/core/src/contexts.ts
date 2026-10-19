@@ -1,6 +1,6 @@
-import type { WebhookResponse } from '@stream-kit/plugin';
+import type { WebhookResponse } from '@cuespark/plugin';
 
-export type { ProcessEventContext, AppLifecycleContext, AppLifecycleEvent } from '@stream-kit/plugin';
+export type { ProcessEventContext, AppLifecycleContext, AppLifecycleEvent } from '@cuespark/plugin';
 
 export type ScheduleRepeat = 'once' | 'daily' | 'weekly';
 

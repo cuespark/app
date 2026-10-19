@@ -1,4 +1,4 @@
-import type { Plugin, PluginPageDefinition } from '@stream-kit/plugin';
+import type { Plugin, PluginPageDefinition } from '@cuespark/plugin';
 
 import StreamDeckPage from './app/ui/stream-deck-page.svelte';
 import { createSetButtonSettingsHandler } from './handler/set-button-settings';
@@ -33,7 +33,7 @@ const plugin: Plugin = (app) => {
 	return {
 		name: 'Stream Deck',
 		description:
-			'Connect Elgato Stream Deck to Stream Kit — run actions, fire triggers, and update keys.',
+			'Connect Elgato Stream Deck to Cuespark — run actions, fire triggers, and update keys.',
 		icon: 'ri:keyboard-box-line',
 		api: {
 			streamDeck

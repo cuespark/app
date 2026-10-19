@@ -60,7 +60,7 @@ export function openLoginModal(): void {
 	openAuthModal({
 		id: AUTH_LOGIN_MODAL_ID,
 		title: translate('Log in'),
-		description: translate('Sign in to your Stream Kit account.'),
+		description: translate('Sign in to your Cuespark account.'),
 		content: AuthLoginForm,
 		submitLabel: translate('Log in'),
 		isValid: (form) => form.email.trim().length > 0 && form.password.length > 0
@@ -81,7 +81,7 @@ export function openRegisterModal(): void {
 	openAuthModal({
 		id: AUTH_REGISTER_MODAL_ID,
 		title: translate('Create account'),
-		description: translate('Register a Stream Kit account to sync your profile.'),
+		description: translate('Register a Cuespark account to sync your profile.'),
 		content: AuthRegisterForm,
 		submitLabel: translate('Create account'),
 		isValid: (form) =>

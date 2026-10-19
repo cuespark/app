@@ -1,4 +1,4 @@
-import type { PluginAppApi, TriggerDefinitionProps } from '@stream-kit/plugin';
+import type { PluginAppApi, TriggerDefinitionProps } from '@cuespark/plugin';
 
 import type { MessageReceivedContext } from '../../contexts';
 import {

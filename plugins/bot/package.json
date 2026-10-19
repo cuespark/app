@@ -1,5 +1,5 @@
 {
-	"name": "@stream-kit/plugin-bot",
+	"name": "@cuespark/plugin-bot",
 	"version": "0.2.0-alpha.11",
 	"type": "module",
 	"license": "SEE LICENSE IN LICENSE",
@@ -21,14 +21,14 @@
 	"dependencies": {
 		"@dnd-kit-svelte/svelte": "^0.1.6",
 		"@dnd-kit/helpers": "^0.5.0",
-		"@stream-kit/core": "workspace:*",
+		"@cuespark/core": "workspace:*",
 		"runed": "^0.37.1"
 	},
 	"devDependencies": {
 		"@iconify/svelte": "^5.2.2",
-		"@stream-kit/app": "workspace:*",
-		"@stream-kit/plugin": "workspace:*",
-		"@stream-kit/ui": "workspace:*",
+		"@cuespark/app": "workspace:*",
+		"@cuespark/plugin": "workspace:*",
+		"@cuespark/ui": "workspace:*",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"svelte": "^5.57.1",
 		"typescript": "~6.0.3",

@@ -22,7 +22,7 @@ export type RemotePluginManifest = {
 	entry: string;
 	dependencies: string[];
 	optionalDependencies: string[];
-	streamKitVersion?: string;
+	cuesparkVersion?: string;
 	updateManifestUrl?: string;
 	downloadUrl?: string;
 	sha256?: string;
@@ -64,10 +64,10 @@ export function isUpdateAvailable(installedVersion: string, remoteVersion: strin
 }
 
 /**
- * Whether this app version meets a plugin's `streamKitVersion` constraint. Mirrors
+ * Whether this app version meets a plugin's `cuesparkVersion` constraint. Mirrors
  * `version_matches_requirement` in `src-tauri/src/plugins.rs`, which rejects the install.
  */
-export function isStreamKitVersionSupported(
+export function isCuesparkVersionSupported(
 	appVersion: string,
 	constraint: string | undefined
 ): boolean {
@@ -138,9 +138,9 @@ export async function checkPluginUpdate(
 	}
 
 	// The install would be rejected; offer it once the app itself has been updated.
-	if (!isStreamKitVersionSupported(appVersion, remote.streamKitVersion)) {
+	if (!isCuesparkVersionSupported(appVersion, remote.cuesparkVersion)) {
 		console.info(
-			`Skipped ${installed.key} v${remote.version}: requires Stream Kit ${remote.streamKitVersion}, this app is ${appVersion}`
+			`Skipped ${installed.key} v${remote.version}: requires Cuespark ${remote.cuesparkVersion}, this app is ${appVersion}`
 		);
 		return null;
 	}
@@ -198,7 +198,7 @@ export async function checkAllPluginUpdates(
 export async function applyPluginUpdate(app: App, update: PluginUpdateInfo): Promise<void> {
 	if (!canApplyPluginUpdates()) {
 		throw new Error(
-			translate('Plugin updates cannot be installed while Stream Kit is running in development mode.')
+			translate('Plugin updates cannot be installed while Cuespark is running in development mode.')
 		);
 	}
 

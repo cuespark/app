@@ -7,10 +7,10 @@
 	import { onMount, tick } from 'svelte';
 	import { fade } from 'svelte/transition';
 
-	import { Logo } from '@stream-kit/ui/logo';
-	import * as Nav from '@stream-kit/ui/nav';
-	import { ScrollArea } from '@stream-kit/ui/scroll-area';
-	import { TooltipProvider } from '@stream-kit/ui/tooltip';
+	import { Logo } from '@cuespark/ui/logo';
+	import * as Nav from '@cuespark/ui/nav';
+	import { ScrollArea } from '@cuespark/ui/scroll-area';
+	import { TooltipProvider } from '@cuespark/ui/tooltip';
 
 	import { BootScreen } from '#lib/components/core/boot/index.js';
 	import { ConfirmDialog } from '#lib/components/core/confirm/index.js';

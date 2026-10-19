@@ -1,8 +1,8 @@
 {
-	"name": "@stream-kit/pocketbase",
+	"name": "@cuespark/pocketbase",
 	"private": true,
 	"version": "0.2.0-alpha.11",
-	"description": "Stream Kit PocketBase hooks, migrations, and Docker image",
+	"description": "Cuespark PocketBase hooks, migrations, and Docker image",
 	"scripts": {
 		"dev": "node ../scripts/run-pocketbase.mjs"
 	}

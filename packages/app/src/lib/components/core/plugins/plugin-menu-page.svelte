@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Container } from '@stream-kit/ui';
+	import { Container } from '@cuespark/ui';
 
-	import { EmptyState } from '@stream-kit/ui/empty-state';
+	import { EmptyState } from '@cuespark/ui/empty-state';
 
 	import { app } from '#lib/core/index.js';
 	import { useI18n } from '#lib/i18n.js';

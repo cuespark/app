@@ -1,5 +1,5 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
-import { BaseDirectory } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
+import { BaseDirectory } from '@cuespark/plugin';
 
 import type { ActionLogAppendInput, ActionLogEntry } from './types';
 

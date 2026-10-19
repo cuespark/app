@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { SelectItemsSource } from '#lib/core/action/trigger/condition.js';
 
-	import { resolveSelectItems } from '@stream-kit/ui/input';
+	import { resolveSelectItems } from '@cuespark/ui/input';
 
 	import { cn } from '#lib/utils.js';
 

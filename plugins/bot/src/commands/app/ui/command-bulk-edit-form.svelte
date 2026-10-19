@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { CommandBulkEditForm } from './command-bulk-edit.svelte';
 
-	import { InputCheckbox, InputTextSelect } from '@stream-kit/ui/input';
+	import { InputCheckbox, InputTextSelect } from '@cuespark/ui/input';
 
 	import { getCommandsService } from '../lib/get-commands';
 

@@ -1,4 +1,4 @@
-import type { PluginSettingsContext } from '@stream-kit/plugin';
+import type { PluginSettingsContext } from '@cuespark/plugin';
 
 export function isProcessWatcherEnabled(getValue: PluginSettingsContext['getValue']): boolean {
 	return getValue('process-watcher') === true;

@@ -1,6 +1,6 @@
-import { contextToVariables as contextToVariablesCore } from '@stream-kit/core';
-import type { CorePluginApi, PluginAppApi } from '@stream-kit/plugin';
-import type { HandlerFieldVariable } from '@stream-kit/ui/types';
+import { contextToVariables as contextToVariablesCore } from '@cuespark/core';
+import type { CorePluginApi, PluginAppApi } from '@cuespark/plugin';
+import type { HandlerFieldVariable } from '@cuespark/ui/types';
 
 import type { App } from '../app.svelte';
 import { getApp } from '../registry';

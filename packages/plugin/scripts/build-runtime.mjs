@@ -16,5 +16,5 @@ await esbuild.build({
 	format: 'esm',
 	platform: 'neutral',
 	logLevel: 'silent',
-	external: ['@stream-kit/core']
+	external: ['@cuespark/core']
 });

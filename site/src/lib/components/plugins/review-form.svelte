@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 
-	import { Panel } from '@stream-kit/ui/blueprint';
-	import { Button } from '@stream-kit/ui/button';
-	import { InputTextarea } from '@stream-kit/ui/input';
+	import { Panel } from '@cuespark/ui/blueprint';
+	import { Button } from '@cuespark/ui/button';
+	import { InputTextarea } from '@cuespark/ui/input';
 
 	import StarRating from './star-rating.svelte';
 

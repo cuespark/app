@@ -1,4 +1,4 @@
-import type { HandlerDefinitionProps, PluginAppApi } from '@stream-kit/plugin';
+import type { HandlerDefinitionProps, PluginAppApi } from '@cuespark/plugin';
 
 import { getFieldValue, resolveFieldText, resolveOneOfFieldText } from '../../get-field-value';
 import { setActionVariables } from '../../lib/action-variables';

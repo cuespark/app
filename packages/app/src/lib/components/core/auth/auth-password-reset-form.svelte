@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { AuthModalForm } from './auth-modal-form.svelte';
 
-	import { Button } from '@stream-kit/ui/button';
-	import { InputText } from '@stream-kit/ui/input';
+	import { Button } from '@cuespark/ui/button';
+	import { InputText } from '@cuespark/ui/input';
 
 	import { getApp } from '#lib/core/registry.js';
 	import { useI18n } from '#lib/i18n.js';

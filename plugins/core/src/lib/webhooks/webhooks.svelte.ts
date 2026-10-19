@@ -3,7 +3,7 @@ import type {
 	WebhookListenerResult,
 	WebhookRequest,
 	WebhookResponse
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
 import type { WebhookEventContext } from '../../contexts';
 import {

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { PluginWidgetProps } from '@stream-kit/plugin';
+	import type { PluginWidgetProps } from '@cuespark/plugin';
 
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Eyebrow } from '@stream-kit/ui/blueprint';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { WidgetFooterLink, WidgetList, WidgetRow, WidgetStat } from '@stream-kit/ui/widget';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Eyebrow } from '@cuespark/ui/blueprint';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { WidgetFooterLink, WidgetList, WidgetRow, WidgetStat } from '@cuespark/ui/widget';
 
 	import { tryGetRankingsService } from '../app/lib/get-rankings';
 	import { RankedUser } from '../app/lib/ranked-user.svelte';

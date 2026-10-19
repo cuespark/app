@@ -48,7 +48,7 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 			averageRating: plugin.averageRating ?? 0,
 			ratingCount: plugin.ratingCount ?? 0,
 			version: version.version,
-			streamKitVersion: version.streamKitVersion,
+			cuesparkVersion: version.cuesparkVersion,
 			downloadUrl: file?.id && file.file ? pocketbaseFileUrl(file) : undefined
 		},
 		reviews,

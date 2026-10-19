@@ -1,11 +1,11 @@
 ---
 title: 'Plugin Authoring API'
-description: 'External plugins import their public contract from `@stream-kit/plugin`.'
+description: 'External plugins import their public contract from `@cuespark/plugin`.'
 ---
 
 # Plugin Authoring API
 
-External plugins import their public contract from `@stream-kit/plugin`.
+External plugins import their public contract from `@cuespark/plugin`.
 
 **First plugin?** See [Plugin getting started](/docs/developers/plugin-getting-started).
 
@@ -13,10 +13,10 @@ External plugins import their public contract from `@stream-kit/plugin`.
 
 | Need                                                    | Package                | Notes                                                            |
 | ------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------- |
-| Types (`Plugin`, `PluginAppApi`, definitions)           | `@stream-kit/plugin`   | Use `import type`                                                |
-| Runtime helpers (`getFieldValue`, `parseCommand`, cron) | `@stream-kit/core`     | Preferred for helpers                                            |
-| `BaseDirectory`, `SeekMode`                             | `@stream-kit/plugin`   | Required for `app.fs` options                                    |
-| Svelte UI (custom views/widgets only)                   | `@stream-kit/ui`       | Dev dependency; externalize at build time                        |
+| Types (`Plugin`, `PluginAppApi`, definitions)           | `@cuespark/plugin`   | Use `import type`                                                |
+| Runtime helpers (`getFieldValue`, `parseCommand`, cron) | `@cuespark/core`     | Preferred for helpers                                            |
+| `BaseDirectory`, `SeekMode`                             | `@cuespark/plugin`   | Required for `app.fs` options                                    |
+| Svelte UI (custom views/widgets only)                   | `@cuespark/ui`       | Dev dependency; externalize at build time                        |
 | Platform features                                       | `app` (`PluginAppApi`) | Filesystem, toast, process, hotkeys, action queues, audio, store |
 
 Never import `@tauri-apps/*` in plugin code.
@@ -32,17 +32,17 @@ import type {
 	PluginAppApi,
 	PluginCustomViewProps,
 	TriggerDefinitionProps
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 
-import { getFieldValue, interpolateVariables } from '@stream-kit/core';
+import { getFieldValue, interpolateVariables } from '@cuespark/core';
 ```
 
-`@stream-kit/app/api` remains available as a compatibility alias inside the app, but new plugins should use `@stream-kit/plugin`.
+`@cuespark/app/api` remains available as a compatibility alias inside the app, but new plugins should use `@cuespark/plugin`.
 
 ## Plugin shape
 
 ```ts
-import type { Plugin } from '@stream-kit/plugin';
+import type { Plugin } from '@cuespark/plugin';
 
 const plugin: Plugin = (app) => ({
 	name: 'My Plugin',
@@ -135,10 +135,10 @@ Use `store.get`, `store.set`, and `store.delete` for settings, lists, and other 
 
 ## Filesystem (`app.fs`)
 
-Plugins access the filesystem through `app.fs`. Import `BaseDirectory` from `@stream-kit/plugin` for relative paths:
+Plugins access the filesystem through `app.fs`. Import `BaseDirectory` from `@cuespark/plugin` for relative paths:
 
 ```ts
-import { BaseDirectory } from '@stream-kit/plugin';
+import { BaseDirectory } from '@cuespark/plugin';
 
 await app.fs.mkdir('logs', { baseDir: BaseDirectory.AppData, recursive: true });
 
@@ -174,11 +174,11 @@ Plugin bundles must externalize host modules:
 
 ```ts
 external: [
-	'@stream-kit/plugin',
-	'@stream-kit/plugin/action',
-	'@stream-kit/core',
+	'@cuespark/plugin',
+	'@cuespark/plugin/action',
+	'@cuespark/core',
 	'svelte',
-	'@stream-kit/ui',
+	'@cuespark/ui',
 	'bits-ui',
 	'runed',
 	'@iconify/svelte'
@@ -187,15 +187,15 @@ external: [
 
 At runtime the app injects an import map:
 
-- `@stream-kit/plugin` → `/plugin-host/plugin.js`
-- `@stream-kit/plugin/action` → `/plugin-host/action.js`
-- `@stream-kit/core` → `/plugin-host/core.js`
+- `@cuespark/plugin` → `/plugin-host/plugin.js`
+- `@cuespark/plugin/action` → `/plugin-host/action.js`
+- `@cuespark/core` → `/plugin-host/core.js`
 - `svelte` → `/plugin-host/svelte.js`
 - `svelte/*` → `/plugin-host/svelte/*`
-- `@stream-kit/ui/*` → `/plugin-host/@stream-kit/ui/*` (all Svelte exports from `@stream-kit/ui`, generated automatically)
+- `@cuespark/ui/*` → `/plugin-host/@cuespark/ui/*` (all Svelte exports from `@cuespark/ui`, generated automatically)
 - `@iconify/svelte` → `/plugin-host/@iconify/svelte.js`
 
-Install `@stream-kit/ui` from npm as a **dev dependency** when you import Svelte components in custom views or widgets. At runtime the app always loads the host bundles — do not bundle `@stream-kit/ui` into `dist/index.js`. Match the npm version to the Stream Kit app version you target.
+Install `@cuespark/ui` from npm as a **dev dependency** when you import Svelte components in custom views or widgets. At runtime the app always loads the host bundles — do not bundle `@cuespark/ui` into `dist/index.js`. Match the npm version to the Cuespark app version you target.
 
 ## Plugin updates
 
@@ -215,7 +215,7 @@ Plugin Svelte components are compiled against the plugin-host runtime. The app m
 
 ```svelte
 <script lang="ts">
-	import type { PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { PluginCustomViewProps } from '@cuespark/plugin';
 
 	let { app, title, description }: PluginCustomViewProps = $props();
 	const t = app.i18n.t;
@@ -231,11 +231,11 @@ app.i18n.translate('Saved'); // in .ts modules
 
 ### Copy to clipboard
 
-Use `CopyButton` from `@stream-kit/ui/copy-button` for any "copy this value" action, so it looks and behaves like the rest of the app: a copy icon with a tooltip that turns into a green double check for two seconds after copying.
+Use `CopyButton` from `@cuespark/ui/copy-button` for any "copy this value" action, so it looks and behaves like the rest of the app: a copy icon with a tooltip that turns into a green double check for two seconds after copying.
 
 ```svelte
 <script lang="ts">
-	import { CopyButton } from '@stream-kit/ui/copy-button';
+	import { CopyButton } from '@cuespark/ui/copy-button';
 </script>
 
 <!-- Icon-only, with tooltip -->
@@ -266,14 +266,14 @@ To add more buttons to a field, pass `actions`. They join the copy and show-pass
 
 ### Pagination
 
-Long lists (hundreds of rows or more) make a page slow when every row renders at once. Split them into pages with `@stream-kit/ui/pagination`:
+Long lists (hundreds of rows or more) make a page slow when every row renders at once. Split them into pages with `@cuespark/ui/pagination`:
 
 - `Paginator` slices a reactive list on the client. Pass a getter, so the pages follow search, filters and deletes. `page` stays within the available pages, so deleting the last row of the last page moves you back one page.
 - `Pagination` renders the controls: previous/next, page numbers with `…` for collapsed ranges, and an optional `summary` on the left. It renders nothing when there is only one page.
 
 ```svelte
 <script lang="ts">
-	import { Pagination, Paginator } from '@stream-kit/ui/pagination';
+	import { Pagination, Paginator } from '@cuespark/ui/pagination';
 
 	let search = $state('');
 	const visible = $derived(items.filter((item) => item.name.includes(search)));
@@ -308,7 +308,7 @@ Long lists (hundreds of rows or more) make a page slow when every row renders at
 Plugins can register dashboard widgets alongside menu pages. Widgets reuse `customViews` for their Svelte components.
 
 ```ts
-import type { Plugin, PluginWidgetProps } from '@stream-kit/plugin';
+import type { Plugin, PluginWidgetProps } from '@cuespark/plugin';
 
 const plugin: Plugin = (app) => ({
 	name: 'My Plugin',
@@ -332,14 +332,14 @@ Widget components receive `PluginWidgetProps`:
 
 ```svelte
 <script lang="ts">
-	import type { PluginWidgetProps } from '@stream-kit/plugin';
+	import type { PluginWidgetProps } from '@cuespark/plugin';
 
 	let { app }: PluginWidgetProps = $props();
 	const t = $derived(app.i18n.t);
 </script>
 ```
 
-The dashboard draws the card, header (icon, title, description as tooltip) and the drag/menu controls — your component renders only the body. `columns` sets the default width: `1` is narrow (one masonry column), `2` is wide (two columns). Cards size to their content, so keep widgets compact. Use the building blocks from `@stream-kit/ui/widget` so your widget matches the core ones:
+The dashboard draws the card, header (icon, title, description as tooltip) and the drag/menu controls — your component renders only the body. `columns` sets the default width: `1` is narrow (one masonry column), `2` is wide (two columns). Cards size to their content, so keep widgets compact. Use the building blocks from `@cuespark/ui/widget` so your widget matches the core ones:
 
 | Component                  | Use for                                                                                                                                                                 |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -349,10 +349,10 @@ The dashboard draws the card, header (icon, title, description as tooltip) and t
 
 ```svelte
 <script lang="ts">
-	import type { PluginWidgetProps } from '@stream-kit/plugin';
+	import type { PluginWidgetProps } from '@cuespark/plugin';
 
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { WidgetFooterLink, WidgetList, WidgetRow } from '@stream-kit/ui/widget';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { WidgetFooterLink, WidgetList, WidgetRow } from '@cuespark/ui/widget';
 
 	let { app }: PluginWidgetProps = $props();
 	const t = $derived(app.i18n.t);
@@ -461,7 +461,7 @@ const unsubscribe = app.hotkeys.register('F13', () => startTalking(), {
 });
 ```
 
-A global shortcut is captured by Stream Kit, so other apps (like the game) don't receive that key.
+A global shortcut is captured by Cuespark, so other apps (like the game) don't receive that key.
 
 Programmatically fire listeners for a shortcut (same as a physical key press):
 
@@ -575,7 +575,7 @@ Silence is never sent to Whisper, and common hallucinations (subtitle credits, "
 
 ### AI (`app.ai`)
 
-Run AI tasks on the Stream Kit cloud. Every call spends the signed-in user's **daily AI credits**, so only call it in response to something the user set up (a handler, a trigger they enabled, a button).
+Run AI tasks on the Cuespark cloud. Every call spends the signed-in user's **daily AI credits**, so only call it in response to something the user set up (a handler, a trigger they enabled, a button).
 
 The first AI call from your plugin asks the user whether it may use AI. The answer is remembered and can be changed under **AI access** on your plugin's page. Until the user allows it, calls wait for the answer; after a "no" they reject with code `not-allowed`.
 
@@ -621,7 +621,7 @@ Both task methods accept a `signal` to cancel. They reject with an `Error` whose
 
 Don't feed raw chat into `generateText` and post the result automatically: viewers can steer the text. Use `classify` to decide, and keep the generated text to prompts you control.
 
-### Stream Kit account (`app.auth`)
+### Cuespark account (`app.auth`)
 
 Read the signed-in public profile and authenticate with email/password. Profile updates stay in the app UI; plugins get public fields only (`id`, `name`, `avatarUrl`, `verified`, optional `subscription` `{ key, name, maxFileBytes, maxStorageBytes, aiEnabled, endsAt? }`).
 
@@ -645,7 +645,7 @@ await app.auth.register({
 await app.auth.logout();
 stop();
 
-// Authenticated call to a custom Stream Kit cloud route (PocketBase hook)
+// Authenticated call to a custom Cuespark cloud route (PocketBase hook)
 const result = await app.auth.send<{ ok: boolean }>('/api/my-route', {
 	method: 'POST',
 	body: { hello: 'world' }
@@ -656,11 +656,11 @@ const result = await app.auth.send<{ ok: boolean }>('/api/my-route', {
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `user`                          | Public profile, or `null` when logged out                                                                                                                                                              |
 | `isAuthenticated`               | Whether a session is active                                                                                                                                                                            |
-| `send(path, options?)`          | Authenticated request to a Stream Kit cloud route. Rejects with an `Error` carrying the HTTP `status` and server message. Plugins can only call routes Stream Kit has granted them; other paths reject |
+| `send(path, options?)`          | Authenticated request to a Cuespark cloud route. Rejects with an `Error` carrying the HTTP `status` and server message. Plugins can only call routes Cuespark has granted them; other paths reject |
 | `login` / `register` / `logout` | Session helpers (throw on failure)                                                                                                                                                                     |
 | `onChange`                      | Subscribe to auth changes (fires immediately)                                                                                                                                                          |
 
-See [Stream Kit account](/docs/get-started/account) for the in-app UI and `PUBLIC_POCKETBASE_URL`.
+See [Cuespark account](/docs/get-started/account) for the in-app UI and `PUBLIC_POCKETBASE_URL`.
 
 ### Cloud user files (`app.userFiles`)
 
@@ -866,7 +866,7 @@ Inactive variant values are preserved when switching tabs. Validation applies to
 Read values in handler `execute` with:
 
 ```ts
-import { getOneOfFieldValue, resolveOneOfFieldText } from '@stream-kit/core';
+import { getOneOfFieldValue, resolveOneOfFieldText } from '@cuespark/core';
 
 const oneOf = getOneOfFieldValue(handler.fields, 'media-file');
 const filePath = resolveOneOfFieldText(handler.fields, 'media-file', context, toVariables);
@@ -948,12 +948,12 @@ Handlers without `outputs` still get basic suggestions from `target-name`, or `v
 
 ### Timeouts
 
-Each handler may run for **2 minutes** before Stream Kit aborts it, so one stuck handler never blocks an action queue. On timeout `context.signal` aborts, the user gets a toast, a late `next()` is ignored and the rest of the chain stops.
+Each handler may run for **2 minutes** before Cuespark aborts it, so one stuck handler never blocks an action queue. On timeout `context.signal` aborts, the user gets a toast, a late `next()` is ignored and the rest of the chain stops.
 
 Handlers that wait on purpose set `timeout` (milliseconds, a function of the configured handler, or `null` for no limit) and stop waiting when `context.signal` aborts:
 
 ```ts
-import { abortableDelay } from '@stream-kit/plugin/action';
+import { abortableDelay } from '@cuespark/plugin/action';
 
 export const createWaitHandler = () =>
 	({
@@ -967,11 +967,11 @@ export const createWaitHandler = () =>
 	}) satisfies HandlerDefinitionProps;
 ```
 
-`@stream-kit/plugin/action` also exports `raceAbort(promise, signal)`, `HandlerTimeoutError` and `DEFAULT_HANDLER_TIMEOUT_MS`.
+`@cuespark/plugin/action` also exports `raceAbort(promise, signal)`, `HandlerTimeoutError` and `DEFAULT_HANDLER_TIMEOUT_MS`.
 
 ## Command parsing
 
-`@stream-kit/core` exposes helpers for chat command names and argument patterns:
+`@cuespark/core` exposes helpers for chat command names and argument patterns:
 
 ```ts
 import {
@@ -982,7 +982,7 @@ import {
 	parseCommand,
 	parseCommandMessage,
 	RESERVED_COMMAND_ARG_NAMES
-} from '@stream-kit/core';
+} from '@cuespark/core';
 
 // First token only (legacy)
 parseCommand('!setalias CoolUser'); // "setalias"

@@ -1,5 +1,5 @@
-import type { TwitchChatBadge, TwitchChatEmote, TwitchChatMessage } from '@stream-kit/core';
-import type { HandlerFieldVariable } from '@stream-kit/plugin';
+import type { TwitchChatBadge, TwitchChatEmote, TwitchChatMessage } from '@cuespark/core';
+import type { HandlerFieldVariable } from '@cuespark/plugin';
 import type { ChatMessage } from '@twurple/chat';
 
 import { buildEmoteImageUrl } from '@twurple/chat';
@@ -84,7 +84,7 @@ export const RAID_TEXT_VARIABLES: HandlerFieldVariable[] = [
 	VIEWERS_VARIABLE
 ];
 
-export type { TwitchChatBadge, TwitchChatEmote, TwitchChatMessage } from '@stream-kit/core';
+export type { TwitchChatBadge, TwitchChatEmote, TwitchChatMessage } from '@cuespark/core';
 
 function twitchEmoteUrl(emoteId: string): string {
 	return buildEmoteImageUrl(emoteId, { backgroundType: 'dark', size: '3.0' });

@@ -1,5 +1,5 @@
 import type { ElevenLabsAccount } from './types';
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import { errorMessage } from '../settings-helpers';
 import { fetchElevenLabsAccount } from './api';

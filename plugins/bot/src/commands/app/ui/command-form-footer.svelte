@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Command } from '../lib/command.svelte';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { getCommandsService } from '../lib/get-commands';
 

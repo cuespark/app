@@ -86,7 +86,7 @@ import {
   resolveOneOfFieldText,
   splitCronParts,
   withActionVariables
-} from "@stream-kit/core";
+} from "@cuespark/core";
 
 // ../plugin/src/records-migration.ts
 var SYNC_ID_RE = /^[a-z0-9]{15}$/;

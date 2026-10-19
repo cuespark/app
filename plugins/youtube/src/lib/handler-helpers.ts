@@ -1,5 +1,5 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
-import type { HandlerTriggerContext } from '@stream-kit/core';
+import type { PluginAppApi } from '@cuespark/plugin';
+import type { HandlerTriggerContext } from '@cuespark/core';
 
 import { getYouTube } from './plugin-api';
 

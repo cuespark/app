@@ -3,9 +3,9 @@ import type {
 	ConditionDefinition,
 	ConditionGroupNode,
 	FieldValue
-} from '@stream-kit/plugin';
-import type { ResolvedConditionDefinition } from '@stream-kit/plugin/action';
-import { emptyConditionGroup } from '@stream-kit/plugin/action';
+} from '@cuespark/plugin';
+import type { ResolvedConditionDefinition } from '@cuespark/plugin/action';
+import { emptyConditionGroup } from '@cuespark/plugin/action';
 
 import { matchText } from './match-text';
 import { DEFAULT_EXEMPT_ROLES, moderationRoleItems, roleMatches } from './role-utils';

@@ -32,7 +32,7 @@ jobs:
                     --pattern latest.json \
                     --pattern '*_x64-setup.exe' \
                     --dir updater-feed
-                  mv updater-feed/*_x64-setup.exe updater-feed/stream-kit-setup.exe
+                  mv updater-feed/*_x64-setup.exe updater-feed/cuespark-setup.exe
 
             - name: Ensure updater release exists
               env:
@@ -51,6 +51,6 @@ jobs:
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
-                  gh release upload updater updater-feed/latest.json updater-feed/stream-kit-setup.exe \
+                  gh release upload updater updater-feed/latest.json updater-feed/cuespark-setup.exe \
                     --repo "${{ github.repository }}" \
                     --clobber

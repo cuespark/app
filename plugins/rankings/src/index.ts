@@ -1,4 +1,4 @@
-import type { Plugin, PluginPageDefinition } from '@stream-kit/plugin';
+import type { Plugin, PluginPageDefinition } from '@cuespark/plugin';
 
 import LeaderboardPage from './app/ui/leaderboard-page.svelte';
 import OverviewPage from './app/ui/overview-page.svelte';

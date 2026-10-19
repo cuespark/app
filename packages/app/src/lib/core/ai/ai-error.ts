@@ -5,9 +5,9 @@ import { translate } from '#lib/i18n.js';
 function defaultMessage(code: AiErrorCode): string {
 	switch (code) {
 		case 'unavailable':
-			return translate('AI is not available in this version of Stream Kit.');
+			return translate('AI is not available in this version of Cuespark.');
 		case 'unauthenticated':
-			return translate('Sign in to your Stream Kit account to use AI.');
+			return translate('Sign in to your Cuespark account to use AI.');
 		case 'subscription-required':
 			return translate('An active subscription is required to use AI.');
 		case 'quota-exceeded':

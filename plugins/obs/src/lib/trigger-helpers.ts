@@ -1,5 +1,5 @@
-import type { PluginAppApi, FieldValue } from '@stream-kit/plugin';
-import type { Action, ActionTrigger, ConditionGroupNode, TriggerTestFn } from '@stream-kit/plugin';
+import type { PluginAppApi, FieldValue } from '@cuespark/plugin';
+import type { Action, ActionTrigger, ConditionGroupNode, TriggerTestFn } from '@cuespark/plugin';
 
 import { evaluateConditionTree } from '../evaluate-conditions';
 import { resolveConditionValue } from '../resolve-condition-value';

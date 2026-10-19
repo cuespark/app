@@ -26,5 +26,5 @@ export type {
 
 	VariableScope
 
-} from '@stream-kit/plugin';
+} from '@cuespark/plugin';
 

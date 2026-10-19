@@ -1,5 +1,5 @@
-import type { PluginAppApi, PluginStore } from '@stream-kit/plugin';
-import { migrateStoreArrayToRecords } from '@stream-kit/plugin';
+import type { PluginAppApi, PluginStore } from '@cuespark/plugin';
+import { migrateStoreArrayToRecords } from '@cuespark/plugin';
 import type { ModRuleRecord } from '../moderation/app/lib/stored-mod-rule';
 
 export const MOD_RULES_STORE_KEY = 'modRules';

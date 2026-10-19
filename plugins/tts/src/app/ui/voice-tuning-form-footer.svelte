@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { VoiceTuningEditor } from '../../lib/elevenlabs/voice-library.svelte';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	type Props = {
 		editor: VoiceTuningEditor;

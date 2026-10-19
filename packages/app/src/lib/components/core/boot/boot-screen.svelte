@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
 
-	import { Button } from '@stream-kit/ui/button';
+	import { Button } from '@cuespark/ui/button';
 
 	import { useI18n } from '#lib/i18n.js';
 
@@ -43,11 +43,11 @@
 
 		<div class="boot-text">
 			{#if error}
-				<p class="boot-title">{t('Could not start Stream Kit')}</p>
+				<p class="boot-title">{t('Could not start Cuespark')}</p>
 				<p class="boot-subtitle line-clamp-3 wrap-break-word" title={error}>{error}</p>
 			{:else}
 				<p class="boot-title">{t('Loading…')}</p>
-				<p class="boot-subtitle">Stream Kit</p>
+				<p class="boot-subtitle">Cuespark</p>
 			{/if}
 		</div>
 

@@ -1,4 +1,4 @@
-import type { SelectItem } from '@stream-kit/plugin';
+import type { SelectItem } from '@cuespark/plugin';
 
 import type { Webhooks } from './webhooks.svelte';
 

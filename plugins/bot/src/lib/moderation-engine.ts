@@ -1,5 +1,5 @@
 import type { CustomModRuleParameters, ModRuleRecord } from '../moderation/app/lib/stored-mod-rule';
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 import { evaluateWith } from './evaluate-conditions';
 import { createModerationEvaluators, DEFAULT_EXEMPT_ROLES } from './moderation-conditions';

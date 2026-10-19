@@ -1,7 +1,7 @@
 ---
-'@stream-kit/script-api': patch
-'@stream-kit/app': patch
-'@stream-kit/ui': patch
+'@cuespark/script-api': patch
+'@cuespark/app': patch
+'@cuespark/ui': patch
 ---
 
 feat; update UI

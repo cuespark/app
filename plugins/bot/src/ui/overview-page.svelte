@@ -2,13 +2,13 @@
 	import Icon from '@iconify/svelte';
 
 	import type { BotPluginRegistrationApi } from '../lib/plugin-api';
-	import type { PluginCustomViewProps } from '@stream-kit/plugin';
+	import type { PluginCustomViewProps } from '@cuespark/plugin';
 
-	import { Alert } from '@stream-kit/ui/alert';
-	import { Badge } from '@stream-kit/ui/badge';
-	import { Button } from '@stream-kit/ui/button';
-	import { Container } from '@stream-kit/ui/container';
-	import { InputSwitch, InputText } from '@stream-kit/ui/input';
+	import { Alert } from '@cuespark/ui/alert';
+	import { Badge } from '@cuespark/ui/badge';
+	import { Button } from '@cuespark/ui/button';
+	import { Container } from '@cuespark/ui/container';
+	import { InputSwitch, InputText } from '@cuespark/ui/input';
 
 	import { tryGetCommandsService } from '../commands/app/lib/get-commands';
 	import { tryGetModerationService } from '../moderation/app/lib/get-moderation';

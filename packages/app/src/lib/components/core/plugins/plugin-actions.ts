@@ -100,7 +100,7 @@ export async function updatePlugin(plugin: RegisteredPlugin): Promise<void> {
 	const confirmed = await app.confirm.ask({
 		title: translate('Update plugin?'),
 		description: translate(
-			'Update {name} from v{current} to v{next}? Installed plugins run with full access to Stream Kit and your system. Only update plugins from sources you trust.',
+			'Update {name} from v{current} to v{next}? Installed plugins run with full access to Cuespark and your system. Only update plugins from sources you trust.',
 			{
 				name: plugin.name,
 				current: pendingUpdate.installedVersion,

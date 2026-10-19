@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const workerPath = join(root, '.svelte-kit/cloudflare/_worker.js');
-const marker = '/* stream-kit:durable-object-exports */';
+const marker = '/* cuespark:durable-object-exports */';
 const exportLine = `${marker}\nexport { OverlayRoom } from '../../src/workers/overlay-room.ts';\n`;
 
 const existing = readFileSync(workerPath, 'utf8');

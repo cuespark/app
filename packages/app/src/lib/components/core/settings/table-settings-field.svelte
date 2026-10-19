@@ -9,12 +9,12 @@
 
 	import { onDestroy } from 'svelte';
 
-	import { tooltip } from '@stream-kit/ui/attachments';
-	import { Button } from '@stream-kit/ui/button';
-	import { COPIED_ICON, COPY_ICON, CopyFeedback, copyToClipboard } from '@stream-kit/ui/copy-button';
-	import { EmptyState } from '@stream-kit/ui/empty-state';
-	import { InputText, Label } from '@stream-kit/ui/input';
-	import { ScrollArea } from '@stream-kit/ui/scroll-area';
+	import { tooltip } from '@cuespark/ui/attachments';
+	import { Button } from '@cuespark/ui/button';
+	import { COPIED_ICON, COPY_ICON, CopyFeedback, copyToClipboard } from '@cuespark/ui/copy-button';
+	import { EmptyState } from '@cuespark/ui/empty-state';
+	import { InputText, Label } from '@cuespark/ui/input';
+	import { ScrollArea } from '@cuespark/ui/scroll-area';
 	import { useI18n } from '#lib/i18n.js';
 	import { cn } from '#lib/utils.js';
 	import { resolveTableRows, toSettingsTableRowsSource } from '#lib/core/settings/resolve-table-rows.svelte.js';

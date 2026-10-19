@@ -12,15 +12,15 @@ alwaysApply: false
 
 | Need | Import |
 | --- | --- |
-| UI components | `@stream-kit/ui/<component>` subpaths (e.g. `@stream-kit/ui/button`) |
-| Plugin types | `import type { … } from '@stream-kit/plugin'` |
-| Shared runtime helpers | `@stream-kit/core` |
+| UI components | `@cuespark/ui/<component>` subpaths (e.g. `@cuespark/ui/button`) |
+| Plugin types | `import type { … } from '@cuespark/plugin'` |
+| Shared runtime helpers | `@cuespark/core` |
 | App internals (app package only) | `#lib/core/….js`, `#lib/components/core/…` (subpath imports in `packages/app/package.json`; `#db` for `src/db`) |
 
 ## Avoid
 
 - Deep relative imports into `packages/ui/src/…` from app/plugins — use package subpath exports.
-- Importing `@stream-kit/ui` for declarative plugin menu pages — define page schemas via `@stream-kit/plugin`; the app renders them.
+- Importing `@cuespark/ui` for declarative plugin menu pages — define page schemas via `@cuespark/plugin`; the app renders them.
 - Bundling host packages into plugin dist (see `plugin-architecture.mdc`).
 
 ## App core barrels

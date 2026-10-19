@@ -1,5 +1,5 @@
 ---
-'@stream-kit/pocketbase': minor
+'@cuespark/pocketbase': minor
 ---
 
 AI routes now share daily AI credits instead of a fixed number of action generations. Each plan gets `aiDailyCredits` (0 uses `AI_DAILY_CREDITS`, default 500), and `ai_usage` records `credits` plus a per-feature breakdown in `byFeature`. Generating an action costs 10 credits, so the default budget still allows 50 generations a day.

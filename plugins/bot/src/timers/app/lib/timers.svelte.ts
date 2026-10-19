@@ -1,4 +1,4 @@
-import type { HandlerTriggerContext, PluginAppApi, PluginStore } from '@stream-kit/plugin';
+import type { HandlerTriggerContext, PluginAppApi, PluginStore } from '@cuespark/plugin';
 import type { TimerRecord } from './stored-timer';
 
 import {

@@ -2,8 +2,8 @@
 	"compilerOptions": {
 		"ignoreDeprecations": "6.0",
 		"paths": {
-			"@stream-kit/app/api": ["./packages/plugin/dist/index.d.ts"],
-			"@stream-kit/plugin": ["./packages/plugin/dist/index.d.ts"]
+			"@cuespark/app/api": ["./packages/plugin/dist/index.d.ts"],
+			"@cuespark/plugin": ["./packages/plugin/dist/index.d.ts"]
 		}
 	}
 }

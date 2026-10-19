@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Container } from '@stream-kit/ui/container';
+	import { Container } from '@cuespark/ui/container';
 
 	import DashboardAddWidgetFormFooter from '#lib/components/core/dashboard/dashboard-add-widget-form-footer.svelte';
 	import DashboardAddWidgetForm from '#lib/components/core/dashboard/dashboard-add-widget-form.svelte';

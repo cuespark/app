@@ -893,7 +893,7 @@ type HandlerTriggerContext = {
 
 /** Arguments passed to Run script handler user code. */
 type ScriptContext = {
-	/** Full Stream Kit application API (same as plugin handlers). */
+	/** Full Cuespark application API (same as plugin handlers). */
 	app: PluginAppApi;
 	/** Trigger contexts for this action run (usually one entry). */
 	context: HandlerTriggerContext[];
@@ -917,7 +917,7 @@ type ScriptHandler = (ctx: ScriptContext) => ScriptResult;
  * to get full autocomplete and type checking, then \`export default\` it.
  *
  * Your handler receives:
- * - \`app\` — the Stream Kit API: \`app.toast\`, \`app.fs\`, \`app.plugins\`,
+ * - \`app\` — the Cuespark API: \`app.toast\`, \`app.fs\`, \`app.plugins\`,
  *   \`app.actions\`, \`app.process\`, and more.
  * - \`context\` — the triggers that fired this action. Each entry has \`trigger\`
  *   (the trigger ID), \`data\` (the trigger payload, typed to this action's
@@ -1016,7 +1016,7 @@ function main() {
 	);
 
 	console.log(
-		`Generated @stream-kit/script-api (${Object.keys(triggerMap).length} trigger mappings, ${pluginApis.length} plugin APIs)`
+		`Generated @cuespark/script-api (${Object.keys(triggerMap).length} trigger mappings, ${pluginApis.length} plugin APIs)`
 	);
 }
 

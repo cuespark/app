@@ -1,1 +1,1 @@
-export type { ActionLogAppendInput, ActionLogEntry, ActionLogLevel } from '@stream-kit/plugin';
+export type { ActionLogAppendInput, ActionLogEntry, ActionLogLevel } from '@cuespark/plugin';

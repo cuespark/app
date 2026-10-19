@@ -1004,6 +1004,42 @@ dependencies = [
 ]
 
 [[package]]
+name = "cuespark"
+version = "0.1.0-alpha.26"
+dependencies = [
+ "axum",
+ "cpal",
+ "futures-util",
+ "mime_guess",
+ "mp4parse",
+ "notify",
+ "notify-debouncer-mini",
+ "reqwest",
+ "rodio",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2 0.11.0",
+ "sqlx",
+ "sysinfo",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-fs",
+ "tauri-plugin-global-shortcut",
+ "tauri-plugin-oauth",
+ "tauri-plugin-opener",
+ "tauri-plugin-process",
+ "tauri-plugin-sql",
+ "tauri-plugin-store",
+ "tauri-plugin-updater",
+ "tokio",
+ "urlencoding",
+ "windows",
+ "zip 8.6.0",
+]
+
+[[package]]
 name = "darling"
 version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5100,42 +5136,6 @@ name = "static_assertions"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
-
-[[package]]
-name = "stream-kit-app"
-version = "0.1.0-alpha.25"
-dependencies = [
- "axum",
- "cpal",
- "futures-util",
- "mime_guess",
- "mp4parse",
- "notify",
- "notify-debouncer-mini",
- "reqwest",
- "rodio",
- "semver",
- "serde",
- "serde_json",
- "sha2 0.11.0",
- "sqlx",
- "sysinfo",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-fs",
- "tauri-plugin-global-shortcut",
- "tauri-plugin-oauth",
- "tauri-plugin-opener",
- "tauri-plugin-process",
- "tauri-plugin-sql",
- "tauri-plugin-store",
- "tauri-plugin-updater",
- "tokio",
- "urlencoding",
- "windows",
- "zip 8.6.0",
-]
 
 [[package]]
 name = "string_cache"

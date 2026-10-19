@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Quote } from '../lib/quote.svelte';
 
-	import { InputText } from '@stream-kit/ui/input';
+	import { InputText } from '@cuespark/ui/input';
 
 	import { getQuotesService } from '../lib/get-quotes';
 

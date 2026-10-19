@@ -1,4 +1,4 @@
-import type { PluginAppApi } from '@stream-kit/plugin';
+import type { PluginAppApi } from '@cuespark/plugin';
 
 type TwitchPluginApi = {
 	chat?: { say(channel: string, message: string): void };
