@@ -9,7 +9,7 @@
  * Cuespark palette
  * dark scale — deep ink (indigo-tinted graphite, hue 275; chroma grows toward the dark end)
  * primary scale — soft indigo (hue 280) for UI; complements the yellow brand
- * brand scale — logo amber (#ffb400 at 500) for logo/marketing only
+ * brand scale — logo white (#ffffff at 500) for logo/marketing only
  * Secondary: soft orchid — badges, secondary actions, highlights
  * success scale — vivid emerald (hue 152)
  * warning scale — warm amber (hue 85)
@@ -42,18 +42,18 @@
 	--color-primary-900: oklch(0.11 0.08 280);
 	--color-primary-950: oklch(0.06 0.06 280);
 
-	/* brand scale — 500 is exactly #ffb400; shades derived via color-mix */
-	--color-brand-50: color-mix(in srgb, #ffb400 12%, white);
-	--color-brand-100: color-mix(in srgb, #ffb400 25%, white);
-	--color-brand-200: color-mix(in srgb, #ffb400 38%, white);
-	--color-brand-300: color-mix(in srgb, #ffb400 52%, white);
-	--color-brand-400: color-mix(in srgb, #ffb400 75%, white);
-	--color-brand-500: #ffb400;
-	--color-brand-600: color-mix(in srgb, #ffb400 88%, black);
-	--color-brand-700: color-mix(in srgb, #ffb400 72%, black);
-	--color-brand-800: color-mix(in srgb, #ffb400 56%, black);
-	--color-brand-900: color-mix(in srgb, #ffb400 40%, black);
-	--color-brand-950: color-mix(in srgb, #ffb400 24%, black);
+	/* brand scale — 500 is exactly #ffffff; shades derived via color-mix */
+	--color-brand-50: color-mix(in srgb, #ffffff 12%, white);
+	--color-brand-100: color-mix(in srgb, #ffffff 25%, white);
+	--color-brand-200: color-mix(in srgb, #ffffff 38%, white);
+	--color-brand-300: color-mix(in srgb, #ffffff 52%, white);
+	--color-brand-400: color-mix(in srgb, #ffffff 75%, white);
+	--color-brand-500: #ffffff;
+	--color-brand-600: color-mix(in srgb, #ffffff 88%, black);
+	--color-brand-700: color-mix(in srgb, #ffffff 72%, black);
+	--color-brand-800: color-mix(in srgb, #ffffff 56%, black);
+	--color-brand-900: color-mix(in srgb, #ffffff 40%, black);
+	--color-brand-950: color-mix(in srgb, #ffffff 24%, black);
 
 	/* success scale — chroma tapers at extremes, peaks around 300–400 */
 	--color-success-50: oklch(0.78 0.06 152);

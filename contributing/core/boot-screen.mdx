@@ -15,7 +15,7 @@ Cuespark shows a boot screen while the app initializes. The implementation uses 
 
 - Dark brand background (`oklch(0.06 0.004 264)`)
 - Grid overlay
-- Logo (`/logo.svg` from `static/`)
+- Logo mark, inlined as SVG with `currentColor` so it follows `--boot-fg` (white in dark, dark in light)
 - Animated loading bar
 - Static "Loading…" label (i18n is not available yet)
 

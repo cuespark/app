@@ -32,7 +32,7 @@
 				--boot-bg: oklch(0.25 0.014 275); /* dark-800 */
 				--boot-fg: oklch(0.98 0.003 275); /* foreground */
 				--boot-muted: oklch(0.66 0.012 275); /* dark-300 */
-				--boot-brand: #ffb400;
+				--boot-brand: #ffffff;
 				--boot-track: oklch(1 0 0 / 0.06);
 
 				position: fixed;
@@ -60,7 +60,7 @@
 				--boot-bg: oklch(0.985 0.002 275); /* light dark-950 */
 				--boot-fg: oklch(0.2 0.014 275); /* light foreground */
 				--boot-muted: oklch(0.48 0.013 275); /* light dark-300 */
-				--boot-brand: oklch(0.52 0.18 280); /* light primary — yellow is unreadable on white */
+				--boot-brand: oklch(0.2 0.014 275); /* light foreground — white is unreadable on white */
 				--boot-track: oklch(0.22 0.014 275 / 0.08);
 			}
 
@@ -98,6 +98,7 @@
 
 			.boot-splash .boot-mark {
 				display: block;
+				color: var(--boot-fg);
 				width: 52px;
 				height: 52px;
 				animation:
@@ -198,7 +199,7 @@
 					<circle class="boot-spinner-track" cx="25" cy="25" r="22" />
 					<circle class="boot-spinner-arc" cx="25" cy="25" r="22" />
 				</svg>
-				<img class="boot-mark" src="/logo.svg" width="52" height="52" alt="" />
+				<svg class="boot-mark" viewBox="120 120 784 784" width="52" height="52" aria-hidden="true"><path d="M782.4 701.4 A330 330 0 1 1 782.4 322.6" fill="none" stroke="currentColor" stroke-width="104" stroke-linecap="round" /><polygon points="620,120 330,560 520,560 440,904 720,440 530,440" fill="currentColor" transform="translate(512 512) scale(0.46) translate(-512 -512)" /></svg>
 			</div>
 			<div class="boot-text">
 				<p class="boot-title">Loading…</p>

@@ -12,8 +12,8 @@ const C = {
 	dark: [18, 20, 28, 255],
 	panel: [28, 32, 44, 255],
 	panelSoft: [40, 46, 62, 255],
-	yellow: [255, 250, 0, 255],
-	yellowDim: [212, 208, 40, 255],
+	brand: [255, 255, 255, 255],
+	brandDim: [200, 204, 214, 255],
 	white: [245, 247, 252, 255],
 	muted: [148, 163, 184, 255],
 	green: [52, 211, 153, 255],
@@ -217,7 +217,7 @@ function paintKeyBg(canvas, size) {
 	fillRoundedRect(canvas, inset, inset, size - inset * 2, size - inset * 2, radius, C.dark);
 }
 
-/** Category / marketplace: yellow bolt on dark tile */
+/** Category / marketplace: white bolt on dark tile */
 function drawBrand(canvas, size) {
 	paintKeyBg(canvas, size);
 	const cx = size / 2;
@@ -232,7 +232,7 @@ function drawBrand(canvas, size) {
 		cy + s * 0.15,
 		cx + s * 0.05,
 		cy + s * 0.15,
-		C.yellow
+		C.brand
 	);
 	fillTriangle(
 		canvas,
@@ -242,7 +242,7 @@ function drawBrand(canvas, size) {
 		cy - s * 0.15,
 		cx - s * 0.05,
 		cy - s * 0.15,
-		C.yellow
+		C.brand
 	);
 }
 
@@ -259,7 +259,7 @@ function drawBrandGlyph(canvas, size) {
 		cy + s * 0.1,
 		cx + s * 0.05,
 		cy + s * 0.1,
-		C.yellow
+		C.brand
 	);
 	fillTriangle(
 		canvas,
@@ -269,7 +269,7 @@ function drawBrandGlyph(canvas, size) {
 		cy - s * 0.1,
 		cx - s * 0.05,
 		cy - s * 0.1,
-		C.yellow
+		C.brand
 	);
 }
 
@@ -320,7 +320,7 @@ function drawDial(canvas, size, { onKey = false } = {}) {
 	const angle = -Math.PI * 0.65;
 	const nx = cx + Math.cos(angle) * outer * 0.55;
 	const ny = cy + Math.sin(angle) * outer * 0.55;
-	fillCircle(canvas, nx, ny, Math.max(1.5, size * 0.06), C.yellow);
+	fillCircle(canvas, nx, ny, Math.max(1.5, size * 0.06), C.brand);
 	// top tick
 	fillRect(
 		canvas,
@@ -328,7 +328,7 @@ function drawDial(canvas, size, { onKey = false } = {}) {
 		cy - outer * 0.95,
 		size * 0.06,
 		size * 0.12,
-		C.yellowDim
+		C.brandDim
 	);
 }
 

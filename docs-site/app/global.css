@@ -30,7 +30,7 @@
   --color-primary-300: oklch(0.54 0.17 280);
   --color-primary-400: oklch(0.46 0.18 280);
 
-  --color-brand-500: #ffb400;
+  --color-brand-500: #ffffff;
 
   --color-background: var(--color-dark-950);
   --color-foreground: oklch(0.98 0.003 275);

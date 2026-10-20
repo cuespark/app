@@ -38,7 +38,7 @@
 					<circle class="boot-spinner-arc" cx="25" cy="25" r="22" />
 				{/if}
 			</svg>
-			<img class="boot-mark" src="/logo.svg" width="52" height="52" alt="" />
+			<svg class="boot-mark" viewBox="120 120 784 784" width="52" height="52" aria-hidden="true"><path d="M782.4 701.4 A330 330 0 1 1 782.4 322.6" fill="none" stroke="currentColor" stroke-width="104" stroke-linecap="round" /><polygon points="620,120 330,560 520,560 440,904 720,440 530,440" fill="currentColor" transform="translate(512 512) scale(0.46) translate(-512 -512)" /></svg>
 		</div>
 
 		<div class="boot-text">
