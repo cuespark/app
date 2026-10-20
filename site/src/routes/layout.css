@@ -9,7 +9,7 @@
  * Cuespark palette
  * dark scale — deep ink (indigo-tinted graphite, hue 275; chroma grows toward the dark end)
  * primary scale — soft indigo (hue 280) for UI; complements the yellow brand
- * brand scale — logo white (#ffffff at 500) for logo/marketing only
+ * brand scale — amber (#ffb400 at 500), same hue as primary; the logo itself is white
  * Secondary: soft orchid — badges, secondary actions, highlights
  * success scale — vivid emerald (hue 152)
  * warning scale — warm amber (hue 85)
@@ -30,30 +30,30 @@
 	--color-dark-950: oklch(0.19 0.012 275);
 
 	/* primary scale — chroma tapers at extremes, peaks around 300–400 */
-	--color-primary-50: oklch(0.78 0.06 280);
-	--color-primary-100: oklch(0.7 0.1 280);
-	--color-primary-200: oklch(0.62 0.14 280);
-	--color-primary-300: oklch(0.54 0.17 280);
-	--color-primary-400: oklch(0.46 0.18 280);
-	--color-primary-500: oklch(0.38 0.16 280);
-	--color-primary-600: oklch(0.3 0.14 280);
-	--color-primary-700: oklch(0.23 0.12 280);
-	--color-primary-800: oklch(0.17 0.1 280);
-	--color-primary-900: oklch(0.11 0.08 280);
-	--color-primary-950: oklch(0.06 0.06 280);
+	--color-primary-50: oklch(0.95 0.05 85);
+	--color-primary-100: oklch(0.9 0.1 82);
+	--color-primary-200: oklch(0.83 0.165 77);
+	--color-primary-300: oklch(0.76 0.165 72);
+	--color-primary-400: oklch(0.68 0.155 66);
+	--color-primary-500: oklch(0.58 0.135 62);
+	--color-primary-600: oklch(0.48 0.115 58);
+	--color-primary-700: oklch(0.38 0.09 56);
+	--color-primary-800: oklch(0.29 0.07 55);
+	--color-primary-900: oklch(0.2 0.05 55);
+	--color-primary-950: oklch(0.13 0.03 55);
 
-	/* brand scale — 500 is exactly #ffffff; shades derived via color-mix */
-	--color-brand-50: color-mix(in srgb, #ffffff 12%, white);
-	--color-brand-100: color-mix(in srgb, #ffffff 25%, white);
-	--color-brand-200: color-mix(in srgb, #ffffff 38%, white);
-	--color-brand-300: color-mix(in srgb, #ffffff 52%, white);
-	--color-brand-400: color-mix(in srgb, #ffffff 75%, white);
-	--color-brand-500: #ffffff;
-	--color-brand-600: color-mix(in srgb, #ffffff 88%, black);
-	--color-brand-700: color-mix(in srgb, #ffffff 72%, black);
-	--color-brand-800: color-mix(in srgb, #ffffff 56%, black);
-	--color-brand-900: color-mix(in srgb, #ffffff 40%, black);
-	--color-brand-950: color-mix(in srgb, #ffffff 24%, black);
+	/* brand scale — 500 is exactly #ffb400; shades derived via color-mix */
+	--color-brand-50: color-mix(in srgb, #ffb400 12%, white);
+	--color-brand-100: color-mix(in srgb, #ffb400 25%, white);
+	--color-brand-200: color-mix(in srgb, #ffb400 38%, white);
+	--color-brand-300: color-mix(in srgb, #ffb400 52%, white);
+	--color-brand-400: color-mix(in srgb, #ffb400 75%, white);
+	--color-brand-500: #ffb400;
+	--color-brand-600: color-mix(in srgb, #ffb400 88%, black);
+	--color-brand-700: color-mix(in srgb, #ffb400 72%, black);
+	--color-brand-800: color-mix(in srgb, #ffb400 56%, black);
+	--color-brand-900: color-mix(in srgb, #ffb400 40%, black);
+	--color-brand-950: color-mix(in srgb, #ffb400 24%, black);
 
 	/* success scale — chroma tapers at extremes, peaks around 300–400 */
 	--color-success-50: oklch(0.78 0.06 152);
@@ -98,13 +98,13 @@
 	--color-foreground: oklch(0.98 0.003 275);
 
 	--color-primary: var(--color-primary-200);
-	--color-primary-foreground: oklch(0.99 0.002 280);
+	--color-primary-foreground: oklch(0.2 0.014 275);
 
 	--color-brand: var(--color-brand-500);
 	--color-brand-foreground: var(--color-dark-950);
 
-	--color-secondary: oklch(0.62 0.14 305);
-	--color-secondary-foreground: oklch(0.99 0.002 250);
+	--color-secondary: oklch(0.72 0.17 48);
+	--color-secondary-foreground: oklch(0.2 0.014 275);
 
 	--color-success: var(--color-success-200);
 	--color-success-foreground: oklch(0.99 0.002 152);

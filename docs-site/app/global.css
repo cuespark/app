@@ -24,20 +24,20 @@
   --color-dark-900: oklch(0.215 0.014 275);
   --color-dark-950: oklch(0.19 0.012 275);
 
-  --color-primary-50: oklch(0.78 0.06 280);
-  --color-primary-100: oklch(0.7 0.1 280);
-  --color-primary-200: oklch(0.62 0.14 280);
-  --color-primary-300: oklch(0.54 0.17 280);
-  --color-primary-400: oklch(0.46 0.18 280);
+  --color-primary-50: oklch(0.95 0.05 85);
+  --color-primary-100: oklch(0.9 0.1 82);
+  --color-primary-200: oklch(0.83 0.165 77);
+  --color-primary-300: oklch(0.76 0.165 72);
+  --color-primary-400: oklch(0.68 0.155 66);
 
-  --color-brand-500: #ffffff;
+  --color-brand-500: #ffb400;
 
   --color-background: var(--color-dark-950);
   --color-foreground: oklch(0.98 0.003 275);
   --color-primary: var(--color-primary-200);
-  --color-primary-foreground: oklch(0.99 0.002 280);
+  --color-primary-foreground: oklch(0.2 0.014 275);
   --color-brand: var(--color-brand-500);
-  --color-secondary: oklch(0.62 0.14 305);
+  --color-secondary: oklch(0.72 0.17 48);
   --color-success: oklch(0.62 0.14 152);
   --color-warning: oklch(0.62 0.14 85);
   --color-destructive: oklch(0.62 0.14 27);
@@ -84,20 +84,20 @@
   --color-dark-900: oklch(0.965 0.004 275);
   --color-dark-950: oklch(0.985 0.002 275);
 
-  --color-primary-50: oklch(0.3 0.1 280);
-  --color-primary-100: oklch(0.38 0.14 280);
-  --color-primary-200: oklch(0.46 0.17 280);
-  --color-primary-300: oklch(0.52 0.18 280);
-  --color-primary-400: oklch(0.58 0.17 280);
+  --color-primary-50: oklch(0.36 0.08 52);
+  --color-primary-100: oklch(0.43 0.1 55);
+  --color-primary-200: oklch(0.5 0.12 58);
+  --color-primary-300: oklch(0.56 0.135 62);
+  --color-primary-400: oklch(0.64 0.15 67);
 
   --color-foreground: oklch(0.2 0.014 275);
-  --color-primary: oklch(0.52 0.18 280);
-  --color-secondary: oklch(0.55 0.15 305);
+  --color-primary: oklch(0.56 0.135 62);
+  --color-secondary: oklch(0.56 0.17 42);
   --color-success: oklch(0.52 0.15 152);
   --color-warning: oklch(0.6 0.15 75);
   --color-destructive: oklch(0.55 0.2 27);
   --color-accent-foreground: oklch(0.2 0.014 275);
-  --color-ring: oklch(0.52 0.18 280);
+  --color-ring: oklch(0.56 0.135 62);
   --color-rule: oklch(0.22 0.014 275 / 0.1);
   --color-rule-strong: oklch(0.22 0.014 275 / 0.18);
   --color-surface: oklch(1 0 0);
