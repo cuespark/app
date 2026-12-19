@@ -1,6 +1,6 @@
 {
 	"name": "@cuespark/plugin",
-	"version": "0.2.0-alpha.13",
+	"version": "0.2.0-alpha.14",
 	"description": "Public TypeScript API for Cuespark plugin authors",
 	"type": "module",
 	"license": "MIT",

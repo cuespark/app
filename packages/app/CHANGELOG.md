@@ -1,5 +1,32 @@
 # @cuespark/app
 
+## 0.1.0-alpha.27
+
+### Minor Changes
+
+- [`8a95529`](https://github.com/cuespark/app/commit/8a95529884bf876f6f7dd43d03852f2330e7067a) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - **Edit with AI**: open an existing action, describe what to change and the AI plugin changes it in the open editor. Untouched triggers and handlers keep their settings, nothing is saved until you save, and **Cancel** restores the action. Costs 10 AI credits per attempt.
+
+    - Plugins can add buttons to the action editor header with `app.actions.registerEditorAction({ id, label, icon?, isAvailable?, run })`. `run` gets the editor's form state (`getRecord()`) and can replace it (`apply(changes)`). Buttons are removed when the plugin is disabled.
+    - `app.actions.openEditor(id, { changes? })` opens the editor for a stored action, optionally with replaced, unsaved content.
+
+- [`8a95529`](https://github.com/cuespark/app/commit/8a95529884bf876f6f7dd43d03852f2330e7067a) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - Add `app.ai.extract()` and an **Extract** handler that pull named values out of a text.
+
+    - `app.ai.extract({ text, fields })` returns `values` with one entry per field (`{ key, description?, type? }`, up to 20), `null` when the text doesn't say. It costs 1 AI credit and treats the text as data, so it can't steer the result.
+    - The AI plugin's **Extract** handler stores each field in its own variable (for example `{title}` and `{artist}` from a song request) plus `{aiExtracted}` as JSON. It only appears on app versions that have `app.ai.extract`.
+
+- [`8a95529`](https://github.com/cuespark/app/commit/8a95529884bf876f6f7dd43d03852f2330e7067a) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - **Run script** gets a **Generate with AI** button: describe the script in plain language, or what to change in the current one, and AI writes the TypeScript with the same types as the editor. The result is type-checked, gets one repair round when it has errors, and replaces the field (Ctrl+Z restores it). Costs 10 AI credits per attempt.
+
+    `@cuespark/ui/monaco` adds `getTypescriptDiagnostics(source, { extraLibs, modelUri })` to type-check TypeScript without an open editor.
+
+### Patch Changes
+
+- [`4f586f2`](https://github.com/cuespark/app/commit/4f586f271d5d0ddf981e954e31c7e898e16f463c) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - All official plugins now ship with the app and are installed on first start, so a fresh install no longer has an empty Plugins page. A newer bundled version upgrades the installed plugin on startup, and official plugins you remove stay removed.
+- Updated dependencies [[`8a95529`](https://github.com/cuespark/app/commit/8a95529884bf876f6f7dd43d03852f2330e7067a), [`8a95529`](https://github.com/cuespark/app/commit/8a95529884bf876f6f7dd43d03852f2330e7067a), [`8a95529`](https://github.com/cuespark/app/commit/8a95529884bf876f6f7dd43d03852f2330e7067a), [`8a95529`](https://github.com/cuespark/app/commit/8a95529884bf876f6f7dd43d03852f2330e7067a), [`8a95529`](https://github.com/cuespark/app/commit/8a95529884bf876f6f7dd43d03852f2330e7067a)]:
+    - @cuespark/plugin@0.2.0-alpha.14
+    - @cuespark/script-api@0.1.0-alpha.8
+    - @cuespark/ui@0.2.0-alpha.14
+    - @cuespark/core@0.2.0-alpha.11
+
 ## 0.1.0-alpha.26
 
 ### Patch Changes

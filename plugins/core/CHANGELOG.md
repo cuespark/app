@@ -1,5 +1,13 @@
 # @cuespark/plugin-handlers
 
+## 0.2.0-alpha.13
+
+### Patch Changes
+
+- [`8a95529`](https://github.com/cuespark/app/commit/8a95529884bf876f6f7dd43d03852f2330e7067a) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - **Run script** no longer stops scripts after 5 seconds. Scripts can now wait as long as the handler timeout (10 minutes), and stop when the action is stopped or times out (`context[0].signal`).
+- Updated dependencies []:
+    - @cuespark/core@0.2.0-alpha.11
+
 ## 0.2.0-alpha.12
 
 ### Minor Changes

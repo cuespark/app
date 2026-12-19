@@ -1,6 +1,6 @@
 {
 	"name": "@cuespark/script-api",
-	"version": "0.1.0-alpha.7",
+	"version": "0.1.0-alpha.8",
 	"description": "Ambient TypeScript definitions for Cuespark action scripts",
 	"type": "module",
 	"license": "MIT",
