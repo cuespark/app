@@ -37,6 +37,7 @@ commands.allow = [
 	"get_plugins_dir",
 	"list_installed_plugins",
 	"install_plugin_zip",
+	"install_bundled_plugins",
 	"link_plugin_dev",
 	"link_workspace_dev_plugins",
 	"sync_dev_plugin_entry",
