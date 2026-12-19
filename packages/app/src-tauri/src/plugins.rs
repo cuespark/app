@@ -325,24 +325,40 @@ fn install_plugin_archive(app: &AppHandle, zip_path: &Path, replace_existing: bo
     // Extract and validate next to the plugin first; the installed version is only
     // replaced once the new one is complete, so a failed or interrupted update never
     // leaves the user without a working plugin.
-    let stamp = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|duration| duration.as_millis())
-        .unwrap_or(0);
-    let staging = plugins_root.join(format!("{STAGING_PREFIX}{}-{stamp}", manifest.key));
-    let backup = plugins_root.join(format!("{BACKUP_PREFIX}{}-{stamp}", manifest.key));
-
-    let staged = (|| {
-        fs::create_dir_all(&staging)
-            .map_err(|error| format!("failed to create plugin staging directory: {error}"))?;
-
+    install_staged(&plugins_root, &destination, &manifest.key, |staging| {
         let zip_file = File::open(zip_path).map_err(|error| {
             format!("failed to open zip file {}: {error}", zip_path.display())
         })?;
         let mut archive = ZipArchive::new(zip_file)
             .map_err(|error| format!("failed to read zip archive: {error}"))?;
 
-        extract_zip_to_dir(&mut archive, &staging)?;
+        extract_zip_to_dir(&mut archive, staging)
+    })
+}
+
+/// Fills a staging directory next to the plugin, validates it, and only then swaps it in
+/// for the installed version, so a failed or interrupted install never leaves the user
+/// without a working plugin.
+fn install_staged<F>(
+    plugins_root: &Path,
+    destination: &Path,
+    key: &str,
+    fill: F,
+) -> Result<InstalledPluginManifest, String>
+where
+    F: FnOnce(&Path) -> Result<(), String>,
+{
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|duration| duration.as_millis())
+        .unwrap_or(0);
+    let staging = plugins_root.join(format!("{STAGING_PREFIX}{key}-{stamp}"));
+    let backup = plugins_root.join(format!("{BACKUP_PREFIX}{key}-{stamp}"));
+
+    let staged = (|| {
+        fs::create_dir_all(&staging)
+            .map_err(|error| format!("failed to create plugin staging directory: {error}"))?;
+        fill(&staging)?;
         read_manifest(&staging)
     })();
 
@@ -367,14 +383,124 @@ fn install_plugin_archive(app: &AppHandle, zip_path: &Path, replace_existing: bo
             let _ = fs::rename(&backup, &destination);
         }
         let _ = fs::remove_dir_all(&staging);
-        return Err(format!("failed to install plugin {}: {error}", manifest.key));
+        return Err(format!("failed to install plugin {key}: {error}"));
     }
 
     if had_previous {
         let _ = fs::remove_dir_all(&backup);
     }
 
-    read_manifest(&destination)
+    read_manifest(destination)
+}
+
+/// The user's plugins directory records which bundled plugins were installed once, so a
+/// first-party plugin the user uninstalled is not reinstalled on the next start.
+const BUNDLED_STATE_FILE: &str = ".bundled-plugins.json";
+const BUNDLED_RESOURCE_DIR: &str = "bundled-plugins";
+
+#[derive(Debug, Default, Serialize, Deserialize)]
+struct BundledPluginsState {
+    #[serde(default)]
+    installed: Vec<String>,
+}
+
+fn read_bundled_state(plugins_root: &Path) -> BundledPluginsState {
+    fs::read_to_string(plugins_root.join(BUNDLED_STATE_FILE))
+        .ok()
+        .and_then(|contents| serde_json::from_str(&contents).ok())
+        .unwrap_or_default()
+}
+
+fn write_bundled_state(plugins_root: &Path, state: &BundledPluginsState) -> Result<(), String> {
+    let contents = serde_json::to_string_pretty(state)
+        .map_err(|error| format!("failed to serialize bundled plugin state: {error}"))?;
+    fs::write(plugins_root.join(BUNDLED_STATE_FILE), contents)
+        .map_err(|error| format!("failed to write bundled plugin state: {error}"))
+}
+
+fn is_newer_version(candidate: &str, installed: &str) -> bool {
+    match (Version::parse(candidate), Version::parse(installed)) {
+        (Ok(candidate), Ok(installed)) => candidate > installed,
+        _ => false,
+    }
+}
+
+/// Installs the first-party plugins shipped with the app. A plugin is installed when it was
+/// never installed before, and upgraded when the bundled copy is newer than the installed
+/// one. Dev-linked plugins and plugins the user uninstalled are left alone.
+fn install_bundled_plugins_blocking(app: AppHandle) -> Result<Vec<String>, String> {
+    let bundled_root = app
+        .path()
+        .resource_dir()
+        .map_err(|error| format!("failed to resolve resource directory: {error}"))?
+        .join(BUNDLED_RESOURCE_DIR);
+
+    if !bundled_root.is_dir() {
+        return Ok(Vec::new());
+    }
+
+    let plugins_root = plugins_dir(&app)?;
+    recover_interrupted_installs(&plugins_root);
+
+    let mut state = read_bundled_state(&plugins_root);
+    let mut changed = Vec::new();
+
+    let entries = fs::read_dir(&bundled_root)
+        .map_err(|error| format!("failed to read bundled plugins: {error}"))?;
+
+    for entry in entries.flatten() {
+        let source = entry.path();
+        if !source.is_dir() {
+            continue;
+        }
+
+        let result = (|| -> Result<bool, String> {
+            let bundled = read_manifest_from_project(&source)?;
+            validate_manifest(&bundled, Some(&source))?;
+            validate_manifest_compatibility(&bundled)?;
+
+            let destination = plugin_destination(&plugins_root, &bundled.key)?;
+            let existed = destination.exists();
+
+            let should_install = if existed {
+                match read_manifest_metadata(&destination) {
+                    Ok(installed) if installed.dev_source_entry.is_some() => false,
+                    Ok(installed) => is_newer_version(&bundled.version, &installed.version),
+                    // A broken install: replace it with the bundled copy.
+                    Err(_) => true,
+                }
+            } else {
+                !state.installed.contains(&bundled.key)
+            };
+
+            if should_install {
+                install_staged(&plugins_root, &destination, &bundled.key, |staging| {
+                    mirror_directory(&source, staging)
+                })?;
+            }
+
+            // Recorded only once the plugin is actually present, so a failed install is
+            // retried on the next start but an uninstall afterwards is respected.
+            if (existed || should_install) && !state.installed.contains(&bundled.key) {
+                state.installed.push(bundled.key.clone());
+            }
+
+            Ok(should_install)
+        })();
+
+        match result {
+            Ok(true) => changed.push(entry.file_name().to_string_lossy().into_owned()),
+            Ok(false) => {}
+            Err(error) => eprintln!(
+                "failed to install bundled plugin {}: {error}",
+                source.display()
+            ),
+        }
+    }
+
+    write_bundled_state(&plugins_root, &state)?;
+
+    Ok(changed)
 }
 
 const STAGING_PREFIX: &str = ".staging-";
@@ -1108,6 +1234,11 @@ fn download_and_install_plugin_update_blocking(
 #[tauri::command]
 pub async fn list_installed_plugins(app: AppHandle) -> Result<Vec<InstalledPluginManifest>, String> {
     run_blocking(move || list_installed_plugins_blocking(app)).await
+}
+
+#[tauri::command]
+pub async fn install_bundled_plugins(app: AppHandle) -> Result<Vec<String>, String> {
+    run_blocking(move || install_bundled_plugins_blocking(app)).await
 }
 
 #[tauri::command]

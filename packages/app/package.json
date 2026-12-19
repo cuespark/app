@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "node scripts/tauri-dev.mjs",
     "dev:vite": "node scripts/sync-plugin-host-modules.mjs && vite dev",
-    "build": "pnpm build:plugin-host && vite build",
+    "build": "pnpm build:plugin-host && pnpm bundle:plugins && vite build",
+    "bundle:plugins": "node scripts/bundle-first-party-plugins.mjs",
     "build:plugin-host": "node scripts/build-plugin-host.mjs",
     "sync:plugin-host": "node scripts/sync-plugin-host-modules.mjs",
     "sync:kit": "svelte-kit sync",

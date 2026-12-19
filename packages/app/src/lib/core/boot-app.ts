@@ -5,7 +5,7 @@ import { installDebugTrace, trace } from './debug-trace';
 import { registerBuiltinDashboardWidgets } from './dashboard/register-builtin-widgets';
 import { linkWorkspaceDevPlugins } from './plugins/plugin-dev-link';
 import { initPluginDevWatcher, syncPluginDevWatchers } from './plugins/plugin-dev-watcher';
-import { discoverAndLoadInstalledPlugins } from './plugins/plugin-loader';
+import { discoverAndLoadInstalledPlugins, installBundledPlugins } from './plugins/plugin-loader';
 
 let bootPromise: Promise<void> | null = null;
 
@@ -31,6 +31,8 @@ async function runBoot(): Promise<void> {
 
 	if (import.meta.env.DEV) {
 		await linkWorkspaceDevPlugins(import.meta.env.VITE_CUESPARK_WORKSPACE_ROOT);
+	} else {
+		await installBundledPlugins();
 	}
 
 	await discoverAndLoadInstalledPlugins(app);

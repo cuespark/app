@@ -129,6 +129,18 @@ async function useInstalledPlugin(app: App, manifest: InstalledPluginManifest): 
 	});
 }
 
+/**
+ * Installs the first-party plugins shipped inside the app bundle (new ones, and upgrades
+ * when the bundled copy is newer). Plugins the user uninstalled stay uninstalled.
+ */
+export async function installBundledPlugins(): Promise<void> {
+	try {
+		await invoke<string[]>('install_bundled_plugins');
+	} catch (error) {
+		console.warn('Failed to install bundled plugins', error);
+	}
+}
+
 export async function discoverAndLoadInstalledPlugins(app: App): Promise<void> {
 	const manifests = await invoke<InstalledPluginManifest[]>('list_installed_plugins');
 

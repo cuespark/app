@@ -68,6 +68,10 @@ After the Version Packages PR merges, CI publishes all three packages to npm whe
 6. **Build Release** publishes the GitHub Release right away (prerelease for alpha tags) and dispatches **Publish updater feed**, which copies `latest.json` and the Windows installer (as `cuespark-setup.exe`) to the persistent `updater` release. Installed apps find the update there and the site download buttons always get the newest `.exe`. GitHub `/releases/latest` is not used: alpha tags are prereleases, and that endpoint ignores them.
 7. **Publish Plugins** uploads each plugin zip to its GitHub distribution repo and then runs [`site/scripts/publish-plugin-pocketbase.mjs`](../site/scripts/publish-plugin-pocketbase.mjs), which uploads the zip to the PocketBase `files` collection and marks the new `plugin_versions` record as latest. Installed plugins check `https://cuespark.app/api/plugins/<key>/manifest.json`, and that endpoint reads PocketBase, so a release only shows up in the app after this step. It needs the `POCKETBASE_ADMIN_EMAIL` and `POCKETBASE_ADMIN_PASSWORD` repository secrets (a PocketBase superuser on `api.cuespark.app`).
 
+### Bundled first-party plugins
+
+The desktop installer also ships every first-party plugin. `pnpm --filter @cuespark/app build` runs [`packages/app/scripts/bundle-first-party-plugins.mjs`](../packages/app/scripts/bundle-first-party-plugins.mjs), which copies each `plugins/*` `manifest.json` + `dist/` into `packages/app/src-tauri/bundled-plugins/` (a Tauri resource, gitignored). The plugins must be built first (`pnpm build:packages`), or the script fails. In production builds, the `install_bundled_plugins` command runs on boot: it installs bundled plugins that were never installed, upgrades installed ones when the bundled version is newer (semver), and skips dev-linked plugins. `plugins/.bundled-plugins.json` in app data records what was installed, so a plugin the user uninstalled is not reinstalled.
+
 Want to ship a hotfix for a single plugin? Run **Publish Plugins** manually with the `plugin` input; it is idempotent and skips versions that are already published.
 
 ### Build did not start?

@@ -114,6 +114,7 @@ pub fn run() {
             plugins::get_plugins_dir,
             plugins::list_installed_plugins,
             plugins::install_plugin_zip,
+            plugins::install_bundled_plugins,
             plugins::link_plugin_dev,
             plugins::link_workspace_dev_plugins,
             plugins::sync_dev_plugin_entry,
