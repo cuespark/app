@@ -1,5 +1,16 @@
 # @cuespark/app
 
+## 0.1.0-alpha.29
+
+### Patch Changes
+
+- [`7091238`](https://github.com/cuespark/app/commit/70912381a6835c37e2e1631bf3d35bf3f8df6c8c) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - Fix official plugins still missing after a fresh install: the app wasn't allowed to run the command that installs them.
+
+- [`cacb12e`](https://github.com/cuespark/app/commit/cacb12ead2518670117c255bae65fa4fbb665878) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - Fix the Bot plugin failing to load with `Failed to resolve module specifier "@cuespark/ui/monaco"`: the plugin host now provides `@cuespark/ui/monaco`.
+- Updated dependencies []:
+    - @cuespark/core@0.2.0-alpha.11
+    - @cuespark/plugin@0.2.0-alpha.14
+
 ## 0.1.0-alpha.28
 
 ### Patch Changes
