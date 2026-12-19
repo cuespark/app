@@ -1,5 +1,14 @@
 # @cuespark/app
 
+## 0.1.0-alpha.28
+
+### Patch Changes
+
+- [`0534578`](https://github.com/cuespark/app/commit/053457856b68ed4c5ea67488524f5be42c477eb0) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - Official plugins that ship with the app are now enabled by default, so a fresh install shows Twitch, YouTube, OBS and the rest right away. Turning one off is remembered. If a bundled plugin can't be installed, Cuespark now shows why instead of failing silently.
+- Updated dependencies []:
+    - @cuespark/core@0.2.0-alpha.11
+    - @cuespark/plugin@0.2.0-alpha.14
+
 ## 0.1.0-alpha.27
 
 ### Minor Changes
