@@ -130,9 +130,15 @@ export class PluginsService extends Service {
 	): ResultAsync<PluginVersionWithRelations | null, ServiceError<Code, Message>> {
 		return fromPromise(
 			(async () => {
-				const plugin = await this.pocketbase
-					.collection('plugins')
-					.getFirstListItem(`key="${escapeFilterValue(key)}"`);
+				// getFirstListItem throws a 404 for an unknown key: that's "not found", not a failure.
+				const plugins = await this.pocketbase.collection('plugins').getList(1, 1, {
+					filter: `key="${escapeFilterValue(key)}"`
+				});
+				const plugin = plugins.items[0];
+
+				if (!plugin) {
+					return { items: [] };
+				}
 
 				return this.pocketbase.collection('plugin_versions').getList(1, 1, {
 					filter: `isLatest = true && plugin="${plugin.id}"`,
