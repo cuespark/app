@@ -1,0 +1,11 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Static assets only: the Next.js static export in ./out (including _redirects and 404.html).
+	"name": "cuespark-docs",
+	"compatibility_date": "2026-07-31",
+	"assets": {
+		"directory": "./out",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page"
+	}
+}
