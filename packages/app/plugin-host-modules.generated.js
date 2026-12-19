@@ -18,6 +18,7 @@ export const PLUGIN_HOST_UI_SUBPATHS = [
 	"input",
 	"log-viewer",
 	"logo",
+	"monaco",
 	"nav",
 	"pagination",
 	"popover",

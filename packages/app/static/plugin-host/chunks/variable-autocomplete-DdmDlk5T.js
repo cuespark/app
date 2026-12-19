@@ -4,51 +4,21 @@ import "./disclose-version-CI8I6yeK.js";
 import { k } from "./dist-C2qYxMMi.js";
 import { t as A } from "./portal-D7k4f7sM.js";
 import { n as j, t as M } from "./popover-BAEK6C_h.js";
-//#region ../ui/src/lib/components/variable-autocomplete/variable-token.ts
-var N = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
-function P(e, t) {
-	let n = e.slice(0, t), r = n.lastIndexOf("{");
-	if (r === -1) return null;
-	let i = n.slice(r + 1);
-	return i.length > 0 && !N.test(i) ? null : {
-		start: r,
-		end: t,
-		query: i
-	};
-}
-function F(e, t, n) {
-	let r = e.slice(t.end), i = /^[a-zA-Z0-9_]*\}/.exec(r);
-	i && (r = r.slice(i[0].length));
-	let a = `{${n}}`;
-	return {
-		text: `${e.slice(0, t.start)}${a}${r}`,
-		caret: t.start + a.length
-	};
-}
-function I(e, t) {
-	if (!t) return e;
-	let n = t.toLowerCase(), r = [], i = [];
-	for (let t of e) {
-		let e = t.key.toLowerCase();
-		e.startsWith(n) ? r.push(t) : (e.includes(n) || t.label.toLowerCase().includes(n)) && i.push(t);
-	}
-	return [...r, ...i];
-}
-//#endregion
+import { n as N, r as P, t as F } from "./variable-token-DOteROHV.js";
 //#region ../ui/src/lib/components/variable-autocomplete/variable-autocomplete.svelte.ts
-function L(e, t) {
+function I(e, t) {
 	return `${e}-option-${t}`;
 }
-var R = [
+var L = [
 	"Trigger",
 	"Action",
 	"Global"
 ];
-function z(e) {
-	let t = e ? R.indexOf(e) : -1;
-	return t === -1 ? R.length : t;
+function R(e) {
+	let t = e ? L.indexOf(e) : -1;
+	return t === -1 ? L.length : t;
 }
-var B = class {
+var z = class {
 	#e = D(null);
 	get element() {
 		return t(this.#e);
@@ -69,8 +39,8 @@ var B = class {
 	#a = r(() => {
 		let e = t(this.#n);
 		if (!e) return [];
-		let n = I(this.#i.variables(), e.query);
-		return e.query ? n : [...n].sort((e, t) => z(e.group) - z(t.group) || e.key.localeCompare(t.key));
+		let n = P(this.#i.variables(), e.query);
+		return e.query ? n : [...n].sort((e, t) => R(e.group) - R(t.group) || e.key.localeCompare(t.key));
 	});
 	get matches() {
 		return t(this.#a);
@@ -97,7 +67,7 @@ var B = class {
 			this.close();
 			return;
 		}
-		let n = e.selectionStart ?? e.value.length, r = n === (e.selectionEnd ?? n) ? P(e.value, n) : null;
+		let n = e.selectionStart ?? e.value.length, r = n === (e.selectionEnd ?? n) ? N(e.value, n) : null;
 		r?.start !== this.#r && (this.#r = null);
 		let i = this.#r === null ? r : null;
 		(i?.start !== t(this.#n)?.start || i?.query !== t(this.#n)?.query) && (this.highlightedIndex = 0), p(this.#n, i, !0);
@@ -146,8 +116,8 @@ var B = class {
 			e.removeEventListener("input", this.refresh), e.removeEventListener("focus", this.refresh), e.removeEventListener("pointerup", this.refresh), e.removeEventListener("keydown", this.#s), e.removeEventListener("keyup", this.#c), e.removeEventListener("blur", this.close), document.removeEventListener("selectionchange", t), this.element === e && (this.element = null, this.close());
 		};
 	};
-}, V = l("<li role=\"presentation\" class=\"px-3 pt-2 pb-1 text-xs font-semibold tracking-wide text-dark-300 uppercase\"> </li>"), H = l("<span class=\"rounded border border-dark-500 px-1 text-xs\"> </span>"), U = l("<!> <li role=\"option\"><span class=\"truncate font-mono\"> </span> <span class=\"flex shrink-0 items-center gap-2 text-dark-300\"><!> <span class=\"truncate\"> </span></span></li>", 1), W = l("<ul role=\"listbox\"></ul>");
-function G(e, l) {
+}, B = l("<li role=\"presentation\" class=\"px-3 pt-2 pb-1 text-xs font-semibold tracking-wide text-dark-300 uppercase\"> </li>"), V = l("<span class=\"rounded border border-dark-500 px-1 text-xs\"> </span>"), H = l("<!> <li role=\"option\"><span class=\"truncate font-mono\"> </span> <span class=\"flex shrink-0 items-center gap-2 text-dark-300\"><!> <span class=\"truncate\"> </span></span></li>", 1), U = l("<ul role=\"listbox\"></ul>");
+function W(e, l) {
 	u(l, !0);
 	let f = m(l, "autocomplete", 7), N = m(l, "maybeLabel", 3, "maybe"), P = D(null);
 	function F(e) {
@@ -155,22 +125,22 @@ function G(e, l) {
 		let t = f().matches[e]?.group;
 		return !!t && f().matches[e - 1]?.group !== t;
 	}
-	function I(e) {
+	function L(e) {
 		e || f().close();
 	}
 	function R(e) {
 		e.target === f().element && e.preventDefault();
 	}
 	k(() => f().highlightedIndex, (e) => {
-		t(P)?.querySelector(`#${CSS.escape(L(l.id, e))}`)?.scrollIntoView({ block: "nearest" });
+		t(P)?.querySelector(`#${CSS.escape(I(l.id, e))}`)?.scrollIntoView({ block: "nearest" });
 	});
-	var z = T(), B = g(z);
-	c(B, () => M, (e, a) => {
+	var z = T(), W = g(z);
+	c(W, () => M, (e, a) => {
 		a(e, {
 			get open() {
 				return f().isOpen;
 			},
-			onOpenChange: I,
+			onOpenChange: L,
 			children: (e, a) => {
 				var u = T(), m = g(u);
 				c(m, () => A, (e, a) => {
@@ -194,17 +164,17 @@ function G(e, l) {
 									class: "z-[100] max-h-64 min-w-56 overflow-y-auto rounded-xl border border-dark-600 bg-dark-800 p-[5px] shadow-md outline-none",
 									style: "width: var(--bits-popover-anchor-width)",
 									children: (e, a) => {
-										var c = W();
+										var c = U();
 										o(c, 23, () => f().matches, (e) => e.key, (e, i, a) => {
-											var o = U(), c = g(o), u = (e) => {
-												var n = V(), r = b(n, !0);
+											var o = H(), c = g(o), u = (e) => {
+												var n = B(), r = b(n, !0);
 												x(() => v(r, t(i).group)), h(e, n);
 											}, p = r(() => F(t(a)));
 											d(c, (e) => {
 												t(p) && e(u);
 											});
 											var m = w(c, 2), T = S(m), D = b(T, !0), k = w(T, 2), A = S(k), j = (e) => {
-												var t = H(), n = b(t, !0);
+												var t = V(), n = b(t, !0);
 												x(() => v(n, N())), h(e, t);
 											};
 											d(A, (e) => {
@@ -213,7 +183,7 @@ function G(e, l) {
 											var M = w(A, 2), P = b(M, !0);
 											C(k), C(m), x((e, n) => {
 												_(m, "id", e), _(m, "aria-selected", t(a) === f().highlightedIndex), E(m, 1, n), _(m, "title", t(i).description), v(D, `{${t(i).key}}`), v(P, t(i).label);
-											}, [() => L(l.id, t(a)), () => n(O("flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-1.5 text-left text-sm text-dark-50 transition-colors duration-150 hover:bg-dark-700", t(a) === f().highlightedIndex && "bg-dark-700"))]), y("pointerdown", m, (e) => {
+											}, [() => I(l.id, t(a)), () => n(O("flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-1.5 text-left text-sm text-dark-50 transition-colors duration-150 hover:bg-dark-700", t(a) === f().highlightedIndex && "bg-dark-700"))]), y("pointerdown", m, (e) => {
 												e.preventDefault(), f().select(t(i).key);
 											}), s("pointerenter", m, () => f().highlightedIndex = t(a)), h(e, o);
 										}), C(c), i(c, (e) => p(P, e), () => t(P)), x(() => _(c, "id", l.id)), h(e, c);
@@ -232,4 +202,4 @@ function G(e, l) {
 }
 e(["pointerdown"]);
 //#endregion
-export { P as a, F as i, B as n, I as o, L as r, G as t };
+export { z as n, I as r, W as t };

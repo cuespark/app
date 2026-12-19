@@ -1,0 +1,2 @@
+import { a as e, c as t, d as n, f as r, i, l as a, n as o, o as s, p as c, r as l, s as u, t as d, u as f } from "../../chunks/monaco-BNcXGvfd.js";
+export { o as CUESPARK_MONACO_THEMES, a as MONACO_SCRIPT_API_INDEX, f as MONACO_SCRIPT_PROJECT_ROOT, n as buildMonacoProjectReferenceDirective, c as configureMonacoTypescript, l as cuesparkMonacoLightTheme, i as cuesparkMonacoTheme, e as defineCuesparkMonacoThemes, t as ensureMonacoEnvironment, s as getTypescriptDiagnostics, d as registerModelVariables, u as warmupMonacoTypescript, r as withMonacoProjectReference };

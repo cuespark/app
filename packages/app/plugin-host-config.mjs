@@ -14,7 +14,7 @@ export const PLUGIN_HOST_SVELTE_SUBPATHS = [
 export const PLUGIN_HOST_UI_EXCLUDED_SUBPATHS = new Set(['codemirror']);
 
 /** Non-Svelte UI subpaths that plugins may import at runtime via the plugin host import map. */
-export const PLUGIN_HOST_UI_ADDITIONAL_SUBPATHS = ['codemirror'];
+export const PLUGIN_HOST_UI_ADDITIONAL_SUBPATHS = ['codemirror', 'monaco'];
 
 export const PLUGIN_HOST_ROOT_IMPORTS = [
 	['@cuespark/plugin', 'plugin.js'],

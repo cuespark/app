@@ -17,3 +17,6 @@ vite.config.ts.timestamp-*
 /packages/app/.env
 /site/.env
 /src-tauri
+
+# Local wrangler dev state
+.wrangler/
