@@ -54,11 +54,12 @@ jobs:
                   git pull --ff-only origin main
 
             - name: Push release tag
+              id: tag
               if: steps.changesets.outputs.has-changesets == 'false'
               run: pnpm release
 
             - name: Trigger release workflows
-              if: steps.changesets.outputs.has-changesets == 'false'
+              if: steps.changesets.outputs.has-changesets == 'false' && steps.tag.outputs.created == 'true'
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
@@ -68,19 +69,19 @@ jobs:
                   gh workflow run build-release.yml --ref main -f tag="${RELEASE_TAG}"
 
             - name: Trigger Publish npm
-              if: steps.changesets.outputs.has-changesets == 'false'
+              if: steps.changesets.outputs.has-changesets == 'false' && steps.tag.outputs.created == 'true'
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: gh workflow run publish-npm.yml --ref main -f tag="${{ env.RELEASE_TAG }}"
 
             - name: Trigger Publish Plugins
-              if: steps.changesets.outputs.has-changesets == 'false'
+              if: steps.changesets.outputs.has-changesets == 'false' && steps.tag.outputs.created == 'true'
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: gh workflow run publish-plugins.yml --ref main -f tag="${{ env.RELEASE_TAG }}"
 
             - name: Trigger Publish PocketBase
-              if: steps.changesets.outputs.has-changesets == 'false'
+              if: steps.changesets.outputs.has-changesets == 'false' && steps.tag.outputs.created == 'true'
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: gh workflow run publish-pocketbase.yml --ref main

@@ -76,7 +76,9 @@ Want to ship a hotfix for a single plugin? Run **Publish Plugins** manually with
 
 ### Build did not start?
 
-**Build Release**, **Publish npm**, and **Publish Plugins** listen for `v*` tag pushes, but GitHub does not start workflows from tags pushed with the default `GITHUB_TOKEN`. The **Release** workflow therefore dispatches all three explicitly after pushing the release tag, using `--ref main` so the workflow definition on `main` is used and passing the release tag as a `tag` input for checkout.
+**Build Release**, **Publish npm**, and **Publish Plugins** listen for `v*` tag pushes, but GitHub does not start workflows from tags pushed with the default `GITHUB_TOKEN`. The **Release** workflow therefore dispatches all three explicitly after pushing the release tag, using `--ref main` so the workflow definition on `main` is used and passing the release tag as a `tag` input for checkout. It only does that when `scripts/release.mjs` actually pushed a new tag (`created=true` step output); a push to `main` without changesets for a version that is already tagged does not rebuild it.
+
+New changesets go in `.changeset/` (what `pnpm changeset` creates). In pre mode, changesets v3 moves the ones it already consumed into `.changeset/pre/`; a changeset placed there by hand is treated as already released and never bumps a version.
 
 The release workflow requires `actions: write`, `contents: write`, and `pull-requests: write` permissions. If GitHub blocks PR creation, configure `CHANGESET_GITHUB_TOKEN` as described below.
 
