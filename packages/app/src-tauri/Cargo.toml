@@ -1,6 +1,6 @@
 [package]
 name = "cuespark"
-version = "0.1.0-alpha.28"
+version = "0.1.0-alpha.29"
 description = "A Tauri App"
 authors = ["you"]
 edition = "2021"
