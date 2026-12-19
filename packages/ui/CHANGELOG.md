@@ -1,5 +1,18 @@
 # @cuespark/ui
 
+## 0.2.0-alpha.14
+
+### Minor Changes
+
+- [`8a95529`](https://github.com/cuespark/app/commit/8a95529884bf876f6f7dd43d03852f2330e7067a) Thanks [@codeit-ninja](https://github.com/codeit-ninja)! - **Run script** gets a **Generate with AI** button: describe the script in plain language, or what to change in the current one, and AI writes the TypeScript with the same types as the editor. The result is type-checked, gets one repair round when it has errors, and replaces the field (Ctrl+Z restores it). Costs 10 AI credits per attempt.
+
+    `@cuespark/ui/monaco` adds `getTypescriptDiagnostics(source, { extraLibs, modelUri })` to type-check TypeScript without an open editor.
+
+### Patch Changes
+
+- Updated dependencies []:
+    - @cuespark/core@0.2.0-alpha.11
+
 ## 0.2.0-alpha.13
 
 ### Minor Changes
