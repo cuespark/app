@@ -544,6 +544,7 @@ function buildTriggerDataDts() {
 		path.join(pluginsDir, 'websocket/src/contexts.ts'),
 		path.join(pluginsDir, 'ai-actions/src/contexts.ts'),
 		path.join(pluginsDir, 'voice/src/contexts.ts'),
+		path.join(pluginsDir, 'github/src/contexts.ts'),
 		appOverlayContexts
 	];
 
@@ -702,6 +703,16 @@ const PLUGIN_APP_API_STUBS = [
 		'{ id: string; title: string; description?: string; size?: "sm" | "md" | "lg" | "full"; content: unknown; props?: Record<string, unknown>; contentHost?: "app" | "plugin"; onClose?: () => void }'
 	],
 	['OAuthStartOptions', '{ ports?: number[]; response?: unknown }'],
+	['ActionEditorRecord', "Omit<NewActionRecord, 'id'> & { id?: number }"],
+	['ActionEditorChanges', "Pick<NewActionRecord, 'name' | 'group' | 'triggers' | 'handlers'>"],
+	[
+		'ActionEditorContext',
+		'{ getRecord(): ActionEditorRecord; apply(changes: ActionEditorChanges): void; close(): void }'
+	],
+	[
+		'ActionEditorActionDefinition',
+		'{ id: string; label: string; icon?: string; isAvailable?: (record: ActionEditorRecord) => boolean; run: (context: ActionEditorContext) => void | Promise<void> }'
+	],
 	['ToastVariant', "'default' | 'success' | 'error' | 'warning'"],
 	[
 		'ToastCreateProps',
@@ -811,6 +822,18 @@ const PLUGIN_APP_API_STUBS = [
 		'{ text: string; labels: AiClassifyLabel[]; instructions?: string; signal?: AbortSignal }'
 	],
 	['AiClassifyResult', '{ label: string | null; confidence: number; usage: AiUsage }'],
+	[
+		'AiExtractField',
+		"{ key: string; description?: string; type?: 'string' | 'number' | 'boolean' }"
+	],
+	[
+		'AiExtractOptions',
+		'{ text: string; fields: AiExtractField[]; instructions?: string; signal?: AbortSignal }'
+	],
+	[
+		'AiExtractResult',
+		'{ values: Record<string, string | number | boolean | null>; usage: AiUsage }'
+	],
 	[
 		'AiTranslateOptions',
 		'{ text: string; targetLanguage: string; sourceLanguage?: string; signal?: AbortSignal }'

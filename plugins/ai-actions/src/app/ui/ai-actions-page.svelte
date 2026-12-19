@@ -11,6 +11,7 @@
 
 	import { openDraftInEditor, openDrafts, type AiDraft } from '../../lib/drafts';
 	import { generateAction } from '../../lib/generate';
+	import { generateErrorMessage } from '../../lib/generate-errors';
 
 	let { app }: PluginCustomViewProps = $props();
 
@@ -101,29 +102,11 @@
 	}
 
 	function errorMessage(cause: unknown): string {
-		const status = (cause as { status?: number }).status;
-
-		if (status === 401) {
-			return t('Sign in to your Cuespark account to use AI actions.');
-		}
-
-		if (status === 403) {
-			return hasSubscription
-				? t('Your Cuespark plan does not include AI.')
-				: t('AI actions require an active Cuespark subscription.');
-		}
-
-		if (status === 429) {
-			return t('Out of AI credits for today.');
-		}
-
-		if (status === 503) {
-			return t('The AI service is busy. Try again in a moment.');
-		}
-
-		return cause instanceof Error && cause.message
-			? cause.message
-			: t('Something went wrong while generating the action.');
+		return generateErrorMessage(
+			app,
+			cause,
+			t('Something went wrong while generating the action.')
+		);
 	}
 
 	async function generate(): Promise<void> {

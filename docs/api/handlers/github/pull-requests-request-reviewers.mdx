@@ -1,0 +1,26 @@
+---
+title: "Request Reviewers"
+description: "GitHub handler: github:github:pull-requests:request-reviewers"
+---
+
+# Request Reviewers
+
+| | |
+| --- | --- |
+| **Handler ID** | `github:github:pull-requests:request-reviewers` |
+| **Plugin** | GitHub |
+| **Category** | Pull Requests |
+
+## Configuration
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| Repository | combobox | Yes | owner/name |
+| Number | text | Yes | `{number}` |
+| Reviewers | text | No | octocat, monalisa |
+| Teams | text | No | Team slugs, for example frontend |
+
+## Related
+
+- [GitHub plugin](/docs/plugins/github)
+- [Actions guide](/docs/guide/actions)

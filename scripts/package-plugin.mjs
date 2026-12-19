@@ -78,7 +78,8 @@ function getFilterName(key) {
 		websocket: '@cuespark/plugin-websocket',
 		youtube: '@cuespark/plugin-youtube',
 		'ai-actions': '@cuespark/plugin-ai-actions',
-		voice: '@cuespark/plugin-voice'
+		voice: '@cuespark/plugin-voice',
+		github: '@cuespark/plugin-github'
 	};
 
 	return filters[key];

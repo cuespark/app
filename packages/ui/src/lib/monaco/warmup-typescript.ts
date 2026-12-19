@@ -1,5 +1,15 @@
+/** Subset of the TypeScript `Diagnostic` the worker returns. */
+export type MonacoTsDiagnostic = {
+	start?: number;
+	length?: number;
+	category: number;
+	code: number;
+	messageText: string | { messageText: string };
+};
+
 type MonacoTsWorkerClient = {
-	getSemanticDiagnostics(filePath: string): Promise<unknown>;
+	getSemanticDiagnostics(filePath: string): Promise<MonacoTsDiagnostic[]>;
+	getSyntacticDiagnostics(filePath: string): Promise<MonacoTsDiagnostic[]>;
 };
 
 type MonacoTsWorkerAccessor = {
@@ -33,6 +43,16 @@ async function waitForTypeScriptWorker(
 	}
 
 	throw new Error('TypeScript not registered after wait');
+}
+
+/** TypeScript worker client for a model, once the worker is registered. */
+export async function getTypeScriptWorkerClient(
+	monaco: typeof import('monaco-editor'),
+	uri: import('monaco-editor').Uri
+): Promise<MonacoTsWorkerClient> {
+	await waitForTypeScriptWorker(monaco);
+	const worker = await getTypeScriptWorkerAccessor(monaco)();
+	return worker(uri);
 }
 
 /** Kick the TypeScript worker so completions/hover are ready on first keystroke. */

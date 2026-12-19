@@ -5,6 +5,7 @@
 	"description": "Voice commands, push-to-talk and live captions with local speech recognition.",
 	"icon": "ri:mic-line",
 	"entry": "dist/index.js",
+	"optionalDependencies": ["ai-actions"],
 	"cuesparkVersion": ">=0.1.0-alpha.25",
 	"updateManifestUrl": "https://cuespark.app/api/plugins/voice/manifest.json"
 }

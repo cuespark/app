@@ -16,6 +16,7 @@ type TwitchChatMessageContext = {
 
 type TwitchPluginApi = {
 	readonly subscribe?: (listener: () => void) => () => void;
+	readonly botAccount?: { readonly userId?: string };
 	subscribeChatMessages?: (
 		filter: (context: TwitchChatMessageContext) => boolean,
 		handler: (context: TwitchChatMessageContext) => void
@@ -60,6 +61,7 @@ export function subscribeChatMessages(
 		twitchMessageCleanup = twitch.subscribeChatMessages(
 			() => true,
 			(context) => {
+				const botUserId = twitch.botAccount?.userId;
 				handler({
 					source: 'twitch',
 					user: context.user,
@@ -68,7 +70,8 @@ export function subscribeChatMessages(
 					role: context.role,
 					channel: context.channel,
 					broadcasterId: context.broadcasterId,
-					messageId: context.msg.id
+					messageId: context.msg.id,
+					fromBot: botUserId != null && context.userId === botUserId
 				});
 			}
 		);

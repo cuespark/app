@@ -603,10 +603,11 @@ if (app.ai.available) {
 | `generateText(options)`  | 2                      | Short, stream-safe text without markdown. `prompt` up to 2000 characters, optional `instructions` (style or persona, up to 1000) and `length` (`short`: up to 300 characters, `medium`: up to 1200)                                               |
 | `translate(options)`     | ≈1 per 1000 characters | Translates up to 500 characters into `targetLanguage` (ISO 639-1); pass `sourceLanguage` when known. Charged by size, so continuous captions stay cheap                                                                                           |
 | `classify(options)`      | 1                      | Picks one of 1–20 `labels` (`{ key, description? }`) for `text`, or `label: null` when none clearly applies. The text is treated as data, so chat messages can't steer the result. `confidence` (0–1) is the model's own estimate, not calibrated |
+| `extract(options)`       | 1                      | Pulls 1–20 `fields` (`{ key, description?, type? }`; `type` is `string` (default), `number` or `boolean`) out of `text`. `values` has every key, `null` when the text doesn't say. Keys follow variable names: letters, digits and underscores, up to 50 |
 | `usage` / `getUsage()`   | 0                      | Today's credits: `{ used, limit, remaining, resetsAt }`. Credits reset at midnight UTC                                                                                                                                                            |
 | `onUsageChange(handler)` |                        | Fires immediately and after every call. Use it in plugin views, which run in a separate Svelte runtime                                                                                                                                            |
 
-Both task methods accept a `signal` to cancel. They reject with an `Error` whose `code` says why:
+The task methods accept a `signal` to cancel. They reject with an `Error` whose `code` says why:
 
 | `code`                                      | Meaning                                                         |
 | ------------------------------------------- | --------------------------------------------------------------- |
@@ -779,8 +780,40 @@ onEnable: async ({ app, pluginKey }) => {
 | `deleteByOwner(pluginKey)`          | Delete all actions owned by your plugin (other keys throw)                                                                                                        |
 | `openDraft(input, { onSaved? })`    | Open the action editor with an unsaved draft. The user saves it; the result is user-owned (no `ownerPluginKey`). `onSaved(record)` runs once after the first save |
 | `getTriggers()` / `findTrigger(id)` | Read registered trigger definitions                                                                                                                               |
+| `registerEditorAction(definition)`  | Add a button to the action editor header (see below). Returns a function that removes it                                                                         |
+| `openEditor(id, { changes? })`      | Open the editor for a stored action, optionally with replaced, unsaved `changes` (`name`, `group`, `triggers`, `handlers`). Returns `false` for an unknown id      |
 
 Owned actions are removed when the plugin is **uninstalled** (not when disabled). Use `group: pluginKey` so seeded actions are easy to find in the Actions UI.
+
+#### Editor actions
+
+`registerEditorAction` adds a button next to **Clone** and **Test** in the action editor. `run` gets the editor's form state and can replace it; the user still saves, and **Cancel** restores the action as it was when the editor opened. The app removes the button when your plugin is disabled, so register it in `onReady`, which runs again on every enable.
+
+```ts
+onReady: () => {
+	app.actions.registerEditorAction({
+		id: 'my-plugin:reverse-handlers',
+		label: app.i18n.translate('Reverse handlers'),
+		icon: 'ri:arrow-up-down-line',
+		isAvailable: (record) => record.handlers.length > 1,
+		run: (editor) => {
+			const record = editor.getRecord();
+			editor.apply({ ...record, handlers: [...record.handlers].reverse() });
+		}
+	});
+}
+```
+
+| Member                        | Description                                                                                         |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| `id`, `label`, `icon?`        | Unique id, translated label and Iconify icon                                                        |
+| `isAvailable?(record)`        | Hide the button when it returns `false`; re-evaluated as the form changes                           |
+| `run(editor)`                 | Runs on click. Thrown errors show a notification                                                    |
+| `editor.getRecord()`          | Current form state: `id` (missing for unsaved actions), `name`, `group`, `triggers`, `handlers`, … |
+| `editor.apply(changes)`       | Replace `name`, `group`, `triggers` and `handlers` in the form. Keep ids of unchanged items          |
+| `editor.close()`              | Close the editor and discard unsaved changes                                                        |
+
+Check `'registerEditorAction' in app.actions` when your plugin should also load on older app versions.
 
 ### Plugin settings store from a customView
 

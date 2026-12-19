@@ -1,0 +1,26 @@
+---
+title: "Run Workflow"
+description: "GitHub handler: github:github:actions:run-workflow"
+---
+
+# Run Workflow
+
+| | |
+| --- | --- |
+| **Handler ID** | `github:github:actions:run-workflow` |
+| **Plugin** | GitHub |
+| **Category** | Actions |
+
+## Configuration
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| Repository | combobox | Yes | owner/name |
+| Workflow | combobox | Yes | deploy.yml |
+| Ref | text | Yes | main |
+| Inputs | key-value-list | No | Key-value pairs. |
+
+## Related
+
+- [GitHub plugin](/docs/plugins/github)
+- [Actions guide](/docs/guide/actions)

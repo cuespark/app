@@ -1,27 +1,30 @@
-import type { BotChatMessage } from '../plugin-api';
+import type { IntentHubApi, IntentSource, IntentText } from './types';
 import type { Action, ActionTrigger, PluginAppApi } from '@cuespark/plugin';
 
 import { aiErrorCode, showAiErrorToast } from '../ai-error-toast';
 import { findConditionValue } from '../conditions';
-import { tryGetChatSubscriber } from '../plugin-api';
-import { passesIntentFilters } from './intent-conditions';
 
-/** One classify call per chat message covers up to this many distinct intents. */
+/** One classify call per text covers up to this many distinct intents. */
 const MAX_INTENTS = 20;
-const MAX_IN_FLIGHT = 2;
+const DEFAULT_MAX_IN_FLIGHT = 2;
 const DEFAULT_CHECKS_PER_MINUTE = 20;
 const CLASSIFY_TIMEOUT_MS = 15_000;
 const BUSY_PAUSE_MS = 30_000;
-/** How often to look for the Bot plugin while intent triggers wait for it. */
-const BOT_RETRY_MS = 5_000;
-const CLASSIFY_INSTRUCTIONS =
-	'A chat message from a viewer of a live stream. Each label describes something a viewer might say or want.';
 
 type Registration = {
+	sourceKey: string;
 	action: Action;
 	trigger: ActionTrigger;
 	lastFired: number;
-	userLastFired: Map<string, number>;
+	actorLastFired: Map<string, number>;
+};
+
+type SourceState = {
+	source: IntentSource;
+	unsubscribe: (() => void) | null;
+	recentChecks: number[];
+	inFlight: number;
+	warnedTooManyIntents: boolean;
 };
 
 function readSeconds(value: unknown): number {
@@ -39,88 +42,68 @@ function readMinConfidence(trigger: ActionTrigger): number {
 	return Number.isFinite(value) ? value / 100 : 0.7;
 }
 
-function isCoolingDown(registration: Registration, userId: string, now: number): boolean {
+function normalizeIntent(intent: string): string {
+	return intent.toLowerCase().replace(/\s+/g, ' ');
+}
+
+function isCoolingDown(registration: Registration, actorId: string | undefined, now: number) {
 	const cooldown = readSeconds(findConditionValue(registration.trigger.conditions, 'cooldown'));
 	if (cooldown && now - registration.lastFired < cooldown) {
 		return true;
 	}
 
-	const userCooldown = readSeconds(
+	if (actorId === undefined) {
+		return false;
+	}
+	const actorCooldown = readSeconds(
 		findConditionValue(registration.trigger.conditions, 'user-cooldown')
 	);
-	return userCooldown > 0 && now - (registration.userLastFired.get(userId) ?? 0) < userCooldown;
+	return (
+		actorCooldown > 0 && now - (registration.actorLastFired.get(actorId) ?? 0) < actorCooldown
+	);
 }
 
 /**
- * Shares one chat subscription and one classify call per message across every active
- * "Chat message intent" trigger. Messages are dropped (not queued) when the caps are reached,
- * so a busy chat can't spend credits faster than the per-minute limit.
+ * Checks text from any source (chat, voice, …) against the active intent triggers of that
+ * source with one classify call per text. Text is dropped, not queued, when a source's caps
+ * are reached, so a busy source can't spend credits faster than its per-minute limit.
+ * AI errors pause every source: credits and sign-in are per account.
  */
-export function createIntentHub(app: PluginAppApi, pluginKey: string) {
+export function createIntentHub(app: PluginAppApi) {
 	const registrations = new Map<ActionTrigger, Registration>();
-	let unsubscribeChat: (() => void) | null = null;
-	let unsubscribeAuth: (() => void) | null = null;
-	let botRetryTimer: ReturnType<typeof setInterval> | null = null;
-	let warnedMissingBot = false;
-	let warnedTooManyIntents = false;
-	let inFlight = 0;
-	let recentChecks: number[] = [];
+	const sources = new Map<string, SourceState>();
+	let enabled = true;
 	let pausedUntil = 0;
 	let pausedForAuth = false;
 
-	function checksPerMinute(): number {
-		const value = Number(
-			app.plugins.getSettingValue(pluginKey, 'max-chat-intent-checks-per-minute')
-		);
-		return Number.isFinite(value) && value > 0 ? value : DEFAULT_CHECKS_PER_MINUTE;
-	}
+	// Signing in or out is what fixes auth errors.
+	app.auth.onChange(() => {
+		pausedForAuth = false;
+	});
 
-	function bind(): void {
-		if (unsubscribeChat) {
-			return;
-		}
-
-		const subscribe = tryGetChatSubscriber(app);
-		if (!subscribe) {
-			if (!warnedMissingBot) {
-				warnedMissingBot = true;
-				app.toast.create({
-					title: app.i18n.translate('Chat message intent needs the Bot plugin'),
-					description: app.i18n.translate(
-						'Enable the Bot plugin and connect Twitch or YouTube. Intent triggers start as soon as the Bot plugin is running.'
-					),
-					variant: 'warning'
-				});
+	function hasTriggers(sourceKey: string): boolean {
+		for (const registration of registrations.values()) {
+			if (registration.sourceKey === sourceKey) {
+				return true;
 			}
-			// There is no "plugin loaded" event, so keep looking while triggers are waiting.
-			botRetryTimer ??= setInterval(bind, BOT_RETRY_MS);
+		}
+		return false;
+	}
+
+	/** Subscribes a source while it has triggers and the plugin is enabled. */
+	function syncSubscription(sourceKey: string): void {
+		const state = sources.get(sourceKey);
+		if (!state?.source.subscribe) {
 			return;
 		}
 
-		stopBotRetry();
-		unsubscribeChat = subscribe(
-			() => true,
-			(message) => void onMessage(message)
-		);
-		// Resume after signing in or out, which is what fixes auth errors.
-		unsubscribeAuth = app.auth.onChange(() => {
-			pausedForAuth = false;
-		});
-	}
-
-	function stopBotRetry(): void {
-		if (botRetryTimer) {
-			clearInterval(botRetryTimer);
-			botRetryTimer = null;
+		const wanted = enabled && hasTriggers(sourceKey);
+		if (wanted && !state.unsubscribe) {
+			state.unsubscribe = state.source.subscribe((item) => void check(sourceKey, item));
+		} else if (!wanted && state.unsubscribe) {
+			state.unsubscribe();
+			state.unsubscribe = null;
 		}
-	}
-
-	function unbind(): void {
-		stopBotRetry();
-		unsubscribeChat?.();
-		unsubscribeChat = null;
-		unsubscribeAuth?.();
-		unsubscribeAuth = null;
 	}
 
 	function pause(error: unknown, now: number): void {
@@ -133,6 +116,7 @@ export function createIntentHub(app: PluginAppApi, pluginKey: string) {
 			case 'unauthenticated':
 			case 'subscription-required':
 			case 'unavailable':
+			case 'not-allowed':
 				pausedForAuth = true;
 				break;
 			case 'busy':
@@ -142,41 +126,49 @@ export function createIntentHub(app: PluginAppApi, pluginKey: string) {
 		}
 	}
 
-	async function onMessage(message: BotChatMessage): Promise<void> {
+	async function check(sourceKey: string, item: IntentText): Promise<string[]> {
+		const state = sources.get(sourceKey);
+		const text = item.text.trim();
 		const now = Date.now();
-		if (pausedForAuth || now < pausedUntil || !message.message.trim()) {
-			return;
+		if (!enabled || !state || !text || pausedForAuth || now < pausedUntil) {
+			return [];
 		}
 
 		// Cheap checks first: no eligible trigger means no AI call.
+		const { source } = state;
 		const eligible = [...registrations.values()].filter(
 			(registration) =>
+				registration.sourceKey === sourceKey &&
 				readIntent(registration.trigger) !== '' &&
-				passesIntentFilters(registration.trigger.conditions, message) &&
-				!isCoolingDown(registration, message.userId, now)
+				(source.passesFilters?.(registration.trigger.conditions, item) ?? true) &&
+				!isCoolingDown(registration, item.actorId, now)
 		);
 		if (eligible.length === 0) {
-			return;
+			return [];
 		}
 
-		recentChecks = recentChecks.filter((time) => now - time < 60_000);
-		if (inFlight >= MAX_IN_FLIGHT || recentChecks.length >= checksPerMinute()) {
-			return;
+		state.recentChecks = state.recentChecks.filter((time) => now - time < 60_000);
+		const checksPerMinute = source.maxChecksPerMinute?.() ?? DEFAULT_CHECKS_PER_MINUTE;
+		if (
+			state.inFlight >= (source.maxInFlight ?? DEFAULT_MAX_IN_FLIGHT) ||
+			state.recentChecks.length >= checksPerMinute
+		) {
+			return [];
 		}
 
 		const labelByIntent = new Map<string, string>();
 		const labels: { key: string; description: string }[] = [];
 		for (const registration of eligible) {
 			const intent = readIntent(registration.trigger);
-			const normalized = intent.toLowerCase().replace(/\s+/g, ' ');
+			const normalized = normalizeIntent(intent);
 			if (labelByIntent.has(normalized)) {
 				continue;
 			}
 			if (labels.length >= MAX_INTENTS) {
-				if (!warnedTooManyIntents) {
-					warnedTooManyIntents = true;
+				if (!state.warnedTooManyIntents) {
+					state.warnedTooManyIntents = true;
 					console.warn(
-						`Chat message intent: only the first ${MAX_INTENTS} intents are checked`
+						`Intents (${sourceKey}): only the first ${MAX_INTENTS} are checked`
 					);
 				}
 				continue;
@@ -186,65 +178,109 @@ export function createIntentHub(app: PluginAppApi, pluginKey: string) {
 			labels.push({ key, description: intent });
 		}
 
-		inFlight += 1;
-		recentChecks.push(now);
+		state.inFlight += 1;
+		state.recentChecks.push(now);
 
 		let result: { label: string | null; confidence: number };
 		try {
 			result = await app.ai.classify({
-				text: message.message.slice(0, 2000),
+				text: text.slice(0, 2000),
 				labels,
-				instructions: CLASSIFY_INSTRUCTIONS,
+				instructions: source.instructions,
 				signal: AbortSignal.timeout(CLASSIFY_TIMEOUT_MS)
 			});
 		} catch (error) {
 			pause(error, Date.now());
-			console.error('Chat message intent check failed', error);
-			showAiErrorToast(app, app.i18n.translate('Chat message intent paused'), error);
-			return;
+			console.error(`Intent check (${sourceKey}) failed`, error);
+			showAiErrorToast(app, source.pausedTitle(), error);
+			return [];
 		} finally {
-			inFlight -= 1;
+			state.inFlight -= 1;
 		}
 
-		if (!result.label) {
-			return;
+		if (!result.label || !enabled) {
+			return [];
 		}
 
+		const fired: string[] = [];
 		const firedAt = Date.now();
 		for (const registration of eligible) {
 			const intent = readIntent(registration.trigger);
-			const key = labelByIntent.get(intent.toLowerCase().replace(/\s+/g, ' '));
 			if (
-				key !== result.label ||
+				labelByIntent.get(normalizeIntent(intent)) !== result.label ||
 				result.confidence < readMinConfidence(registration.trigger) ||
 				registrations.get(registration.trigger) !== registration ||
-				isCoolingDown(registration, message.userId, firedAt)
+				isCoolingDown(registration, item.actorId, firedAt)
 			) {
 				continue;
 			}
 
 			registration.lastFired = firedAt;
-			registration.userLastFired.set(message.userId, firedAt);
+			if (item.actorId !== undefined) {
+				registration.actorLastFired.set(item.actorId, firedAt);
+			}
 			registration.action.fire(registration.trigger, {
-				...message,
+				...item.data,
 				intent,
 				confidence: result.confidence
 			});
+			fired.push(registration.action.name);
 		}
+		return fired;
 	}
 
 	return {
-		register(action: Action, trigger: ActionTrigger): void {
-			registrations.set(trigger, { action, trigger, lastFired: 0, userLastFired: new Map() });
-			bind();
+		registerSource(source) {
+			sources.get(source.key)?.unsubscribe?.();
+			const state: SourceState = {
+				source,
+				unsubscribe: null,
+				recentChecks: [],
+				inFlight: 0,
+				warnedTooManyIntents: false
+			};
+			sources.set(source.key, state);
+			syncSubscription(source.key);
+
+			return () => {
+				if (sources.get(source.key) === state) {
+					state.unsubscribe?.();
+					sources.delete(source.key);
+				}
+			};
 		},
-		unregister(trigger: ActionTrigger): void {
+		register(sourceKey, action, trigger) {
+			registrations.set(trigger, {
+				sourceKey,
+				action,
+				trigger,
+				lastFired: 0,
+				actorLastFired: new Map()
+			});
+			syncSubscription(sourceKey);
+		},
+		unregister(trigger) {
+			const registration = registrations.get(trigger);
 			registrations.delete(trigger);
-			if (registrations.size === 0) {
-				unbind();
+			if (registration) {
+				syncSubscription(registration.sourceKey);
+			}
+		},
+		submit: check,
+		/** Stops all checks while the AI plugin is disabled; registrations are kept. */
+		suspend(): void {
+			enabled = false;
+			for (const key of sources.keys()) {
+				syncSubscription(key);
+			}
+		},
+		resume(): void {
+			enabled = true;
+			for (const key of sources.keys()) {
+				syncSubscription(key);
 			}
 		}
-	};
+	} satisfies IntentHubApi & { suspend(): void; resume(): void };
 }
 
 export type IntentHub = ReturnType<typeof createIntentHub>;

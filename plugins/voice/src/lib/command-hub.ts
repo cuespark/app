@@ -4,7 +4,6 @@ import type { PhraseMatchMode } from './commands/match';
 import type { VoiceEngine } from './engine';
 import type { Action, ActionTrigger, PluginAppApi, SpeechTranscript } from '@cuespark/plugin';
 
-import { aiErrorCode, showAiErrorToast } from './ai-error-toast';
 import { matchPhrase, splitPhrases } from './commands/match';
 import { stripWakeWord } from './commands/wake-word';
 import { findConditionValue } from './conditions';
@@ -16,13 +15,11 @@ const WAKE_FOLLOW_UP_MS = 6_000;
  * with low word confidence (~0.55, real speech > 0.85). Below this, a command is ignored.
  */
 const MIN_COMMAND_CONFIDENCE = 0.65;
-const MAX_INTENTS = 20;
-const CLASSIFY_TIMEOUT_MS = 15_000;
-const BUSY_PAUSE_MS = 30_000;
-const CLASSIFY_INSTRUCTIONS =
-	'A spoken voice command from a live streamer to their streaming software. Each label describes what the streamer might want to happen.';
 
-type Kind = 'command' | 'intent' | 'recognized';
+type Kind = 'command' | 'recognized';
+
+/** Checks a command against the Voice intent triggers; resolves with the actions that fired. */
+export type IntentChecker = (command: Omit<VoiceCommandContext, 'phrase'>) => Promise<string[]>;
 
 /** What happened with one spoken command, for the Voice settings page. */
 export type CommandOutcome = {
@@ -64,13 +61,9 @@ export class CommandHub {
 	#outcomeListeners = new Set<(outcome: CommandOutcome) => void>();
 	#onPhrasesChange: (() => void) | null = null;
 	#unsubscribe: (() => void) | null = null;
-	#unsubscribeAuth: (() => void) | null = null;
+	#checkIntents: IntentChecker | null = null;
 	#wakeUntil = 0;
 	#captionIds = new Set<string>();
-	#recentChecks: number[] = [];
-	#checking = false;
-	#pausedUntil = 0;
-	#pausedForAuth = false;
 
 	constructor(app: PluginAppApi, engine: VoiceEngine, captions: Captions) {
 		this.#app = app;
@@ -82,16 +75,16 @@ export class CommandHub {
 		this.#unsubscribe ??= this.#app.speech.onTranscript((transcript) =>
 			this.#onTranscript(transcript)
 		);
-		this.#unsubscribeAuth ??= this.#app.auth.onChange(() => {
-			this.#pausedForAuth = false;
-		});
 	}
 
 	dispose(): void {
 		this.#unsubscribe?.();
 		this.#unsubscribe = null;
-		this.#unsubscribeAuth?.();
-		this.#unsubscribeAuth = null;
+	}
+
+	/** Where commands go when no phrase matched (the AI plugin's intent checks). */
+	setIntentChecker(checker: IntentChecker | null): void {
+		this.#checkIntents = checker;
 	}
 
 	/** Called after every command with the actions it started. Returns an unsubscribe function. */
@@ -275,111 +268,10 @@ export class CommandHub {
 			fired.push(registration.action.name);
 		}
 
-		if (fired.length === 0) {
-			fired.push(...(await this.#checkIntents(base, source)));
+		if (fired.length === 0 && this.#checkIntents) {
+			fired.push(...(await this.#checkIntents(base)));
 		}
 
 		this.#emit({ utteranceId: transcript.id, text, source, actions: fired, uncertain: false });
-	}
-
-	async #checkIntents(
-		base: Omit<VoiceCommandContext, 'phrase'>,
-		source: VoiceCommandContext['source']
-	): Promise<string[]> {
-		const now = Date.now();
-		if (this.#checking || this.#pausedForAuth || now < this.#pausedUntil) {
-			return [];
-		}
-		const eligible = this.#eligible('intent', source, now).filter(
-			(registration) => conditionText(registration.trigger, 'intent') !== ''
-		);
-		if (eligible.length === 0) {
-			return [];
-		}
-
-		this.#recentChecks = this.#recentChecks.filter((time) => now - time < 60_000);
-		if (this.#recentChecks.length >= currentSettings(this.#app).maxIntentChecksPerMinute) {
-			return [];
-		}
-
-		const keyByIntent = new Map<string, string>();
-		const labels: { key: string; description: string }[] = [];
-		for (const registration of eligible) {
-			const intent = conditionText(registration.trigger, 'intent').slice(0, 300);
-			const normalized = intent.toLowerCase().replace(/\s+/g, ' ');
-			if (keyByIntent.has(normalized) || labels.length >= MAX_INTENTS) continue;
-			const key = `i${labels.length + 1}`;
-			keyByIntent.set(normalized, key);
-			labels.push({ key, description: intent });
-		}
-
-		this.#checking = true;
-		this.#recentChecks.push(now);
-		let result: { label: string | null; confidence: number };
-		try {
-			result = await this.#app.ai.classify({
-				text: base.text.slice(0, 2000),
-				labels,
-				instructions: CLASSIFY_INSTRUCTIONS,
-				signal: AbortSignal.timeout(CLASSIFY_TIMEOUT_MS)
-			});
-		} catch (error) {
-			this.#pause(error);
-			console.error('Voice intent check failed', error);
-			showAiErrorToast(this.#app, this.#app.i18n.translate('Voice intents paused'), error);
-			return [];
-		} finally {
-			this.#checking = false;
-		}
-
-		if (!result.label) {
-			return [];
-		}
-
-		const fired: string[] = [];
-		const firedAt = Date.now();
-		for (const registration of eligible) {
-			const intent = conditionText(registration.trigger, 'intent').slice(0, 300);
-			const minimum =
-				Number(
-					findConditionValue(registration.trigger.conditions, 'min-confidence') ?? 70
-				) / 100;
-			if (
-				keyByIntent.get(intent.toLowerCase().replace(/\s+/g, ' ')) !== result.label ||
-				result.confidence < minimum ||
-				this.#registrations.get(registration.trigger) !== registration
-			) {
-				continue;
-			}
-			registration.lastFired = firedAt;
-			registration.action.fire(registration.trigger, {
-				...base,
-				intent,
-				confidence: result.confidence
-			});
-			fired.push(registration.action.name);
-		}
-		return fired;
-	}
-
-	#pause(error: unknown): void {
-		const now = Date.now();
-		switch (aiErrorCode(error)) {
-			case 'quota-exceeded': {
-				const resetsAt = Date.parse(this.#app.ai.usage?.resetsAt ?? '');
-				this.#pausedUntil = Number.isFinite(resetsAt) ? resetsAt : now + 10 * 60_000;
-				break;
-			}
-			case 'unauthenticated':
-			case 'subscription-required':
-			case 'unavailable':
-			case 'not-allowed':
-				this.#pausedForAuth = true;
-				break;
-			case 'busy':
-			case 'rate-limited':
-				this.#pausedUntil = now + BUSY_PAUSE_MS;
-				break;
-		}
 	}
 }

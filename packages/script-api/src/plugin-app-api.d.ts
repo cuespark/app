@@ -72,6 +72,10 @@ type MenuItemLink = { kind?: 'item'; path: string; title?: TranslationKey | stri
 type Modal = { id: string; title: string; size: "sm" | "md" | "lg" | "full"; description?: string; content: unknown; props: Record<string, unknown>; contentHost: "app" | "plugin"; onClose?: () => void; isOpen: boolean; open(): void; close(): void };
 type ModalProps = { id: string; title: string; description?: string; size?: "sm" | "md" | "lg" | "full"; content: unknown; props?: Record<string, unknown>; contentHost?: "app" | "plugin"; onClose?: () => void };
 type OAuthStartOptions = { ports?: number[]; response?: unknown };
+type ActionEditorRecord = Omit<NewActionRecord, 'id'> & { id?: number };
+type ActionEditorChanges = Pick<NewActionRecord, 'name' | 'group' | 'triggers' | 'handlers'>;
+type ActionEditorContext = { getRecord(): ActionEditorRecord; apply(changes: ActionEditorChanges): void; close(): void };
+type ActionEditorActionDefinition = { id: string; label: string; icon?: string; isAvailable?: (record: ActionEditorRecord) => boolean; run: (context: ActionEditorContext) => void | Promise<void> };
 type ToastVariant = 'default' | 'success' | 'error' | 'warning';
 type ToastCreateProps = { id?: string; title: string; description?: string; variant?: ToastVariant; duration?: number; content?: unknown; props?: Record<string, unknown> };
 type ToastItem = { id: string; title: string; description?: string; variant: ToastVariant; duration?: number };
@@ -109,6 +113,9 @@ type AiGenerateTextResult = { text: string; usage: AiUsage };
 type AiClassifyLabel = { key: string; description?: string };
 type AiClassifyOptions = { text: string; labels: AiClassifyLabel[]; instructions?: string; signal?: AbortSignal };
 type AiClassifyResult = { label: string | null; confidence: number; usage: AiUsage };
+type AiExtractField = { key: string; description?: string; type?: 'string' | 'number' | 'boolean' };
+type AiExtractOptions = { text: string; fields: AiExtractField[]; instructions?: string; signal?: AbortSignal };
+type AiExtractResult = { values: Record<string, string | number | boolean | null>; usage: AiUsage };
 type AiTranslateOptions = { text: string; targetLanguage: string; sourceLanguage?: string; signal?: AbortSignal };
 type AiTranslateResult = { text: string; usage: AiUsage };
 type ToolbarMetaItem = { icon?: string; label: string };
@@ -263,8 +270,10 @@ interface PluginAppPluginsApi {
 	 * await twitch.sendChatMessageAsBot(broadcasterId, 'Hello chat!');
 	 * ```
 	 */
+	get(key: 'ai-actions'): AiActionsPluginApi;
 	get(key: 'core'): CorePluginApi;
 	get(key: 'discord'): DiscordPluginApi;
+	get(key: 'github'): GitHubPluginApi;
 	get(key: 'obs'): ObsPluginApi;
 	get(key: 'quotes'): QuotesPluginApi;
 	get(key: 'rankings'): RankingsPluginApi;
@@ -283,8 +292,10 @@ interface PluginAppPluginsApi {
 	 * if (obs) await obs.connect();
 	 * ```
 	 */
+	tryGet(key: 'ai-actions'): AiActionsPluginApi | undefined;
 	tryGet(key: 'core'): CorePluginApi | undefined;
 	tryGet(key: 'discord'): DiscordPluginApi | undefined;
+	tryGet(key: 'github'): GitHubPluginApi | undefined;
 	tryGet(key: 'obs'): ObsPluginApi | undefined;
 	tryGet(key: 'quotes'): QuotesPluginApi | undefined;
 	tryGet(key: 'rankings'): RankingsPluginApi | undefined;
@@ -634,8 +645,8 @@ interface PluginAppHttpApi {
 
 /**
  * AI tasks on the Cuespark cloud. Every call spends the signed-in user's daily AI credits
- * (classify 1, generate text 2, translate ≈1 per 1000 characters), so only call it in response
- * to something the user set up.
+ * (classify 1, extract 1, generate text 2, translate ≈1 per 1000 characters), so only call it in
+ * response to something the user set up.
  * Methods reject with an `Error` whose `code` says why, for example `'quota-exceeded'`.
  */
 interface PluginAppAiApi {
@@ -674,6 +685,24 @@ interface PluginAppAiApi {
 	 * ```
 	 */
 	classify(options: AiClassifyOptions): Promise<AiClassifyResult>;
+
+	/**
+	 * Pull named values out of a text, for example a song title and artist from a request.
+	 * Every requested key is in `values`; it is `null` when the text doesn't say. The text is
+	 * treated as data, so it can't steer the result.
+	 *
+	 * @example
+	 * ```ts
+	 * const { values } = await app.ai.extract({
+	 *   text: message,
+	 *   fields: [
+	 *     { key: 'title', description: 'Song title' },
+	 *     { key: 'artist', description: 'Artist or band' }
+	 *   ]
+	 * });
+	 * ```
+	 */
+	extract(options: AiExtractOptions): Promise<AiExtractResult>;
 
 	/**
 	 * Translate short text such as a caption line. Charged by characters, about one credit per
@@ -1030,6 +1059,31 @@ interface PluginAppActionsApi {
 		input: Omit<NewActionRecord, 'id'>,
 		options?: { onSaved?: (record: ActionRecord) => void }
 	): void;
+
+	/**
+	 * Add a button to the action editor header. `run` gets the editor's current form state
+	 * and can replace it; the user still saves. Removed when the plugin is disabled, so call
+	 * it from `onReady`. Returns a function that removes the button.
+	 *
+	 * @example
+	 * ```ts
+	 * app.actions.registerEditorAction({
+	 *   id: 'my-plugin:sort-handlers',
+	 *   label: 'Sort handlers',
+	 *   run: (editor) => {
+	 *     const record = editor.getRecord();
+	 *     editor.apply({ ...record, handlers: sortHandlers(record.handlers) });
+	 *   }
+	 * });
+	 * ```
+	 */
+	registerEditorAction(definition: ActionEditorActionDefinition): () => void;
+
+	/**
+	 * Open the editor for a stored action, optionally with replaced, unsaved content
+	 * (Cancel restores the stored action). Returns `false` when no action has this id.
+	 */
+	openEditor(id: number, options?: { changes?: ActionEditorChanges }): boolean;
 
 	/**
 	 * Create a user-configured action record.

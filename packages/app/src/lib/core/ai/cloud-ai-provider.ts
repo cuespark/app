@@ -3,6 +3,10 @@ import type {
 	AiClassifyOptions,
 	AiClassifyResult,
 	AiErrorCode,
+	AiExtractOptions,
+	AiExtractResult,
+	AiGenerateScriptOptions,
+	AiGenerateScriptResult,
 	AiGenerateTextOptions,
 	AiGenerateTextResult,
 	AiProvider,
@@ -62,11 +66,22 @@ export class CloudAiProvider implements AiProvider {
 		return this.#send('/api/ai/classify', 'POST', body, signal);
 	}
 
+	extract({ signal, ...body }: AiExtractOptions & { origin: string }): Promise<AiExtractResult> {
+		return this.#send('/api/ai/extract', 'POST', body, signal);
+	}
+
 	translate({
 		signal,
 		...body
 	}: AiTranslateOptions & { origin: string }): Promise<AiTranslateResult> {
 		return this.#send('/api/ai/translate', 'POST', body, signal);
+	}
+
+	generateScript({
+		signal,
+		...body
+	}: AiGenerateScriptOptions & { origin: string }): Promise<AiGenerateScriptResult> {
+		return this.#send('/api/ai/generate-script', 'POST', body, signal);
 	}
 
 	getUsage(signal?: AbortSignal): Promise<AiUsage> {

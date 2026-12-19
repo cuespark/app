@@ -1,4 +1,6 @@
 export { configureMonacoTypescript } from './configure-types';
+export { getTypescriptDiagnostics } from './diagnostics';
+export type { GetTypescriptDiagnosticsOptions, TypescriptDiagnostic } from './diagnostics';
 export type { ConfigureMonacoTypescriptOptions } from './configure-types';
 export {
 	defineCuesparkMonacoThemes,

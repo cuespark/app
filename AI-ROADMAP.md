@@ -39,6 +39,7 @@ Volgorde van waarde:
     - [x] Create action with AI (bestond al), nu op gedeelde credits
     - [x] Handler **Generate text** (`{aiText}` of eigen variabelenaam)
     - [x] Handler **Classify** (`{aiLabel}`, `{aiConfidence}`, + If)
+    - [~] Handler **Extract** + `app.ai.extract` + `POST /api/ai/extract` (één variabele per veld + `{aiExtracted}`). Gebouwd en getypecheckt, nog niet tegen de echte API getest
     - [x] Trigger **Chat message intent** (Twitch + YouTube via Bot, één check per chatbericht voor alle intents, cooldowns, filters, cap per minuut)
     - [x] Widget **AI credits** op het dashboard
 - [x] **Bot-API** `subscribeChatMessages(filter, handler)` voor gedeelde Twitch + YouTube chat
@@ -48,12 +49,12 @@ Volgorde van waarde:
 ### Open punten van het fundament
 
 - [ ] **Kosten-proportionaliteit**: credits (1/2/10) staan los van echte kosten (Haiku classify ≪ Opus action-gen). Bijsturen op basis van `byFeature`- en `byOrigin`-data na een paar weken gebruik.
-- [ ] **Eigen bot-berichten filteren**: de intent-trigger herkent berichten van het eigen bot-account niet. Risico op een lus als een actie in chat antwoordt. Vraagt de bot-account-id van Twitch/YouTube in `BotChatMessage`.
+- [~] **Eigen bot-berichten filteren** (Twitch via `fromBot`, YouTube heeft geen bot-account; nog niet live getest): de intent-trigger herkent berichten van het eigen bot-account niet. Risico op een lus als een actie in chat antwoordt. Vraagt de bot-account-id van Twitch/YouTube in `BotChatMessage`.
 - [ ] **Toestemmingsdialoog vs. andere dialogen**: een andere `app.confirm` die tegelijk opent sluit de AI-vraag, wat als "niet toestaan" wordt opgeslagen. Eigen modal of "opnieuw vragen" bij wegklikken.
 - [ ] **Instellingen als conditions**: Intent / Minimum confidence / cooldowns zijn conditions die je kunt negeren of OR'en zonder effect (gedocumenteerd). Beter: echte trigger-velden, vraagt een app-uitbreiding van `TriggerDefinitionProps`.
 - [ ] **Deploy-default `AI_MODEL`**: code zegt Opus, `docker-compose.yml` en lokale `.env` zeggen Sonnet. Eén keuze maken; `AI_ACTION_MODEL` is de nieuwe naam.
 - [ ] **BYOK** (eigen Anthropic-key) als tweede `AiProvider`, voor power users zonder of naast abonnement.
-- [ ] **Bot-plugin later uitgeschakeld**: de intent-hub houdt een subscription via de bot-hub vast als de Bot-plugin tijdens gebruik wordt uitgezet.
+- [~] **Bot-plugin later uitgeschakeld** (opgelost met suspend/resume van de bot-hub; nog niet live getest): de intent-hub houdt een subscription via de bot-hub vast als de Bot-plugin tijdens gebruik wordt uitgezet.
 
 ---
 
@@ -127,7 +128,9 @@ Bouwt op: `classify`, Bot-chat-API, dashboard-widgets. Let op creditverbruik bij
 
 Van eenmalige draft naar een assistent in de action-editor.
 
-- [ ] Bestaande acties aanpassen ("doe dit ook voor YouTube")
+- [~] Bestaande acties aanpassen: **Edit with AI** in de editor-header (`registerEditorAction` + `generate-action` met `currentAction`). Gebouwd en getypecheckt, nog niet tegen de echte API getest
+- [~] **Generieke intent-hub**: chat en Voice delen één hub in de AI-plugin (`api.intents`); Voice heeft geen eigen classify-kopie meer. Nog niet live getest
+- [~] **Run script genereren** met AI (`/api/ai/generate-script`, type-check + één reparatieronde). Gebouwd en getypecheckt, nog niet tegen de echte API getest
 - [ ] Debuggen: "waarom vuurde mijn actie niet?" met logs als context
 - [ ] Proactief voorstellen: "je hebt geen raid-actie, wil je er een?"
 - [ ] Gesprek in plaats van één prompt (meerdere rondes, zelfde draft)
@@ -148,8 +151,11 @@ Bouwt op: bestaande `generate-action`-route en catalogus, logs, action-editor.
 | Taak                               | Credits | Model (env)                                        |
 | ---------------------------------- | ------- | -------------------------------------------------- |
 | Classify, chat-intent-check        | 1       | `AI_FAST_MODEL` (standaard `claude-haiku-5-5`)     |
+| Extract                            | 1       | `AI_FAST_MODEL`                                    |
 | Generate text                      | 2       | `AI_FAST_MODEL`                                    |
 | Create action with AI (per poging) | 10      | `AI_ACTION_MODEL` → `AI_MODEL` → `claude-opus-5-5` |
+| Edit with AI (per poging)          | 10      | `AI_ACTION_MODEL`                                  |
+| Run script genereren (per poging)  | 10      | `AI_ACTION_MODEL`                                  |
 
 ### Statuscodes van alle AI-routes
 

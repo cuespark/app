@@ -1,0 +1,43 @@
+---
+title: "Issue Closed"
+description: "GitHub trigger: github:github:issues:issue-closed"
+---
+
+# Issue Closed
+
+| | |
+| --- | --- |
+| **Trigger ID** | `github:github:issues:issue-closed` |
+| **Plugin** | GitHub |
+| **Category** | Issues |
+
+## Variables
+
+Copy variables into handler fields using `{variableName}` syntax.
+
+<VariablesTable variables={[
+  { name: "repository", type: "string", description: "Repository as `owner/name`.", example: "octocat/hello-world" },
+  { name: "repositoryUrl", type: "string", description: "Link to the repository on GitHub.", example: "https://github.com/octocat/hello-world" },
+  { name: "user", type: "string", description: "GitHub username behind the event (author, stargazer, or fork owner).", example: "octocat" },
+  { name: "userAvatarUrl", type: "string", description: "Avatar image URL of the GitHub user.", example: "https://avatars.githubusercontent.com/u/583231" },
+  { name: "number", type: "number", description: "Issue or pull request number.", example: "7" },
+  { name: "title", type: "string", description: "Issue or pull request title.", example: "Timer does not reset" },
+  { name: "body", type: "string", description: "Text of the issue, pull request, comment, or release notes.", example: "The timer keeps running after the stream ends." },
+  { name: "url", type: "string", description: "Link to the commit, pull request, issue, comment, release, or run on GitHub.", example: "https://github.com/octocat/hello-world/issues/7" },
+  { name: "state", type: "string", description: "State on GitHub (`open` or `closed`).", example: "open" },
+  { name: "labels", type: "string", description: "Comma-separated label names.", example: "bug" }
+]} />
+
+## Conditions
+
+| Condition | Description |
+| --- | --- |
+| repository | Filter on **repository**. Configure in the trigger condition editor. |
+| user | Filter on **user**. Configure in the trigger condition editor. |
+| Title | Filter on **Title**. Configure in the trigger condition editor. |
+| label | Filter on **label**. Configure in the trigger condition editor. |
+
+## Related
+
+- [GitHub plugin](/docs/plugins/github)
+- [Triggers guide](/docs/guide/triggers)

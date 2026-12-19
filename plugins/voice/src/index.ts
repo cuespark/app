@@ -25,7 +25,7 @@ const settingsPage = {
 } as unknown as PluginPageDefinition;
 
 const plugin: Plugin = (app) => {
-	const { engine, captions, hub } = createVoiceRuntime(app);
+	const { engine, captions, hub, intents } = createVoiceRuntime(app);
 
 	const sync = async (getValue: Parameters<typeof readSettings>[0]) => {
 		hub.start();
@@ -63,7 +63,7 @@ const plugin: Plugin = (app) => {
 				name: 'Voice',
 				children: [
 					createVoiceCommandTrigger(hub),
-					createVoiceIntentTrigger(hub),
+					createVoiceIntentTrigger(intents),
 					createSpeechRecognizedTrigger(hub)
 				]
 			}
@@ -89,6 +89,7 @@ const plugin: Plugin = (app) => {
 		onSave: ({ getValue }) => sync(getValue),
 		onDisable: async () => {
 			hub.dispose();
+			intents.dispose();
 			captions.dispose();
 			await engine.dispose();
 		}

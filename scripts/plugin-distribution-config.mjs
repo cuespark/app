@@ -11,7 +11,8 @@ export const PLUGIN_KEYS = [
 	'websocket',
 	'youtube',
 	'ai-actions',
-	'voice'
+	'voice',
+	'github'
 ];
 
 export const PLUGIN_DESCRIPTIONS = {
@@ -25,7 +26,8 @@ export const PLUGIN_DESCRIPTIONS = {
 	websocket: 'Cuespark WebSocket plugin distribution',
 	youtube: 'Cuespark YouTube plugin distribution',
 	'ai-actions': 'Cuespark AI Actions plugin distribution',
-	voice: 'Cuespark Voice plugin distribution'
+	voice: 'Cuespark Voice plugin distribution',
+	github: 'Cuespark GitHub plugin distribution'
 };
 
 export function getRepoName(key) {

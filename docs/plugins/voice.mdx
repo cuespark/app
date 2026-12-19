@@ -18,6 +18,7 @@ Speech is recognized **on your PC** with Whisper (whisper.cpp). Audio never leav
 - Windows x64 with a microphone
 - The [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe); most PCs already have it, and Voice → Settings tells you when it's missing
 - For voice intents and translation: a Cuespark account on a plan that includes AI ([AI credits](/docs/plugins/ai-actions#ai-credits))
+- For voice intents: the [AI plugin](/docs/plugins/ai-actions), enabled. It runs the intent checks for Voice, chat and other sources together
 
 ## Setup
 
@@ -79,7 +80,7 @@ The wake word needs continuous listening, which uses CPU all the time.
 
 Voice tells Whisper which phrases to expect, so short commands are recognized much more reliably than free speech. If recognition isn't sure (for example when you press push-to-talk and only the keyboard is heard), the command is ignored. **Recognized** on Voice → Settings shows for every command which action it started, or why it didn't.
 
-**Voice intent** uses **Intent** (for example "The streamer takes a short break"), **Minimum confidence**, **Given with** and **Cooldown**. AI only checks a command when no **Voice command** phrase matched it, with at most **Max AI intent checks per minute** (default 10). Variables: `{text}`, `{transcript}`, `{source}`, `{language}`, `{intent}`, `{confidence}`, and for Voice command `{phrase}`.
+**Voice intent** uses **Intent** (for example "The streamer takes a short break"), **Minimum confidence**, **Given with** and **Cooldown**. AI only checks a command when no **Voice command** phrase matched it, one at a time and at most **Max AI intent checks per minute** (default 10). The check runs in the AI plugin; while it's disabled, Voice intents don't fire. Variables: `{text}`, `{transcript}`, `{source}`, `{language}`, `{intent}`, `{confidence}`, and for Voice command `{phrase}`.
 
 Phrases, intents and cooldowns are settings of the trigger: negating them or combining them with **or** has no effect.
 

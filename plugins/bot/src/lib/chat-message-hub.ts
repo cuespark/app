@@ -8,9 +8,10 @@ type ChatHandler = (context: ChatModerationContext) => void;
 const handlers = new Set<ChatHandler>();
 let hubCleanup: (() => void) | undefined;
 let hubApp: PluginAppApi | undefined;
+let suspended = false;
 
 function ensureHub(app: PluginAppApi): void {
-	if (hubCleanup && hubApp === app) {
+	if (suspended || (hubCleanup && hubApp === app)) {
 		return;
 	}
 
@@ -21,6 +22,24 @@ function ensureHub(app: PluginAppApi): void {
 			handler(context);
 		}
 	});
+}
+
+/**
+ * Drops the Twitch/YouTube subscription while the Bot plugin is disabled. Other plugins keep
+ * their handlers (the Bot API stays reachable), so `resumeChatMessageHub` resubscribes them.
+ */
+export function suspendChatMessageHub(): void {
+	suspended = true;
+	hubCleanup?.();
+	hubCleanup = undefined;
+	hubApp = undefined;
+}
+
+export function resumeChatMessageHub(app: PluginAppApi): void {
+	suspended = false;
+	if (handlers.size > 0) {
+		ensureHub(app);
+	}
 }
 
 export function subscribeBotChatMessages(app: PluginAppApi, handler: ChatHandler): () => void {

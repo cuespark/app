@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "classify",
+    "extract",
     "generate-text"
   ]
 }

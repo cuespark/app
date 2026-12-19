@@ -63,9 +63,11 @@ All AI routes require auth and an entitled membership, and spend **daily AI cred
 
 | Route | Hook | Credits | Notes |
 | --- | --- | --- | --- |
-| `POST /api/ai/generate-action` | `ai_actions.pb.js` (prompt and schema in `shared/ai-actions.js`) | 10 | Description → draft action. The client sends `prompt`, `catalog` and on a repair round `previousAttempt` + `errors`. Returns `{ action, raw, remaining, usage }`; `remaining` counts generations left |
+| `POST /api/ai/generate-action` | `ai_actions.pb.js` (prompt and schema in `shared/ai-actions.js`) | 10 | Description → draft action. The client sends `prompt`, `catalog` and on a repair round `previousAttempt` + `errors`. With `currentAction` (JSON string in the output shape, ≤60000 characters) it changes that action instead, keeping the ids of untouched triggers and handlers; billed as `edit-action` (10). Returns `{ action, raw, remaining, usage }`; `remaining` counts generations left |
+| `POST /api/ai/generate-script` | `ai_scripts.pb.js` (prompt and schema in `shared/ai-scripts.js`) | 10 | Run script TypeScript from a description. `{ prompt, typings, handlerContext?, triggerIds?, variables?, currentScript?, previousAttempt?, errors?, origin? }` → `{ script, notes, usage }`. `typings` (≤300000 characters) is the script API `.d.ts`, sent as a cached prompt block; `currentScript` switches to editing; `previousAttempt` + `errors` is the repair round after a failed type check |
 | `POST /api/ai/generate-text` | `ai_tasks.pb.js` (prompts in `shared/ai-tasks.js`) | 2 | `{ prompt, instructions?, length?: 'short' \| 'medium', origin? }` → `{ text, usage }`. Stream-safe system prompt, output capped at 300/1200 characters |
 | `POST /api/ai/classify` | `ai_tasks.pb.js` | 1 | `{ text, labels: [{ key, description? }] (1–20), instructions?, origin? }` → `{ label \| null, confidence, usage }` |
+| `POST /api/ai/extract` | `ai_tasks.pb.js` | 1 | `{ text, fields: [{ key, description?, type?: 'string' \| 'number' \| 'boolean' }] (1–20), instructions?, origin? }` → `{ values, usage }`. Keys are variable names (`[a-zA-Z_][a-zA-Z0-9_]{0,49}`); every requested key is in `values`, `null` when the text doesn't say |
 | `POST /api/ai/translate` | `ai_tasks.pb.js` | ≈1 per 1000 characters | `{ text (≤500), targetLanguage, sourceLanguage?, origin? }` → `{ text, usage }`. Unit-priced: `byFeature.translate.units` counts characters per day and a credit is charged each time it crosses a multiple of 1000; blocked once the budget is used up |
 | `GET /api/ai/usage` | `ai_tasks.pb.js` | 0 | `{ used, limit, remaining, resetsAt, costs, unitCosts }` |
 
@@ -76,8 +78,8 @@ Status codes: 401 signed out, 403 no subscription or a plan with `aiDisabled`, 4
 | Env var | Notes |
 | --- | --- |
 | `ANTHROPIC_API_KEY` | Required; without it the AI routes return 500 |
-| `AI_ACTION_MODEL` | Optional model for action generation; falls back to `AI_MODEL`, then `claude-opus-5-5` |
-| `AI_FAST_MODEL` | Optional model for generate text and classify, defaults to `claude-haiku-5-5` |
+| `AI_ACTION_MODEL` | Optional model for action and script generation; falls back to `AI_MODEL`, then `claude-opus-5-5` |
+| `AI_FAST_MODEL` | Optional model for generate text, classify and extract, defaults to `claude-haiku-5-5` |
 | `AI_DAILY_CREDITS` | Optional daily credits for plans without `aiDailyCredits`, defaults to 500 |
 | `ANTHROPIC_WORKSPACE_ID` | Only for API keys that are not scoped to a workspace; sent as `anthropic-workspace-id` |
 

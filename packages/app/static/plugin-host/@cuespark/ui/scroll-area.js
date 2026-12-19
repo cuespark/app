@@ -1,2 +1,2 @@
-import { t as e } from "../../chunks/scroll-area-an0D3CnW.js";
+import { t as e } from "../../chunks/scroll-area-DXaKUX2U.js";
 export { e as ScrollArea };

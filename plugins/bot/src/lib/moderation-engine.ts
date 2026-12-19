@@ -38,6 +38,8 @@ export type ChatModerationContext = {
 	messageId?: string;
 	liveChatId?: string;
 	channelId?: string;
+	/** Sent by the connected Twitch bot account (the bot's own replies). */
+	fromBot?: boolean;
 };
 
 function isExempt(role: string, exemptRoles: string[]): boolean {

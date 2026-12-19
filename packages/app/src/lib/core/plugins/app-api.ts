@@ -1,7 +1,16 @@
+import type {
+	ActionEditorActionDefinition,
+	ActionEditorChanges
+} from '../action/action-editor-actions.svelte';
 import type { HandlerDefinitionProps } from '../action/handler';
 import type { HandlerTriggerContext } from '../action/handler-context';
 import type { ActionRecord, NewActionRecord } from '../action/stored-action';
-import type { AiClassifyOptions, AiGenerateTextOptions, AiTranslateOptions } from '../ai/types';
+import type {
+	AiClassifyOptions,
+	AiExtractOptions,
+	AiGenerateTextOptions,
+	AiTranslateOptions
+} from '../ai/types';
 import type { TriggerDefinitionProps } from '../action/trigger';
 import type { WebhookListener, WebhookRegisterOptions } from '../api-server/types';
 import type { App } from '../app.svelte';
@@ -401,6 +410,10 @@ export function createPluginAppApi(app: App, scope?: PluginAppScope): PluginAppA
 				input: Omit<NewActionRecord, 'id'>,
 				options?: { onSaved?: (record: ActionRecord) => void }
 			) => app.actions.openDraft(input, options),
+			registerEditorAction: (definition: ActionEditorActionDefinition) =>
+				app.actions.editorActions.register(definition, scope?.pluginKey),
+			openEditor: (id: number, options?: { changes?: ActionEditorChanges }) =>
+				app.actions.openEditor(id, options),
 			create: (input: NewActionRecord, options?: { ownerPluginKey?: string }) =>
 				app.actions.createFromRecord(input, {
 					ownerPluginKey: resolveOwnerPluginKey(scope, options)
@@ -475,6 +488,7 @@ function createAiApi(app: App, scope?: PluginAppScope) {
 		},
 		generateText: (options: AiGenerateTextOptions) => app.ai.generateText(options, origin),
 		classify: (options: AiClassifyOptions) => app.ai.classify(options, origin),
+		extract: (options: AiExtractOptions) => app.ai.extract(options, origin),
 		translate: (options: AiTranslateOptions) => app.ai.translate(options, origin),
 		getUsage: () => app.ai.getUsage(),
 		onUsageChange: app.ai.onUsageChange.bind(app.ai)

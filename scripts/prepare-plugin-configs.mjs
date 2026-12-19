@@ -7,7 +7,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const PLUGIN_CONFIG_PATHS = [
 	'plugins/twitch/src/config.ts',
 	'plugins/youtube/src/config.ts',
-	'plugins/discord/src/config.ts'
+	'plugins/discord/src/config.ts',
+	'plugins/github/src/config.ts'
 ];
 
 /**

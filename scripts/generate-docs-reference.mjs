@@ -44,6 +44,7 @@ const PLUGIN_ORDER = [
 	'twitch',
 	'youtube',
 	'discord',
+	'github',
 	'obs',
 	'tts',
 	'websocket',
@@ -62,6 +63,7 @@ const PLUGIN_DISPLAY_NAMES = {
 	twitch: 'Twitch',
 	youtube: 'YouTube',
 	discord: 'Discord',
+	github: 'GitHub',
 	obs: 'OBS',
 	tts: 'TTS',
 	websocket: 'WebSocket',
@@ -282,7 +284,7 @@ function collectPluginDefinitions(pluginDir, pluginKey, pluginName, kind) {
 			.map((name) => {
 				const type = contextFields.get(name);
 				const sample = sampleByName.get(name);
-				const meta = { label: variableLabels[name], type, sample };
+				const meta = { label: variableLabels[name], type, sample, plugin: pluginKey };
 				return {
 					name,
 					type: simplifyVariableType(type),

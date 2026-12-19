@@ -1,4 +1,10 @@
+import type { IntentHubApi } from './intent/types';
 import type { PluginAppApi } from '@cuespark/plugin';
+
+/** Public API of this plugin. Other plugins copy the parts they use into their own types. */
+export type AiActionsPluginApi = {
+	intents: IntentHubApi;
+};
 
 /** Chat message from the Bot plugin's shared Twitch + YouTube stream. */
 export type BotChatMessage = {
@@ -12,6 +18,8 @@ export type BotChatMessage = {
 	messageId?: string;
 	liveChatId?: string;
 	channelId?: string;
+	/** Sent by the connected bot account; set by Bot plugin versions that know it. */
+	fromBot?: boolean;
 };
 
 type BotChatApi = {

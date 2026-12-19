@@ -11,12 +11,17 @@
 	import { Button } from '@cuespark/ui/button';
 	import { InputCode } from '@cuespark/ui/input';
 
+	import { getApp } from '#lib/core/registry.js';
 	import { buildScriptExtraLibs, buildScriptHandlerUri } from '#lib/core/script/build-script-extra-libs.js';
 	import {
 		openScriptProjectInEditor,
 		syncScriptProjectToDisk,
 		watchScriptProject
 	} from '#lib/core/script/script-project-service.js';
+
+	import ScriptAiFormFooter from './script-ai-form-footer.svelte';
+	import ScriptAiForm from './script-ai-form.svelte';
+	import { ScriptAiModel } from './script-ai-model.svelte';
 
 	type Props = {
 		action?: Action;
@@ -61,6 +66,34 @@
 	const modelUri = $derived(buildScriptHandlerUri(handlerId));
 	const sourceValue = $derived(String(field.value ?? ''));
 	const debouncedSource = new Debounced(() => sourceValue, 400);
+	// Only in the action editor: the same field also renders in plugin views (e.g. Bot
+	// commands), which can't open app modals.
+	const canGenerateWithAi = $derived(action != null && getApp().ai.available);
+
+	function openGenerateWithAi(): void {
+		const modalId = `script-ai-${handlerId}`;
+		const model = new ScriptAiModel({
+			modalId,
+			field,
+			template: String(handler.getFieldDefinition(field.key)?.defaultValue ?? ''),
+			actionTriggers,
+			handlerId,
+			variables: contextVariables
+		});
+
+		getApp()
+			.createModal({
+				id: modalId,
+				title: t('Generate script with AI'),
+				description: t('Describe the script in your own words. AI writes the TypeScript.'),
+				content: ScriptAiForm,
+				footer: ScriptAiFormFooter,
+				props: { model },
+				size: 'md',
+				onClose: () => model.abort()
+			})
+			.open();
+	}
 
 	async function openInEditor(): Promise<void> {
 		openingEditor = true;
@@ -173,6 +206,17 @@
 	{error}
 >
 	{#snippet toolbar()}
+		{#if canGenerateWithAi}
+			<Button
+				type="button"
+				variant="outline"
+				size="sm"
+				onclick={openGenerateWithAi}
+				icon="ri:sparkling-2-line"
+			>
+				<span class="truncate">{t('Generate with AI')}</span>
+			</Button>
+		{/if}
 		<Button
 			type="button"
 			variant="outline"

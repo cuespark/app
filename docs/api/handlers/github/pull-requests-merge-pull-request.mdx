@@ -1,0 +1,26 @@
+---
+title: "Merge Pull Request"
+description: "GitHub handler: github:github:pull-requests:merge-pull-request"
+---
+
+# Merge Pull Request
+
+| | |
+| --- | --- |
+| **Handler ID** | `github:github:pull-requests:merge-pull-request` |
+| **Plugin** | GitHub |
+| **Category** | Pull Requests |
+
+## Configuration
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| Repository | combobox | Yes | owner/name |
+| Number | text | Yes | `{number}` |
+| Merge method | select | No | Choose one option from the list. |
+| Commit title | text | No | Uses the GitHub default when empty |
+
+## Related
+
+- [GitHub plugin](/docs/plugins/github)
+- [Actions guide](/docs/guide/actions)

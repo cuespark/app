@@ -29,6 +29,7 @@ const PLUGIN_MARKETPLACE_META = {
 	twitch: { category: 'platform', tags: ['twitch'] },
 	youtube: { category: 'platform', tags: ['youtube'] },
 	discord: { category: 'platform', tags: ['discord'] },
+	github: { category: 'utility', tags: ['automation'] },
 	obs: { category: 'streaming', tags: ['obs', 'overlay'] },
 	tts: { category: 'audio', tags: ['tts'] },
 	websocket: { category: 'utility', tags: ['automation'] },

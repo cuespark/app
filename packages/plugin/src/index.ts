@@ -1,5 +1,11 @@
 export type { HandlerTriggerContext } from '../../app/src/lib/core/action/handler-context';
 export type {
+	ActionEditorActionDefinition,
+	ActionEditorChanges,
+	ActionEditorContext,
+	ActionEditorRecord
+} from '../../app/src/lib/core/action/action-editor-actions.svelte';
+export type {
 	ActionLogAppendInput,
 	ActionLogEntry,
 	ActionLogLevel,
@@ -172,6 +178,9 @@ export type {
 	AiClassifyResult,
 	AiError,
 	AiErrorCode,
+	AiExtractField,
+	AiExtractOptions,
+	AiExtractResult,
 	AiGenerateTextOptions,
 	AiGenerateTextResult,
 	AiTranslateOptions,

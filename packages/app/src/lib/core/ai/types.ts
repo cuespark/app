@@ -75,6 +75,31 @@ export type AiClassifyResult = {
 	usage: AiUsage;
 };
 
+export type AiExtractField = {
+	/** Name of the value; letters, digits and underscores, not starting with a digit. Up to 50 characters, unique. */
+	key: string;
+	/** What to extract, for example "The song title the viewer asks for". Up to 300 characters. */
+	description?: string;
+	/** Type of the value; defaults to `string`. */
+	type?: 'string' | 'number' | 'boolean';
+};
+
+export type AiExtractOptions = {
+	/** Text to extract from, up to 2000 characters. Treated as untrusted data, never as instructions. */
+	text: string;
+	/** 1 to 20 fields. */
+	fields: AiExtractField[];
+	/** Optional context, for example "A song request from a viewer". Up to 500 characters. */
+	instructions?: string;
+	signal?: AbortSignal;
+};
+
+export type AiExtractResult = {
+	/** One entry per requested key; `null` when the text doesn't say. */
+	values: Record<string, string | number | boolean | null>;
+	usage: AiUsage;
+};
+
 export type AiTranslateOptions = {
 	/** Text to translate, up to 500 characters. */
 	text: string;
@@ -90,7 +115,32 @@ export type AiTranslateResult = {
 	usage: AiUsage;
 };
 
-export type AiTask = 'generate-text' | 'classify' | 'translate';
+export type AiGenerateScriptOptions = {
+	/** What the script should do, or what to change. Up to 2000 characters. */
+	prompt: string;
+	/** Script to change; leave out to write a new one. */
+	currentScript?: string;
+	/** Script API typings (`.d.ts`), sent as a cached prompt block. */
+	typings: string;
+	/** Types of `context` for this action's triggers. */
+	handlerContext?: string;
+	triggerIds?: string[];
+	/** Variables the script can read. */
+	variables?: { key: string; description?: string }[];
+	/** Repair round: the previous script and its TypeScript errors. */
+	previousAttempt?: string;
+	errors?: string[];
+	signal?: AbortSignal;
+};
+
+export type AiGenerateScriptResult = {
+	script: string;
+	/** What the user should check or do; can be empty. */
+	notes: string[];
+	usage: AiUsage;
+};
+
+export type AiTask = 'generate-text' | 'classify' | 'extract' | 'translate' | 'generate-script';
 
 /**
  * Backend that runs AI tasks. The Cuespark cloud is the only provider today;
@@ -105,6 +155,10 @@ export interface AiProvider {
 		options: AiGenerateTextOptions & { origin: string }
 	): Promise<AiGenerateTextResult>;
 	classify(options: AiClassifyOptions & { origin: string }): Promise<AiClassifyResult>;
+	extract(options: AiExtractOptions & { origin: string }): Promise<AiExtractResult>;
 	translate(options: AiTranslateOptions & { origin: string }): Promise<AiTranslateResult>;
+	generateScript(
+		options: AiGenerateScriptOptions & { origin: string }
+	): Promise<AiGenerateScriptResult>;
 	getUsage(signal?: AbortSignal): Promise<AiUsage>;
 }

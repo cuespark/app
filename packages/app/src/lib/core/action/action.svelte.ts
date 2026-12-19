@@ -1,4 +1,5 @@
 import type { Modal } from '../modal';
+import type { ActionEditorChanges, ActionEditorRecord } from './action-editor-actions.svelte';
 import type { HandlerBranch } from './action-handler.svelte';
 import type { HandlerTriggerContext } from './handler-context';
 import type {
@@ -33,6 +34,7 @@ import { translate } from '#lib/i18n.js';
 import { hasEnabledProcessTrigger } from '../process/is-process-trigger';
 import { getApp } from '../registry';
 import { normalizeCloudFileRefsInHandlers } from '../user-files/normalize-cloud-file-refs';
+import { ActionEditorActions } from './action-editor-actions.svelte';
 import { ActionExecution } from './action-execution.svelte';
 import { buildActionsExport, isExportableAction } from './action-export';
 import { ActionHandler } from './action-handler.svelte';
@@ -94,6 +96,8 @@ export class Actions {
 	triggers = new TriggerDefinitions();
 	actions = new HandlerDefinitions();
 	items: Action[] = $state.raw([]);
+	/** Buttons that plugins add to the action editor header. */
+	editorActions = new ActionEditorActions();
 
 	add(action: Action): void {
 		if (action.id != null && this.items.some((item) => item.id === action.id)) {
@@ -483,6 +487,26 @@ export class Actions {
 		draft.open();
 	}
 
+	/**
+	 * Open the editor for a stored action, optionally with replaced (unsaved) content.
+	 * Returns `false` when no action has this id.
+	 */
+	openEditor(id: number, options?: { changes?: ActionEditorChanges }): boolean {
+		// Always the instance in `items`: saving a second instance would leave this one stale.
+		const action = this.items.find((item) => item.id === id);
+		if (!action) {
+			return false;
+		}
+
+		// Open first, so the form snapshot (what Cancel restores) is the stored action.
+		action.open();
+		if (options?.changes) {
+			action.applyChanges(options.changes);
+		}
+
+		return true;
+	}
+
 	findByOwnerAndName(ownerPluginKey: string, name: string): Action | undefined {
 		return this.items.find(
 			(item) => item.ownerPluginKey === ownerPluginKey && item.name === name
@@ -806,6 +830,43 @@ export class Action {
 
 	commitFormChanges(): void {
 		this._formSnapshot = null;
+	}
+
+	/** Current form state, including unsaved changes. */
+	toEditorRecord(): ActionEditorRecord {
+		return {
+			id: this.id,
+			name: this.name,
+			group: this.group,
+			enabled: this.enabled,
+			queueId: this.queueId,
+			triggers: this.triggers.map((trigger) => structuredClone(trigger.toStored())),
+			handlers: this.handlers.map((handler) => structuredClone(handler.toStored()))
+		};
+	}
+
+	/**
+	 * Replace the form content (for example with an AI edit). The form snapshot is kept,
+	 * so Cancel restores the action as it was when the editor opened.
+	 */
+	applyChanges(changes: ActionEditorChanges): void {
+		const app = getApp();
+		const shouldReactivate = this.id != null && this.enabled;
+
+		// The old trigger instances hold the live subscriptions.
+		if (shouldReactivate) {
+			app.actions.deactivate(this);
+		}
+
+		this.name = changes.name;
+		this.group = normalizeActionGroup(changes.group);
+		this.triggers = this.triggersFromStored(structuredClone(changes.triggers));
+		this.handlers = this.handlersFromStored(structuredClone(changes.handlers));
+		this.formErrors = null;
+
+		if (shouldReactivate) {
+			app.actions.activate(this);
+		}
 	}
 
 	rebindDefinitions(): void {

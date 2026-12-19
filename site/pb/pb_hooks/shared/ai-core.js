@@ -17,8 +17,11 @@ const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 /** Credits per request, by feature. */
 const CREDIT_COSTS = {
 	classify: 1,
+	extract: 1,
 	'generate-text': 2,
-	'generate-action': 10
+	'generate-action': 10,
+	'edit-action': 10,
+	'generate-script': 10
 };
 
 /**
@@ -38,12 +41,12 @@ function envInt(name, fallback) {
 	return isFinite(value) && value > 0 ? value : fallback;
 }
 
-/** Model for action generation. `AI_MODEL` is the older name of `AI_ACTION_MODEL`. */
+/** Model for action and script generation. `AI_MODEL` is the older name of `AI_ACTION_MODEL`. */
 function actionModel() {
 	return $os.getenv('AI_ACTION_MODEL') || $os.getenv('AI_MODEL') || 'claude-opus-5-5';
 }
 
-/** Model for short, high-volume tasks (generate text, classify). */
+/** Model for short, high-volume tasks (generate text, classify, extract). */
 function fastModel() {
 	return $os.getenv('AI_FAST_MODEL') || 'claude-haiku-5-5';
 }

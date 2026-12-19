@@ -605,6 +605,77 @@ type SpeechRecognizedContext = {
 	utteranceId: string;
 	durationMs: number;
 };
+type GitHubBaseContext = {
+	/** `owner/name` */
+	repository: string;
+	repositoryUrl: string;
+	user: string;
+	userAvatarUrl: string;
+};
+type GitHubCommitContext = GitHubBaseContext & {
+	branch: string;
+	sha: string;
+	shortSha: string;
+	message: string;
+	url: string;
+};
+type GitHubPullRequestContext = GitHubBaseContext & {
+	number: number;
+	title: string;
+	body: string;
+	url: string;
+	state: string;
+	merged: boolean;
+	draft: boolean;
+	baseBranch: string;
+	headBranch: string;
+	/** Comma-separated label names. */
+	labels: string;
+};
+type GitHubIssueContext = GitHubBaseContext & {
+	number: number;
+	title: string;
+	body: string;
+	url: string;
+	state: string;
+	/** Comma-separated label names. */
+	labels: string;
+};
+type GitHubCommentContext = GitHubBaseContext & {
+	/** Issue or pull request number. */
+	number: number;
+	commentId: number;
+	body: string;
+	url: string;
+	isPullRequest: boolean;
+};
+type GitHubReleaseContext = GitHubBaseContext & {
+	tagName: string;
+	name: string;
+	body: string;
+	url: string;
+	prerelease: boolean;
+};
+type GitHubWorkflowRunContext = GitHubBaseContext & {
+	workflowName: string;
+	runId: number;
+	runNumber: number;
+	status: string;
+	conclusion: string;
+	branch: string;
+	sha: string;
+	/** Event that started the run, for example `push` or `workflow_dispatch`. */
+	event: string;
+	url: string;
+};
+type GitHubStarContext = GitHubBaseContext & {
+	stars: number;
+};
+type GitHubForkContext = GitHubBaseContext & {
+	/** `owner/name` of the new fork. */
+	fork: string;
+	forkUrl: string;
+};
 type OverlayMessageContext = {
 	overlayId: string;
 	event: string;
@@ -614,4 +685,4 @@ type OverlayMessageContext = {
 	timestamp: number;
 };
 
-type TriggerDataUnion = ProcessEventContext | AppLifecycleContext | TwitchBaseContext | ChatMessageContext | WhisperContext | CheerContext | RedemptionContext | CommandContext | HypeChatContext | SubContext | GiftSubContext | CommunitySubContext | RaidContext | ModerationContext | UserJoinPartContext | StreamContext | FollowContext | ChannelUpdateContext | PointsRedemptionContext | HypeTrainContext | PollContext | PredictionContext | EventSubModerationContext | GoalContext | CharityContext | AdBreakContext | ShoutoutReceivedContext | TwitchContext | YouTubeBaseContext | SuperChatContext | SuperStickerContext | NewMemberContext | MemberMilestoneContext | MembershipGiftContext | GiftMembershipReceivedContext | GiftContext | MessageDeletedContext | SponsorsOnlyContext | ChatEndedContext | YouTubeContext | SceneChangedContext | OutputStateContext | RecordFileChangedContext | TransitionContext | InputStateContext | MediaContext | MediaActionContext | FilterContext | ReplayBufferContext | VirtualCamContext | StudioModeContext | ObsContext | ScheduleEventContext | WebhookEventContext | WsMessageContext | WsConnectionStateContext | ChatIntentContext | VoiceCommandContext | VoiceIntentContext | SpeechRecognizedContext | OverlayMessageContext;
+type TriggerDataUnion = ProcessEventContext | AppLifecycleContext | TwitchBaseContext | ChatMessageContext | WhisperContext | CheerContext | RedemptionContext | CommandContext | HypeChatContext | SubContext | GiftSubContext | CommunitySubContext | RaidContext | ModerationContext | UserJoinPartContext | StreamContext | FollowContext | ChannelUpdateContext | PointsRedemptionContext | HypeTrainContext | PollContext | PredictionContext | EventSubModerationContext | GoalContext | CharityContext | AdBreakContext | ShoutoutReceivedContext | TwitchContext | YouTubeBaseContext | SuperChatContext | SuperStickerContext | NewMemberContext | MemberMilestoneContext | MembershipGiftContext | GiftMembershipReceivedContext | GiftContext | MessageDeletedContext | SponsorsOnlyContext | ChatEndedContext | YouTubeContext | SceneChangedContext | OutputStateContext | RecordFileChangedContext | TransitionContext | InputStateContext | MediaContext | MediaActionContext | FilterContext | ReplayBufferContext | VirtualCamContext | StudioModeContext | ObsContext | ScheduleEventContext | WebhookEventContext | WsMessageContext | WsConnectionStateContext | ChatIntentContext | VoiceCommandContext | VoiceIntentContext | SpeechRecognizedContext | GitHubBaseContext | GitHubCommitContext | GitHubPullRequestContext | GitHubIssueContext | GitHubCommentContext | GitHubReleaseContext | GitHubWorkflowRunContext | GitHubStarContext | GitHubForkContext | OverlayMessageContext;

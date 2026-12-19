@@ -135,6 +135,17 @@ If OAuth fails with `redirect_mismatch`, the redirect URLs on the application do
 
 The **Invite bot to server** button in the Discord plugin needs `DISCORD_CLIENT_ID` in `plugins/discord/src/config.ts` (empty by default).
 
+## GitHub OAuth App
+
+The GitHub plugin signs in with the OAuth **device flow**, so it needs only a Client ID (no secret, no redirect URL):
+
+1. Create an OAuth App under **Settings → Developer settings → OAuth Apps** (for releases, under the `cuespark` organization).
+2. Any homepage and callback URL work; device flow doesn't use the callback.
+3. Tick **Enable Device Flow** and save.
+4. Copy the **Client ID** into `plugins/github/src/config.ts` (see `config.example.ts`).
+
+If sign-in fails with `device_flow_disabled`, step 3 was skipped.
+
 ## Distribution
 
 External authors package plugins with the [plugin-starter](https://github.com/cuespark/plugin-starter) template:

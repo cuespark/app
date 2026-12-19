@@ -1,0 +1,46 @@
+---
+title: "Workflow Run Completed"
+description: "GitHub trigger: github:github:actions:workflow-run-completed"
+---
+
+# Workflow Run Completed
+
+| | |
+| --- | --- |
+| **Trigger ID** | `github:github:actions:workflow-run-completed` |
+| **Plugin** | GitHub |
+| **Category** | Actions |
+
+## Variables
+
+Copy variables into handler fields using `{variableName}` syntax.
+
+<VariablesTable variables={[
+  { name: "repository", type: "string", description: "Repository as `owner/name`.", example: "octocat/hello-world" },
+  { name: "repositoryUrl", type: "string", description: "Link to the repository on GitHub.", example: "https://github.com/octocat/hello-world" },
+  { name: "user", type: "string", description: "GitHub username behind the event (author, stargazer, or fork owner).", example: "octocat" },
+  { name: "userAvatarUrl", type: "string", description: "Avatar image URL of the GitHub user.", example: "https://avatars.githubusercontent.com/u/583231" },
+  { name: "workflowName", type: "string", description: "Name of the GitHub Actions workflow.", example: "CI" },
+  { name: "runId", type: "number", description: "Workflow run ID, for the Re-run Workflow handler.", example: "30433642" },
+  { name: "runNumber", type: "number", description: "Run number within the workflow.", example: "128" },
+  { name: "status", type: "string", description: "Run status (`completed`).", example: "completed" },
+  { name: "conclusion", type: "string", description: "Run result: `success`, `failure`, `cancelled`, `skipped`, `timed_out`, or `action_required`.", example: "success" },
+  { name: "branch", type: "string", description: "Branch name.", example: "main" },
+  { name: "sha", type: "string", description: "Full commit SHA.", example: "6dcb09b5b57875f334f61aebed695e2e4193db5e" },
+  { name: "event", type: "string", description: "Event that started the run, for example `push` or `workflow_dispatch`.", example: "push" },
+  { name: "url", type: "string", description: "Link to the commit, pull request, issue, comment, release, or run on GitHub.", example: "https://github.com/octocat/hello-world/actions/runs/30433642" }
+]} />
+
+## Conditions
+
+| Condition | Description |
+| --- | --- |
+| repository | Filter on **repository**. Configure in the trigger condition editor. |
+| Workflow | Filter on **Workflow**. Configure in the trigger condition editor. |
+| conclusion | Filter on **conclusion**. Configure in the trigger condition editor. |
+| branch | Filter on **branch**. Configure in the trigger condition editor. |
+
+## Related
+
+- [GitHub plugin](/docs/plugins/github)
+- [Triggers guide](/docs/guide/triggers)

@@ -4,6 +4,10 @@ import type {
 	ActionQueueEventContext,
 	ActionQueueStats
 } from '../action-queue/types';
+import type {
+	ActionEditorActionDefinition,
+	ActionEditorChanges
+} from '../action/action-editor-actions.svelte';
 import type { HandlerTriggerContext } from '../action/handler-context';
 import type { HandlerDefinition } from '../action/handler/handler-definition.svelte';
 import type { ActionRecord, NewActionRecord } from '../action/stored-action';
@@ -11,6 +15,8 @@ import type { TriggerDefinition } from '../action/trigger/trigger-definition.sve
 import type {
 	AiClassifyOptions,
 	AiClassifyResult,
+	AiExtractOptions,
+	AiExtractResult,
 	AiGenerateTextOptions,
 	AiGenerateTextResult,
 	AiTranslateOptions,
@@ -576,8 +582,8 @@ export interface PluginAppHttpApi {
 
 /**
  * AI tasks on the Cuespark cloud. Every call spends the signed-in user's daily AI credits
- * (classify 1, generate text 2, translate ≈1 per 1000 characters), so only call it in response
- * to something the user set up.
+ * (classify 1, extract 1, generate text 2, translate ≈1 per 1000 characters), so only call it in
+ * response to something the user set up.
  * Methods reject with an `Error` whose `code` says why, for example `'quota-exceeded'`.
  */
 export interface PluginAppAiApi {
@@ -616,6 +622,24 @@ export interface PluginAppAiApi {
 	 * ```
 	 */
 	classify(options: AiClassifyOptions): Promise<AiClassifyResult>;
+
+	/**
+	 * Pull named values out of a text, for example a song title and artist from a request.
+	 * Every requested key is in `values`; it is `null` when the text doesn't say. The text is
+	 * treated as data, so it can't steer the result.
+	 *
+	 * @example
+	 * ```ts
+	 * const { values } = await app.ai.extract({
+	 *   text: message,
+	 *   fields: [
+	 *     { key: 'title', description: 'Song title' },
+	 *     { key: 'artist', description: 'Artist or band' }
+	 *   ]
+	 * });
+	 * ```
+	 */
+	extract(options: AiExtractOptions): Promise<AiExtractResult>;
 
 	/**
 	 * Translate short text such as a caption line. Charged by characters, about one credit per
@@ -972,6 +996,31 @@ export interface PluginAppActionsApi {
 		input: Omit<NewActionRecord, 'id'>,
 		options?: { onSaved?: (record: ActionRecord) => void }
 	): void;
+
+	/**
+	 * Add a button to the action editor header. `run` gets the editor's current form state
+	 * and can replace it; the user still saves. Removed when the plugin is disabled, so call
+	 * it from `onReady`. Returns a function that removes the button.
+	 *
+	 * @example
+	 * ```ts
+	 * app.actions.registerEditorAction({
+	 *   id: 'my-plugin:sort-handlers',
+	 *   label: 'Sort handlers',
+	 *   run: (editor) => {
+	 *     const record = editor.getRecord();
+	 *     editor.apply({ ...record, handlers: sortHandlers(record.handlers) });
+	 *   }
+	 * });
+	 * ```
+	 */
+	registerEditorAction(definition: ActionEditorActionDefinition): () => void;
+
+	/**
+	 * Open the editor for a stored action, optionally with replaced, unsaved content
+	 * (Cancel restores the stored action). Returns `false` when no action has this id.
+	 */
+	openEditor(id: number, options?: { changes?: ActionEditorChanges }): boolean;
 
 	/**
 	 * Create a user-configured action record.

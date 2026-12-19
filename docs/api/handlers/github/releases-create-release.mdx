@@ -1,0 +1,30 @@
+---
+title: "Create Release"
+description: "GitHub handler: github:github:releases:create-release"
+---
+
+# Create Release
+
+| | |
+| --- | --- |
+| **Handler ID** | `github:github:releases:create-release` |
+| **Plugin** | GitHub |
+| **Category** | Releases |
+
+## Configuration
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| Repository | combobox | Yes | owner/name |
+| Tag | text | Yes | v1.2.0 |
+| Target | text | No | Branch or commit SHA, default branch when empty |
+| Name | text | No | Uses the tag when empty |
+| Notes | text | No | What changed in this release |
+| Generate notes | switch | No | Enable or disable this option. |
+| Draft | switch | No | Enable or disable this option. |
+| Prerelease | switch | No | Enable or disable this option. |
+
+## Related
+
+- [GitHub plugin](/docs/plugins/github)
+- [Actions guide](/docs/guide/actions)

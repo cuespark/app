@@ -5,7 +5,7 @@ import { D as b } from "./animations-complete-2GhqX7WL.js";
 import { i as x, n as S } from "./use-id-BW6hjw-g.js";
 import { t as C } from "./floating-layer-anchor-FImxxE63.js";
 import { i as w, n as T, r as E, t as D } from "./popover-BAEK6C_h.js";
-import { t as O } from "./scroll-area-an0D3CnW.js";
+import { t as O } from "./scroll-area-DXaKUX2U.js";
 //#region ../../node_modules/.pnpm/bits-ui@2.19.4_@internation_bef956ab5aed296abf411d64882fd11e/node_modules/bits-ui/dist/bits/popover/components/popover-trigger.svelte
 var k = /* @__PURE__ */ new Set([
 	"$$slots",

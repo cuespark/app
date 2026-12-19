@@ -4,9 +4,13 @@
 /** First-party plugin public APIs for `app.plugins.get` / `tryGet` in Run script. */
 
 /** Stubs for external clients / services not available in the script editor. */
+type Action = unknown;
+type ActionTrigger = unknown;
 type ApiClient = unknown;
 type ChatClient = unknown;
+type ConditionGroupNode = unknown;
 type EventSubWsListener = unknown;
+type GitHubClient = unknown;
 type OBSWebSocket = unknown;
 type QuotesService = unknown;
 type RankingsService = unknown;
@@ -14,6 +18,43 @@ type SelectItem = { value: string; label: string; disabled?: boolean };
 type StreamDeckService = unknown;
 type TokenInfo = unknown;
 type YouTubeApiClient = unknown;
+
+type AiActionsPluginApi = {
+	intents: IntentHubApi;
+};
+
+type IntentHubApi = {
+	/** Add a text source. Returns a function that removes it. */
+	registerSource(source: IntentSource): () => void;
+	/** Start checking text of `sourceKey` against this trigger's `intent` condition. */
+	register(sourceKey: string, action: Action, trigger: ActionTrigger): void;
+	unregister(trigger: ActionTrigger): void;
+	/** Check one text now. Resolves with the names of the actions that fired. */
+	submit(sourceKey: string, item: IntentText): Promise<string[]>;
+};
+
+type IntentSource = {
+	key: string;
+	/** Context for the AI, for example "A chat message from a viewer". Up to 500 characters. */
+	instructions: string;
+	/** Toast title when checks pause on an AI error. */
+	pausedTitle(): string;
+	subscribe?(handler: (item: IntentText) => void): () => void;
+	/** Checks that need no AI call, such as role or length filters. */
+	passesFilters?(conditions: ConditionGroupNode, item: IntentText): boolean;
+	/** Checks per minute before text is skipped; default 20. */
+	maxChecksPerMinute?(): number;
+	/** Checks running at once before text is skipped; default 2. */
+	maxInFlight?: number;
+};
+
+type IntentText = {
+	text: string;
+	/** Who said it, for per-user cooldowns. */
+	actorId?: string;
+	/** Trigger data; the hub adds `intent` and `confidence` when it fires. */
+	data: Record<string, unknown>;
+};
 
 type CorePluginApi = {
 	variables: CorePluginVariablesApi;
@@ -216,6 +257,63 @@ type DiscordUser = {
 };
 
 type DiscordStateListener = () => void;
+
+type GitHubPluginApi = {
+	readonly isConnected: boolean;
+	readonly isAuthenticating: boolean;
+	/** Code to enter on github.com while a sign-in is pending. */
+	readonly userCode: string | undefined;
+	readonly login: string | undefined;
+	readonly avatarUrl: string | undefined;
+	readonly client: GitHubClient | undefined;
+	connect(): Promise<void>;
+	cancelConnect(): void;
+	disconnect(): Promise<void>;
+	/** Repositories the account can see, including organization repositories (cached 5 min). */
+	listRepositories(options?: { refresh?: boolean }): Promise<GitHubRepository[]>;
+	listOrganizations(options?: { refresh?: boolean }): Promise<GitHubOrganizationAccess[]>;
+	/** Forget cached repositories and organizations, for example after an org approved access. */
+	refreshLists(): void;
+	/** Open the GitHub page where organization access for Cuespark is granted or requested. */
+	openOrganizationAccess(): Promise<void>;
+	/**
+	 * Call any GitHub REST endpoint, for example `request('GET', '/repos/owner/name')`.
+	 * Rejects with the GitHub error message on non-2xx responses.
+	 */
+	request(method: string, path: string, body?: unknown): Promise<unknown>;
+	subscribe(listener: GitHubStateListener): () => void;
+};
+
+type GitHubRepository = {
+	id: number;
+	name: string;
+	full_name: string;
+	private: boolean;
+	html_url: string;
+	description: string | null;
+	default_branch: string;
+	stargazers_count: number;
+	forks_count: number;
+	open_issues_count: number;
+	owner: GitHubUser;
+};
+
+type GitHubOrganizationAccess = {
+	login: string;
+	avatarUrl: string;
+	/** False when the organization restricts OAuth Apps and hasn't approved Cuespark yet. */
+	hasAccess: boolean;
+};
+
+type GitHubStateListener = () => void;
+
+type GitHubUser = {
+	login: string;
+	id: number;
+	avatar_url: string;
+	html_url: string;
+	name?: string | null;
+};
 
 type ObsPluginApi = {
 	readonly isConnected: boolean;

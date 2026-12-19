@@ -4,6 +4,7 @@
 		"plugins/ai-actions",
 		"plugins/bot",
 		"plugins/discord",
+		"plugins/github",
 		"plugins/obs",
 		"plugins/quotes",
 		"plugins/rankings",

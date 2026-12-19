@@ -7,6 +7,7 @@
  *
  * POST /api/ai/generate-text  { prompt, instructions?, length?, origin? } -> { text, usage }
  * POST /api/ai/classify       { text, labels, instructions?, origin? }    -> { label, confidence, usage }
+ * POST /api/ai/extract        { text, fields, instructions?, origin? }    -> { values, usage }
  * POST /api/ai/translate      { text, targetLanguage, sourceLanguage?, origin? } -> { text, usage }
  * GET  /api/ai/usage                                                       -> { used, limit, remaining, resetsAt, costs }
  */
@@ -48,6 +49,27 @@ routerAdd(
 			timeoutSec: 20,
 			buildBody: () => tasks.buildClassifyRequest(core.fastModel(), input),
 			parse: (text) => tasks.parseClassifyResult(text, input)
+		});
+	},
+	$apis.requireAuth()
+);
+
+routerAdd(
+	'POST',
+	'/api/ai/extract',
+	(e) => {
+		const core = require(`${__hooks}/shared/ai-core.js`);
+		const tasks = require(`${__hooks}/shared/ai-tasks.js`);
+
+		const body = e.requestInfo().body;
+		const input = tasks.parseExtractBody(body);
+
+		return core.runTask(e, {
+			feature: 'extract',
+			origin: core.parseOrigin(body.origin),
+			timeoutSec: 20,
+			buildBody: () => tasks.buildExtractRequest(core.fastModel(), input),
+			parse: (text) => tasks.parseExtractResult(text, input)
 		});
 	},
 	$apis.requireAuth()

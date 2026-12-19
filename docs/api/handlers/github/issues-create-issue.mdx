@@ -1,0 +1,27 @@
+---
+title: "Create Issue"
+description: "GitHub handler: github:github:issues:create-issue"
+---
+
+# Create Issue
+
+| | |
+| --- | --- |
+| **Handler ID** | `github:github:issues:create-issue` |
+| **Plugin** | GitHub |
+| **Category** | Issues |
+
+## Configuration
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| Repository | combobox | Yes | owner/name |
+| Title | text | Yes | `Viewer request from {user}` |
+| Body | text | No | Details of the issue |
+| Labels | text | No | bug, from-stream |
+| Assignees | text | No | octocat |
+
+## Related
+
+- [GitHub plugin](/docs/plugins/github)
+- [Actions guide](/docs/guide/actions)

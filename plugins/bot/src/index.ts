@@ -6,7 +6,11 @@ import type { BotChatMessage } from './lib/plugin-api';
 import { Commands } from './commands/app/lib/commands.svelte';
 import CommandsPage from './commands/app/ui/commands-page.svelte';
 import { createChatRuntime } from './lib/chat-runtime';
-import { subscribeBotChatMessages } from './lib/chat-message-hub';
+import {
+	resumeChatMessageHub,
+	subscribeBotChatMessages,
+	suspendChatMessageHub
+} from './lib/chat-message-hub';
 import { botSettings, commands, moderation, roles, timers } from './lib/instances';
 import { TimerScheduler } from './lib/timer-scheduler';
 import { ModerationRules } from './moderation/app/lib/moderation-rules.svelte';
@@ -232,9 +236,11 @@ export function botPlugin(
 				timersService.refreshDefinitionBindings()
 			]);
 			activateRuntime(context.app);
+			resumeChatMessageHub(context.app);
 		},
 		onDisable: () => {
 			deactivateRuntime();
+			suspendChatMessageHub();
 			timerScheduler = undefined;
 		},
 		onSave: async () => {

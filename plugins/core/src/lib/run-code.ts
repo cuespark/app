@@ -1,6 +1,5 @@
-import type { HandlerTriggerContext } from '@cuespark/core';
 import { contextToVariables } from '@cuespark/core';
-import type { PluginAppApi } from '@cuespark/plugin';
+import type { HandlerTriggerContext, PluginAppApi } from '@cuespark/plugin';
 import { transform } from 'sucrase';
 
 export const SCRIPT_TEMPLATE = `export default defineScript(async ({ app, context }) => {
@@ -12,7 +11,8 @@ export const SCRIPT_TEMPLATE = `export default defineScript(async ({ app, contex
 \t// return { key: value } to expose values as {key} for later handlers
 });`;
 
-const SCRIPT_TIMEOUT_MS = 5_000;
+/** Only when the handler has no abort signal; otherwise the handler timeout applies. */
+const FALLBACK_TIMEOUT_MS = 60_000;
 const TRIPLE_SLASH_REFERENCE = /^\/\/\/\s*<reference\s+path=(["'])[^"']+\1\s*\/>\s*\r?\n?/gm;
 
 function stripTripleSlashReferences(source: string): string {
@@ -110,11 +110,40 @@ function diffVariables(
 	return changes;
 }
 
-function timeoutAfter(ms: number): Promise<never> {
-	return new Promise((_, reject) => {
-		setTimeout(() => {
-			reject(new Error(`Script exceeded the ${ms}ms time limit`));
-		}, ms);
+/**
+ * Settles with the script, or rejects when the handler run is aborted (its timeout or the
+ * action being stopped). Without a signal, falls back to a fixed time limit.
+ */
+function withAbort<T>(run: Promise<T>, signal: AbortSignal | undefined): Promise<T> {
+	return new Promise((resolve, reject) => {
+		const fail = () => reject(new Error('Script was stopped before it finished'));
+		const timer = signal
+			? undefined
+			: setTimeout(
+					() => reject(new Error(`Script exceeded the ${FALLBACK_TIMEOUT_MS}ms time limit`)),
+					FALLBACK_TIMEOUT_MS
+				);
+		const cleanup = () => {
+			clearTimeout(timer);
+			signal?.removeEventListener('abort', fail);
+		};
+
+		if (signal?.aborted) {
+			fail();
+			return;
+		}
+		signal?.addEventListener('abort', fail, { once: true });
+
+		run.then(
+			(value) => {
+				cleanup();
+				resolve(value);
+			},
+			(error) => {
+				cleanup();
+				reject(error);
+			}
+		);
 	});
 }
 
@@ -137,11 +166,16 @@ export async function runUserScript(
 
 	try {
 		const runnable = compileScript(source);
-		const result = await Promise.race([runnable(app, context), timeoutAfter(SCRIPT_TIMEOUT_MS)]);
+		const result = await withAbort(runnable(app, context), context[0]?.signal);
 		applyScriptReturn(context, result);
 
 		return diffVariables(before, context[0]?.actionVariables ?? {});
 	} catch (error) {
+		// The action already reports a handler timeout or stop; don't toast twice.
+		if (context[0]?.signal?.aborted) {
+			return [];
+		}
+
 		const message = error instanceof Error ? error.message : String(error);
 		console.error('Script execution failed', error);
 		app.toast.create({

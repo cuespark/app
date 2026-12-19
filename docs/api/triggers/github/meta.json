@@ -1,0 +1,23 @@
+{
+  "title": "GitHub",
+  "pages": [
+    "index",
+    "---Actions---",
+    "actions-workflow-run-completed",
+    "---Code---",
+    "code-new-commit",
+    "---Issues---",
+    "issues-issue-closed",
+    "issues-issue-opened",
+    "issues-new-comment",
+    "---Pull Requests---",
+    "pull-requests-pull-request-closed",
+    "pull-requests-pull-request-merged",
+    "pull-requests-pull-request-opened",
+    "---Releases---",
+    "releases-release-published",
+    "---Repository---",
+    "repository-new-fork",
+    "repository-new-star"
+  ]
+}

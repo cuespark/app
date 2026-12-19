@@ -280,6 +280,7 @@ export class RegisteredPlugin<TApi = PluginPublicApi> {
 		}
 
 		app.apiServer.unregisterMethodsByOwner(this.key);
+		app.actions.editorActions.unregisterByOwner(this.key);
 		this.removeDefinitions(app);
 	}
 
@@ -485,6 +486,7 @@ export class RegisteredPlugin<TApi = PluginPublicApi> {
 		} else {
 			await this.onDisable?.(this.createContext(app));
 			app.apiServer.unregisterMethodsByOwner(this.key);
+			app.actions.editorActions.unregisterByOwner(this.key);
 			this.unregisterDefinitions(app);
 			// Allow onEnable/onReady to run again the next time the plugin is enabled.
 			this.hasBooted = false;

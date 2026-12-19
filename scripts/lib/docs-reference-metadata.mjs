@@ -19,6 +19,7 @@ export const VARIABLE_DESCRIPTIONS = {
 	broadcasterId: 'Broadcaster channel ID for the connected account.',
 	channelId: 'YouTube channel ID for the connected account.',
 	liveChatId: 'YouTube live chat ID for the active broadcast.',
+	fromBot: '`true` when the connected Twitch bot account sent the message (the bot\'s own replies).',
 	broadcastId: 'YouTube broadcast (stream) ID.',
 	command: 'Parsed command name without prefix (for example `test` from `!test`).',
 	args: 'Parsed command arguments as key-value pairs (JSON object).',
@@ -124,6 +125,48 @@ export const VARIABLE_DESCRIPTIONS = {
 	pressed: 'Whether the dial was pressed while rotating.',
 	lastEventAt: 'ISO timestamp of the latest Stream Deck event.',
 	context: 'Stream Deck action instance context id.'
+};
+
+/**
+ * Per-plugin descriptions; they win over `VARIABLE_DESCRIPTIONS` for keys that mean
+ * something else in other plugins (such as `url` or `status`).
+ * @type {Record<string, Record<string, string>>}
+ */
+export const PLUGIN_VARIABLE_DESCRIPTIONS = {
+	github: {
+		repository: 'Repository as `owner/name`.',
+		repositoryUrl: 'Link to the repository on GitHub.',
+		user: 'GitHub username behind the event (author, stargazer, or fork owner).',
+		userAvatarUrl: 'Avatar image URL of the GitHub user.',
+		url: 'Link to the commit, pull request, issue, comment, release, or run on GitHub.',
+		branch: 'Branch name.',
+		sha: 'Full commit SHA.',
+		shortSha: 'First 7 characters of the commit SHA.',
+		message: 'Commit message.',
+		number: 'Issue or pull request number.',
+		title: 'Issue or pull request title.',
+		body: 'Text of the issue, pull request, comment, or release notes.',
+		state: 'State on GitHub (`open` or `closed`).',
+		merged: '`true` when the pull request was merged.',
+		draft: '`true` when the pull request is a draft.',
+		baseBranch: 'Branch the pull request merges into.',
+		headBranch: 'Branch with the pull request changes.',
+		labels: 'Comma-separated label names.',
+		commentId: 'GitHub comment ID.',
+		isPullRequest: '`true` when the comment is on a pull request, `false` for an issue.',
+		tagName: 'Git tag of the release.',
+		name: 'Release name (the tag when the release has no name).',
+		prerelease: '`true` for a prerelease.',
+		workflowName: 'Name of the GitHub Actions workflow.',
+		runId: 'Workflow run ID, for the Re-run Workflow handler.',
+		runNumber: 'Run number within the workflow.',
+		status: 'Run status (`completed`).',
+		conclusion: 'Run result: `success`, `failure`, `cancelled`, `skipped`, `timed_out`, or `action_required`.',
+		event: 'Event that started the run, for example `push` or `workflow_dispatch`.',
+		stars: 'Star count after the new star.',
+		fork: 'New fork as `owner/name`.',
+		forkUrl: 'Link to the new fork on GitHub.'
+	}
 };
 
 /** @param {string} fnName @param {string} key @param {string} name */
@@ -279,9 +322,11 @@ function humanizeVariableName(varName) {
 
 /**
  * @param {string} varName
- * @param {{ label?: string, type?: string }} meta
+ * @param {{ label?: string, type?: string, plugin?: string }} meta
  */
 export function variableDescription(varName, meta = {}) {
+	const pluginDescription = meta.plugin && PLUGIN_VARIABLE_DESCRIPTIONS[meta.plugin]?.[varName];
+	if (pluginDescription) return pluginDescription;
 	if (VARIABLE_DESCRIPTIONS[varName]) return VARIABLE_DESCRIPTIONS[varName];
 	if (meta.label) return meta.label.endsWith('.') ? meta.label : `${meta.label}.`;
 	const label = humanizeVariableName(varName);

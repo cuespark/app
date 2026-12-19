@@ -8,7 +8,7 @@ description: Build actions from a description, generate text, classify chat and 
 The AI plugin adds AI to your [actions](/docs/guide/actions):
 
 - **Create action with AI**: describe an action and get a draft you can review in the action editor.
-- **Generate text** and **Classify** handlers: write a reply or pick a category inside any action.
+- **Generate text**, **Classify** and **Extract** handlers: write a reply, pick a category or pull values out of a text inside any action.
 - **Chat message intent** trigger: start an action when a chat message means something, however it is worded.
 
 All AI runs on the Cuespark cloud with Claude (Anthropic) and spends your daily [AI credits](#ai-credits).
@@ -44,6 +44,16 @@ Example prompts:
 
 Descriptions can be up to 2000 characters, and branching (If handlers) can be nested up to three levels deep. Always review the draft before saving: the AI can pick the wrong trigger or option.
 
+## Edit with AI
+
+Open an existing action and click **Edit with AI** in the editor header. Describe what to change, for example "also run it with the hotkey Ctrl+Shift+H" or "wait 3 seconds before the last step", and click **Apply**.
+
+- The AI gets the action as it is in the editor, including unsaved changes, and returns the changed action. Triggers and handlers you didn't mention keep their settings.
+- The result is checked against your installed triggers and handlers, with one correction round, like **Create action with AI**.
+- The changes land in the open editor; nothing is saved. A notification says how many triggers and handlers were added or removed and lists anything the AI couldn't do. **Cancel** restores the action as it was when you opened it.
+
+The button shows when you're signed in on a plan with AI and the action has at least one trigger or handler.
+
 ## Generate text
 
 Writes short text for your stream and stores it in a variable for later handlers, for example **Send Message** or **Speak**.
@@ -71,6 +81,18 @@ Picks the label that best matches a text and stores it in `{aiLabel}`.
 
 Outputs: `{aiLabel}` (empty when no label applies, or when the AI call failed) and `{aiConfidence}` (0 to 1). Follow it with an **If** handler, for example **If** `{aiLabel}` **equals** `schedule` → reply with your schedule, **else** do nothing. Use **Is empty** to handle "none of these".
 
+## Extract
+
+Pulls named values out of a text and stores each one in its own variable, for example the title and artist from "can you play Bohemian Rhapsody by Queen?" or the order number and amount from a webhook body.
+
+| Field | Description |
+| --- | --- |
+| **Text** | Text to read, default `{message}` |
+| **Fields** | One row per value: the variable name in the left column (letters, digits and underscores, not starting with a digit), what to extract in the right column (up to 20). Rows with an invalid name are skipped |
+| **Instructions** | Optional context, for example "A song request from a viewer" |
+
+Outputs: one variable per field (`{title}`, `{artist}`, …), empty when the text doesn't say or the AI call failed, and `{aiExtracted}` with all values as JSON. The AI only fills in what the text says; it never guesses. Field names override trigger variables with the same name, so pick names that don't clash (`{songTitle}` rather than `{message}`). Follow it with an **If** handler and **Is empty** to handle texts that don't contain what you need.
+
 ## Chat message intent
 
 Starts the action when a Twitch or YouTube chat message matches what you describe, however the viewer words it: "when do you stream again?", "next stream wanneer?" and "are you live tomorrow" all match **Viewer asks when the next stream is**.
@@ -90,10 +112,13 @@ How it spends credits:
 
 - Each chat message that passes the conditions costs **1 credit**, no matter how many intent actions you have: all intents are checked in one call.
 - Messages that fail a condition, or arrive while every matching action is cooling down, cost nothing.
+- Messages from your connected Twitch bot account (its own replies) are skipped, so an action that replies in chat can't trigger itself.
 - **Max chat intent checks per minute** (plugin settings, default 20) caps the spend. Messages beyond it are skipped, not queued.
 - When you run out of credits, intent checks pause until the credits reset.
 
 Expect 1–3 seconds between the message and the action. **Intent**, **Minimum confidence** and the cooldowns are settings: negating them or combining them with **or** has no effect.
+
+The [Voice](/docs/plugins/voice) plugin's **Voice intent** trigger uses the same intent checks, so out-of-credit and sign-in pauses apply to both. Other plugins can add their own text sources through `app.plugins.tryGet('ai-actions')?.intents` (`registerSource`, `register`, `unregister`, `submit`).
 
 ## AI credits
 
@@ -102,9 +127,12 @@ AI credits are a daily budget per account that resets at midnight UTC. Your subs
 | Task | Credits |
 | --- | --- |
 | Classify, one chat intent check | 1 |
+| Extract | 1 |
+| Generate a Run script (per attempt) | 10 |
 | Generate text | 2 |
 | Translation ([Voice](/docs/plugins/voice) captions, `app.ai.translate`) | ≈1 per 1000 characters |
 | Create action with AI (each attempt; a correction round counts as another) | 10 |
+| Edit with AI (each attempt; a correction round counts as another) | 10 |
 
 The **Create action with AI** page and the **AI credits** widget show how many are left. Calls that fail on the Cuespark side are not charged; a request the AI declines is.
 

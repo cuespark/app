@@ -87,13 +87,15 @@ See the full reference in [Plugin API](/docs/developers/plugin-api).
 - **In-app editor** — Monaco with TypeScript checking and autocomplete for `app`, `context`, and trigger `data` (narrowed to triggers on the action). `app.plugins.tryGet('twitch')` (and other first-party plugin keys) is typed to that plugin's public API.
 - **Open in editor** — Writes a small project under app data (`scripts/actions/{actionId}/handlers/{handlerId}/`) and opens it in Cursor or VS Code. File changes sync back to the handler field automatically.
 
+- **Generate with AI** — Describe the script in plain language and AI writes it, using the same types as the editor. When the field already has a script, describe what to change instead. The result is type-checked first; if it has errors, AI gets one chance to fix them, and anything left is listed in a notification. The script replaces the field (Ctrl+Z restores the old one) and is not saved until you save the action. Costs 10 [AI credits](/docs/plugins/ai-actions#ai-credits), 20 when the repair round runs. Needs a Cuespark plan with AI.
+
 Save the action first; **Open in editor** requires a persisted action ID.
 
 ## Limits and errors
 
 | Limit | Value |
 | --- | --- |
-| Execution timeout | 5 seconds |
+| Execution timeout | 10 minutes (the handler timeout). Long waits can listen to `context[0].signal`, which aborts when the run is stopped |
 | Error handling | Failures show an error toast; the handler chain continues |
 
 Thrown errors and timeouts do not stop the handler chain unless a later handler depends on side effects that did not run.

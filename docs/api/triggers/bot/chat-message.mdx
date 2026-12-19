@@ -25,7 +25,8 @@ Copy variables into handler fields using `{variableName}` syntax.
   { name: "broadcasterId", type: "string", description: "Broadcaster channel ID for the connected account.", example: "654321" },
   { name: "messageId", type: "string", description: "Platform message ID for the chat message.", example: "test-message-id" },
   { name: "liveChatId", type: "string", description: "YouTube live chat ID for the active broadcast." },
-  { name: "channelId", type: "string", description: "YouTube channel ID for the connected account." }
+  { name: "channelId", type: "string", description: "YouTube channel ID for the connected account." },
+  { name: "fromBot", type: "boolean", description: "`true` when the connected Twitch bot account sent the message (the bot's own replies)." }
 ]} />
 
 ## Related

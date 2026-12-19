@@ -1,0 +1,41 @@
+---
+title: "Release Published"
+description: "GitHub trigger: github:github:releases:release-published"
+---
+
+# Release Published
+
+| | |
+| --- | --- |
+| **Trigger ID** | `github:github:releases:release-published` |
+| **Plugin** | GitHub |
+| **Category** | Releases |
+
+## Variables
+
+Copy variables into handler fields using `{variableName}` syntax.
+
+<VariablesTable variables={[
+  { name: "repository", type: "string", description: "Repository as `owner/name`.", example: "octocat/hello-world" },
+  { name: "repositoryUrl", type: "string", description: "Link to the repository on GitHub.", example: "https://github.com/octocat/hello-world" },
+  { name: "user", type: "string", description: "GitHub username behind the event (author, stargazer, or fork owner).", example: "octocat" },
+  { name: "userAvatarUrl", type: "string", description: "Avatar image URL of the GitHub user.", example: "https://avatars.githubusercontent.com/u/583231" },
+  { name: "tagName", type: "string", description: "Git tag of the release.", example: "v1.2.0" },
+  { name: "name", type: "string", description: "Release name (the tag when the release has no name).", example: "v1.2.0" },
+  { name: "body", type: "string", description: "Text of the issue, pull request, comment, or release notes.", example: "Dark theme and timer fixes." },
+  { name: "url", type: "string", description: "Link to the commit, pull request, issue, comment, release, or run on GitHub.", example: "https://github.com/octocat/hello-world/releases/tag/v1.2.0" },
+  { name: "prerelease", type: "boolean", description: "`true` for a prerelease.", example: "false" }
+]} />
+
+## Conditions
+
+| Condition | Description |
+| --- | --- |
+| repository | Filter on **repository**. Configure in the trigger condition editor. |
+| Tag | Filter on **Tag**. Configure in the trigger condition editor. |
+| skip Prereleases | Filter on **skip Prereleases**. Configure in the trigger condition editor. |
+
+## Related
+
+- [GitHub plugin](/docs/plugins/github)
+- [Triggers guide](/docs/guide/triggers)

@@ -1,0 +1,35 @@
+---
+title: "New Star"
+description: "GitHub trigger: github:github:repository:new-star"
+---
+
+# New Star
+
+| | |
+| --- | --- |
+| **Trigger ID** | `github:github:repository:new-star` |
+| **Plugin** | GitHub |
+| **Category** | Repository |
+
+## Variables
+
+Copy variables into handler fields using `{variableName}` syntax.
+
+<VariablesTable variables={[
+  { name: "repository", type: "string", description: "Repository as `owner/name`.", example: "octocat/hello-world" },
+  { name: "repositoryUrl", type: "string", description: "Link to the repository on GitHub.", example: "https://github.com/octocat/hello-world" },
+  { name: "user", type: "string", description: "GitHub username behind the event (author, stargazer, or fork owner).", example: "monalisa" },
+  { name: "userAvatarUrl", type: "string", description: "Avatar image URL of the GitHub user.", example: "https://avatars.githubusercontent.com/u/2" },
+  { name: "stars", type: "number", description: "Star count after the new star.", example: "1280" }
+]} />
+
+## Conditions
+
+| Condition | Description |
+| --- | --- |
+| repository | Filter on **repository**. Configure in the trigger condition editor. |
+
+## Related
+
+- [GitHub plugin](/docs/plugins/github)
+- [Triggers guide](/docs/guide/triggers)

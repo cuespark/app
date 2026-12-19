@@ -145,13 +145,13 @@ export type PluginReviewsRecord = {
 export type PluginVersionsRecord = {
 	changelog?: HTMLString
 	createdAt: IsoAutoDateString
+	cuesparkVersion: string
 	entry: string
 	file: RecordIdString
 	id: string
 	isLatest?: boolean
 	plugin: RecordIdString
 	publishedAt: IsoDateString
-	cuesparkVersion: string
 	updatedAt: IsoAutoDateString
 	version: string
 }

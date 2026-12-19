@@ -111,6 +111,7 @@ const PLUGIN_CATEGORIES = {
 	twitch: 'platform',
 	youtube: 'platform',
 	discord: 'platform',
+	github: 'utility',
 	obs: 'streaming',
 	tts: 'audio',
 	voice: 'audio',

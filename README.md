@@ -55,6 +55,7 @@ Cuespark is built around plugins. Each plugin can register triggers, handlers, s
 | [**Bot**](plugins/bot/) | In development | Chat bot: commands, timers, moderation, custom roles, built-in commands |
 | [**Twitch**](plugins/twitch/)   | In development | OAuth, EventSub, chat, moderation, polls, predictions, raids, subs, channel points, and more |
 | [**YouTube**](plugins/youtube/) | In development | Live chat, memberships, super chats/stickers, moderation, and stream status                  |
+| [**GitHub**](plugins/github/)   | In development | Repository activity (commits, pull requests, issues, releases, workflow runs) and issue/release actions, including organization repositories |
 | [**TTS**](plugins/tts/)         | In development | Text-to-speech via StreamElements or ElevenLabs                                              |
 
 #### External plugins
@@ -116,6 +117,7 @@ cuespark/
 │   ├── commands/         # Chat commands plugin
 │   ├── twitch/           # Twitch plugin
 │   ├── youtube/          # YouTube plugin
+│   ├── github/           # GitHub plugin
 │   └── tts/              # Text-to-speech plugin
 └── package.json          # Workspace root scripts
 ```

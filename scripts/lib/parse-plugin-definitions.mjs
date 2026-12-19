@@ -207,7 +207,12 @@ function parseConditionCall(fnName, args) {
 	let key = strings[0];
 	let name = strings[0];
 
-	if (fnName === 'userMatchCondition' || fnName === 'messageMatchCondition' || fnName === 'minNumberCondition') {
+	if (
+		fnName === 'userMatchCondition' ||
+		fnName === 'messageMatchCondition' ||
+		fnName === 'minNumberCondition' ||
+		fnName === 'textMatchCondition'
+	) {
 		if (strings.length >= 2) {
 			key = strings[0];
 			name = strings[1];

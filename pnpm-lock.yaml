@@ -163,18 +163,6 @@ importers:
       '@codemirror/lint':
         specifier: ^6.9.7
         version: 6.9.7
-      '@dnd-kit-svelte/svelte':
-        specifier: ^0.1.6
-        version: 0.1.6(svelte@5.57.1(@typescript-eslint/types@8.71.0))
-      '@dnd-kit/helpers':
-        specifier: ^0.5.0
-        version: 0.5.0
-      '@fabianlars/tauri-plugin-oauth':
-        specifier: ^2.1.0
-        version: 2.1.0
-      '@lezer/highlight':
-        specifier: ^1.2.5
-        version: 1.2.5
       '@cuespark/core':
         specifier: workspace:*
         version: link:../core
@@ -187,6 +175,18 @@ importers:
       '@cuespark/ui':
         specifier: workspace:*
         version: link:../ui
+      '@dnd-kit-svelte/svelte':
+        specifier: ^0.1.6
+        version: 0.1.6(svelte@5.57.1(@typescript-eslint/types@8.71.0))
+      '@dnd-kit/helpers':
+        specifier: ^0.5.0
+        version: 0.5.0
+      '@fabianlars/tauri-plugin-oauth':
+        specifier: ^2.1.0
+        version: 2.1.0
+      '@lezer/highlight':
+        specifier: ^1.2.5
+        version: 1.2.5
       '@svelte-i18n/core':
         specifier: ^3.0.1
         version: 3.0.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))
@@ -275,6 +275,15 @@ importers:
       '@choochmeque/tauri-windows-bundle':
         specifier: ^0.2.0
         version: 0.2.0
+      '@cuespark/plugin-bot':
+        specifier: workspace:*
+        version: link:../../plugins/bot
+      '@cuespark/plugin-obs':
+        specifier: workspace:*
+        version: link:../../plugins/obs
+      '@cuespark/plugin-websocket':
+        specifier: workspace:*
+        version: link:../../plugins/websocket
       '@eslint/compat':
         specifier: ^2.1.1
         version: 2.1.1(eslint@10.12.0(jiti@2.7.0))
@@ -290,15 +299,6 @@ importers:
       '@libsql/client':
         specifier: ^0.18.0
         version: 0.18.0
-      '@cuespark/plugin-bot':
-        specifier: workspace:*
-        version: link:../../plugins/bot
-      '@cuespark/plugin-obs':
-        specifier: workspace:*
-        version: link:../../plugins/obs
-      '@cuespark/plugin-websocket':
-        specifier: workspace:*
-        version: link:../../plugins/websocket
       '@sveltejs/adapter-static':
         specifier: ^4.0.0
         version: 4.0.0(@sveltejs/kit@3.0.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.1(@typescript-eslint/types@8.71.0))(typescript@6.0.3)(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)))
@@ -499,12 +499,12 @@ importers:
       '@codemirror/view':
         specifier: ^6.43.13
         version: 6.43.13
-      '@lezer/highlight':
-        specifier: ^1.2.5
-        version: 1.2.5
       '@cuespark/core':
         specifier: workspace:*
         version: link:../core
+      '@lezer/highlight':
+        specifier: ^1.2.5
+        version: 1.2.5
       codemirror-lang-svelte:
         specifier: ^2.1.0
         version: 2.1.0(@codemirror/autocomplete@6.20.3)(@codemirror/lang-css@6.3.1)(@codemirror/lang-html@6.4.11)(@codemirror/lang-javascript@6.2.5)(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)(@lezer/common@1.5.3)(@lezer/highlight@1.2.5)(@lezer/lr@1.4.10)
@@ -570,9 +570,6 @@ importers:
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:
-      '@iconify/svelte':
-        specifier: ^5.2.2
-        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
@@ -582,6 +579,9 @@ importers:
       '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@iconify/svelte':
+        specifier: ^5.2.2
+        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.1
         version: 7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
@@ -600,22 +600,19 @@ importers:
 
   plugins/bot:
     dependencies:
+      '@cuespark/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@dnd-kit-svelte/svelte':
         specifier: ^0.1.6
         version: 0.1.6(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@dnd-kit/helpers':
         specifier: ^0.5.0
         version: 0.5.0
-      '@cuespark/core':
-        specifier: workspace:*
-        version: link:../../packages/core
       runed:
         specifier: ^0.37.1
         version: 0.37.1(@sveltejs/kit@3.0.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.1(@typescript-eslint/types@8.71.0))(typescript@6.0.3)(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.1(@typescript-eslint/types@8.71.0))(zod@4.6.5)
     devDependencies:
-      '@iconify/svelte':
-        specifier: ^5.2.2
-        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
@@ -625,6 +622,9 @@ importers:
       '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@iconify/svelte':
+        specifier: ^5.2.2
+        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.1
         version: 7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
@@ -700,6 +700,34 @@ importers:
         specifier: ^0.28.0
         version: 0.28.0(rollup@4.64.0)(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
 
+  plugins/github:
+    dependencies:
+      '@cuespark/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+    devDependencies:
+      '@cuespark/app':
+        specifier: workspace:*
+        version: link:../../packages/app
+      '@cuespark/plugin':
+        specifier: workspace:*
+        version: link:../../packages/plugin
+      '@sveltejs/vite-plugin-svelte':
+        specifier: ^7.3.1
+        version: 7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+      svelte:
+        specifier: ^5.57.1
+        version: 5.57.1(@typescript-eslint/types@8.71.0)
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+      vite:
+        specifier: ^8.3.2
+        version: 8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
+      vite-plugin-node-polyfills:
+        specifier: ^0.28.0
+        version: 0.28.0(rollup@4.64.0)(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+
   plugins/obs:
     dependencies:
       '@cuespark/core':
@@ -740,9 +768,6 @@ importers:
         specifier: ^0.37.1
         version: 0.37.1(@sveltejs/kit@3.0.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.1(@typescript-eslint/types@8.71.0))(typescript@6.0.3)(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.1(@typescript-eslint/types@8.71.0))(zod@4.6.5)
     devDependencies:
-      '@iconify/svelte':
-        specifier: ^5.2.2
-        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
@@ -752,6 +777,9 @@ importers:
       '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@iconify/svelte':
+        specifier: ^5.2.2
+        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.1
         version: 7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
@@ -770,22 +798,19 @@ importers:
 
   plugins/rankings:
     dependencies:
+      '@cuespark/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@dnd-kit-svelte/svelte':
         specifier: ^0.1.6
         version: 0.1.6(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@dnd-kit/helpers':
         specifier: ^0.5.0
         version: 0.5.0
-      '@cuespark/core':
-        specifier: workspace:*
-        version: link:../../packages/core
       runed:
         specifier: ^0.37.1
         version: 0.37.1(@sveltejs/kit@3.0.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.1(@typescript-eslint/types@8.71.0))(typescript@6.0.3)(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.1(@typescript-eslint/types@8.71.0))(zod@4.6.5)
     devDependencies:
-      '@iconify/svelte':
-        specifier: ^5.2.2
-        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
@@ -795,6 +820,9 @@ importers:
       '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@iconify/svelte':
+        specifier: ^5.2.2
+        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.1
         version: 7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
@@ -820,9 +848,6 @@ importers:
         specifier: ^0.37.1
         version: 0.37.1(@sveltejs/kit@3.0.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.1(@typescript-eslint/types@8.71.0))(typescript@6.0.3)(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.1(@typescript-eslint/types@8.71.0))(zod@4.6.5)
     devDependencies:
-      '@iconify/svelte':
-        specifier: ^5.2.2
-        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
@@ -832,6 +857,9 @@ importers:
       '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@iconify/svelte':
+        specifier: ^5.2.2
+        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.1
         version: 7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
@@ -850,22 +878,22 @@ importers:
 
   plugins/tts:
     dependencies:
-      '@elevenlabs/elevenlabs-js':
-        specifier: ^2.70.0
-        version: 2.70.0
       '@cuespark/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@elevenlabs/elevenlabs-js':
+        specifier: ^2.70.0
+        version: 2.70.0
     devDependencies:
-      '@iconify/svelte':
-        specifier: ^5.2.2
-        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
       '@cuespark/plugin':
         specifier: workspace:*
         version: link:../../packages/plugin
+      '@iconify/svelte':
+        specifier: ^5.2.2
+        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.1
         version: 7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
@@ -928,9 +956,6 @@ importers:
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:
-      '@iconify/svelte':
-        specifier: ^5.2.2
-        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
@@ -940,6 +965,9 @@ importers:
       '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@iconify/svelte':
+        specifier: ^5.2.2
+        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.1
         version: 7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
@@ -962,9 +990,6 @@ importers:
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:
-      '@iconify/svelte':
-        specifier: ^5.2.2
-        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@cuespark/app':
         specifier: workspace:*
         version: link:../../packages/app
@@ -974,6 +999,9 @@ importers:
       '@cuespark/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@iconify/svelte':
+        specifier: ^5.2.2
+        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.1
         version: 7.3.1(svelte@5.57.1(@typescript-eslint/types@8.71.0))(vite@8.3.2(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
@@ -1020,12 +1048,12 @@ importers:
 
   site:
     dependencies:
-      '@iconify/svelte':
-        specifier: ^5.2.2
-        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       '@cuespark/ui':
         specifier: workspace:*
         version: link:../packages/ui
+      '@iconify/svelte':
+        specifier: ^5.2.2
+        version: 5.2.2(svelte@5.57.1(@typescript-eslint/types@8.71.0))
       fflate:
         specifier: 0.8.3
         version: 0.8.3

@@ -2,6 +2,10 @@ import type { Auth } from '../auth';
 import type {
 	AiClassifyOptions,
 	AiClassifyResult,
+	AiExtractOptions,
+	AiExtractResult,
+	AiGenerateScriptOptions,
+	AiGenerateScriptResult,
 	AiGenerateTextOptions,
 	AiGenerateTextResult,
 	AiProvider,
@@ -19,9 +23,11 @@ import { CloudAiProvider } from './cloud-ai-provider';
 /** Mirrors `CREDIT_COSTS` on the server; only used to skip calls that would fail anyway. */
 const CREDIT_COSTS: Record<AiTask, number> = {
 	classify: 1,
+	extract: 1,
 	'generate-text': 2,
 	// Charged per 1000 characters on the server; at least one credit must be left.
-	translate: 1
+	translate: 1,
+	'generate-script': 10
 };
 
 /** Per-origin (plugin) limits, so one plugin can't burn the user's credits in a loop. */
@@ -36,7 +42,7 @@ export type AiUsageChangeHandler = (usage: AiUsage | null) => void;
 export type AiAccessCheck = (origin: string) => Promise<boolean>;
 
 /**
- * AI tasks (generate text, classify, translate) for the app and plugins.
+ * AI tasks (generate text, classify, extract, translate) for the app and plugins.
  * Calls are metered in daily AI credits of the signed-in Cuespark account.
  */
 export class AiService {
@@ -83,9 +89,23 @@ export class AiService {
 		return this.#run('classify', origin, () => this.#provider.classify({ ...options, origin }));
 	}
 
+	extract(options: AiExtractOptions, origin: string): Promise<AiExtractResult> {
+		return this.#run('extract', origin, () => this.#provider.extract({ ...options, origin }));
+	}
+
 	translate(options: AiTranslateOptions, origin: string): Promise<AiTranslateResult> {
 		return this.#run('translate', origin, () =>
 			this.#provider.translate({ ...options, origin })
+		);
+	}
+
+	/** Writes or changes a Run script. App-only for now: not on the plugin API. */
+	generateScript(
+		options: AiGenerateScriptOptions,
+		origin: string
+	): Promise<AiGenerateScriptResult> {
+		return this.#run('generate-script', origin, () =>
+			this.#provider.generateScript({ ...options, origin })
 		);
 	}
 

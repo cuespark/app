@@ -55,7 +55,18 @@ Rules:
 - Prefer the simplest chain that does what the user asked.
 - Use placeholder ids like "t1", "h1", "c1"; the app replaces them.
 - If something cannot be done with the available triggers or handlers, do not guess: build what you can and explain what is missing in "notes" (in the user's language).
-- If a previous attempt and validation errors are given, return a corrected action that fixes every error.`;
+- If a previous attempt and validation errors are given, return a corrected action that fixes every error.
+- If a current action is given, change that action instead of building a new one.`;
+
+/** Added after the catalog when the client sends `currentAction` (edit mode). */
+const EDIT_PROMPT = `The user is changing an existing action. Return the complete changed action, not only the changes:
+- Keep every trigger, handler, field and condition the request does not mention exactly as it is, including its "id".
+- Only change, add or remove what the request asks for. New triggers and handlers get new placeholder ids.
+- Keep the name and group unless the request asks to change them.
+- Explain in "notes" anything you could not change.
+
+Current action (same JSON shape as the output):
+`;
 
 function fieldSchema() {
 	return {
@@ -121,7 +132,7 @@ const OUTPUT_SCHEMA = {
 
 /**
  * Validates and normalizes the client payload. Throws `BadRequestError` on bad input.
- * @returns {{ prompt: string, catalog: string, previousAttempt: string | null, errors: string[] }}
+ * @returns {{ prompt: string, catalog: string, currentAction: string | null, previousAttempt: string | null, errors: string[] }}
  */
 function parseRequestBody(body) {
 	if (!body || typeof body !== 'object') {
@@ -141,6 +152,22 @@ function parseRequestBody(body) {
 		throw new BadRequestError('Invalid catalog.');
 	}
 
+	let currentAction = null;
+	if (body.currentAction != null) {
+		if (typeof body.currentAction !== 'string' || body.currentAction.length > MAX_ATTEMPT_CHARS) {
+			throw new BadRequestError('The action is too large to change with AI.');
+		}
+		try {
+			const parsed = JSON.parse(body.currentAction);
+			if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+				throw new Error('not an object');
+			}
+		} catch (_) {
+			throw new BadRequestError('Invalid current action.');
+		}
+		currentAction = body.currentAction;
+	}
+
 	let previousAttempt = null;
 	if (body.previousAttempt != null) {
 		if (typeof body.previousAttempt !== 'string' || body.previousAttempt.length > MAX_ATTEMPT_CHARS) {
@@ -156,7 +183,7 @@ function parseRequestBody(body) {
 				.map((error) => error.slice(0, 500))
 		: [];
 
-	return { prompt, catalog, previousAttempt, errors };
+	return { prompt, catalog, currentAction, previousAttempt, errors };
 }
 
 function buildMessages(input) {
@@ -177,6 +204,19 @@ function buildMessages(input) {
 }
 
 function buildRequest(model, input) {
+	const system = [
+		{ type: 'text', text: SYSTEM_PROMPT },
+		{
+			type: 'text',
+			text: 'Catalog of available triggers and handlers:\n' + input.catalog,
+			cache_control: { type: 'ephemeral' }
+		}
+	];
+	// After the cached catalog, so creating and editing share the cache prefix.
+	if (input.currentAction) {
+		system.push({ type: 'text', text: EDIT_PROMPT + input.currentAction });
+	}
+
 	return {
 		model,
 		max_tokens: 16000,
@@ -185,14 +225,7 @@ function buildRequest(model, input) {
 			effort: 'medium',
 			format: { type: 'json_schema', schema: OUTPUT_SCHEMA }
 		},
-		system: [
-			{ type: 'text', text: SYSTEM_PROMPT },
-			{
-				type: 'text',
-				text: 'Catalog of available triggers and handlers:\n' + input.catalog,
-				cache_control: { type: 'ephemeral' }
-			}
-		],
+		system,
 		messages: buildMessages(input)
 	};
 }

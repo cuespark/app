@@ -1,0 +1,82 @@
+---
+title: GitHub
+description: Connect GitHub — triggers for commits, pull requests, issues, releases, and workflow runs, plus actions to manage them.
+---
+
+# GitHub
+
+The GitHub plugin connects your **GitHub account**, including repositories of the **organizations** you're a member of. Use repository activity as triggers (a merged pull request, a failed workflow run, a new star) and manage issues, pull requests, releases, and workflows from your actions.
+
+## Setup
+
+1. Open **Plugins → GitHub** and enable the plugin.
+2. Click **Connect your GitHub account**. A GitHub page opens in your browser and a sign-in code appears in Cuespark (it is also copied to your clipboard).
+3. Paste the code on GitHub and click **Authorize**.
+4. On the same page, grant or request access for the organizations whose repositories you want to use.
+5. Confirm the status shows **Connected**.
+
+## Organization repositories
+
+Cuespark asks for the `repo` and `read:org` scopes, which cover your own, collaborator, and organization repositories.
+
+Organizations that restrict OAuth Apps only show their repositories after an organization owner approves Cuespark:
+
+- The **Organizations** section in the plugin settings lists each organization with **Granted** or **Needs approval**.
+- **Request or grant organization access** opens the GitHub page where members request access and owners grant it.
+- After an owner approves, click **Refresh repositories and organizations**.
+
+## How events arrive
+
+GitHub events are checked by **polling**: every 60 seconds by default (30 to 300 seconds, under **Check for changes every**). A trigger can fire up to one interval after the event happens on GitHub.
+
+- Only repositories and event types used by an enabled action are checked.
+- The first check after starting Cuespark (or enabling an action) only records the current state, so older activity doesn't fire triggers.
+- Events that happen while Cuespark is closed are not fired afterwards.
+- Checks without changes don't count against your GitHub rate limit. When the limit runs low, polling pauses until it resets so your actions keep working.
+
+## Requirements
+
+- GitHub account
+- For organization repositories: membership of the organization, and approval of Cuespark when the organization restricts OAuth Apps
+
+The plugin reports **configured** when your account is connected.
+
+## Features
+
+| Area              | Triggers                                               | Actions                                                  |
+| ----------------- | ------------------------------------------------------ | -------------------------------------------------------- |
+| **Code**          | New commit (per branch)                                | —                                                        |
+| **Pull requests** | Opened, closed, merged                                 | Merge, request reviewers                                 |
+| **Issues**        | Opened, closed, new comment (issues and pull requests) | Create, comment, close, reopen, add labels, remove label |
+| **Releases**      | Release published                                      | Create release                                           |
+| **Actions**       | Workflow run completed                                 | Run workflow, re-run workflow                            |
+| **Repository**    | New star, new fork                                     | Get repository info                                      |
+
+Every trigger needs a **Repository** condition. To watch more than one repository, add a Repository condition per repository and set **OR** between them.
+
+## Triggers and handlers
+
+- [GitHub triggers](/docs/api/triggers/github)
+- [GitHub handlers](/docs/api/handlers/github)
+
+### Example trigger IDs
+
+| Trigger                | ID                                                |
+| ---------------------- | ------------------------------------------------- |
+| Pull request merged    | `github:github:pull-requests:pull-request-merged` |
+| Workflow run completed | `github:github:actions:workflow-run-completed`    |
+| New star               | `github:github:repository:new-star`               |
+
+## Scripts
+
+Scripts can call any GitHub REST endpoint through the plugin API:
+
+```ts
+const github = app.plugins.tryGet('github');
+const repository = await github?.request('GET', '/repos/octocat/hello-world');
+```
+
+## Related
+
+- [Triggers guide](/docs/guide/triggers)
+- [Actions guide](/docs/guide/actions)
