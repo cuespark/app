@@ -123,7 +123,7 @@
 				--cp-text-color="var(--color-dark-50, #f4f4f5)"
 				--cp-input-color="var(--color-dark-700, #27272a)"
 				--cp-button-hover-color="var(--color-dark-600, #3f3f46)"
-				--focus-color="var(--color-ring, #6366f1)"
+				--focus-color="var(--color-ring, #ffb400)"
 			/>
 		</div>
 		<input

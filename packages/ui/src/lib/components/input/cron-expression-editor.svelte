@@ -70,7 +70,7 @@
 
 	const fieldColors: Record<CronFieldKey, string> = {
 		minute: 'text-sky-300 light:text-sky-700',
-		hour: 'text-violet-300 light:text-violet-700',
+		hour: 'text-orange-300 light:text-orange-700',
 		day: 'text-emerald-300 light:text-emerald-700',
 		month: 'text-amber-300 light:text-amber-700',
 		weekday: 'text-rose-300 light:text-rose-700'

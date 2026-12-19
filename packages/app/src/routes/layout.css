@@ -16,7 +16,7 @@
  * Cuespark palette
  * dark scale — deep ink (indigo-tinted graphite, hue 275; chroma grows toward the dark end)
  * primary scale — soft indigo (hue 280) for UI; complements the yellow brand
- * brand scale — logo amber (#ffb400 at 500) for logo/marketing only
+ * brand scale — amber (#ffb400 at 500), same hue as primary; the logo itself is white
  * Secondary: soft orchid — badges, secondary actions, highlights
  * success scale — vivid emerald (hue 152)
  * warning scale — warm amber (hue 85)
@@ -37,17 +37,17 @@
 	--color-dark-950: oklch(0.19 0.012 275);
 
 	/* primary scale — chroma tapers at extremes, peaks around 300–400 */
-	--color-primary-50: oklch(0.78 0.06 280);
-	--color-primary-100: oklch(0.7 0.1 280);
-	--color-primary-200: oklch(0.62 0.14 280);
-	--color-primary-300: oklch(0.54 0.17 280);
-	--color-primary-400: oklch(0.46 0.18 280);
-	--color-primary-500: oklch(0.38 0.16 280);
-	--color-primary-600: oklch(0.3 0.14 280);
-	--color-primary-700: oklch(0.23 0.12 280);
-	--color-primary-800: oklch(0.17 0.1 280);
-	--color-primary-900: oklch(0.11 0.08 280);
-	--color-primary-950: oklch(0.06 0.06 280);
+	--color-primary-50: oklch(0.95 0.05 85);
+	--color-primary-100: oklch(0.9 0.1 82);
+	--color-primary-200: oklch(0.83 0.165 77);
+	--color-primary-300: oklch(0.76 0.165 72);
+	--color-primary-400: oklch(0.68 0.155 66);
+	--color-primary-500: oklch(0.58 0.135 62);
+	--color-primary-600: oklch(0.48 0.115 58);
+	--color-primary-700: oklch(0.38 0.09 56);
+	--color-primary-800: oklch(0.29 0.07 55);
+	--color-primary-900: oklch(0.2 0.05 55);
+	--color-primary-950: oklch(0.13 0.03 55);
 
 	/* brand scale — 500 is exactly #ffb400; shades derived via color-mix */
 	--color-brand-50: color-mix(in srgb, #ffb400 12%, white);
@@ -105,13 +105,13 @@
 	--color-foreground: oklch(0.98 0.003 275);
 
 	--color-primary: var(--color-primary-200);
-	--color-primary-foreground: oklch(0.99 0.002 280);
+	--color-primary-foreground: oklch(0.2 0.014 275);
 
 	--color-brand: var(--color-brand-500);
 	--color-brand-foreground: var(--color-dark-950);
 
-	--color-secondary: oklch(0.62 0.14 305);
-	--color-secondary-foreground: oklch(0.99 0.002 250);
+	--color-secondary: oklch(0.72 0.17 48);
+	--color-secondary-foreground: oklch(0.2 0.014 275);
 
 	--color-success: var(--color-success-200);
 	--color-success-foreground: oklch(0.99 0.002 152);
@@ -176,11 +176,11 @@
 		color-scheme: dark;
 
 		/* Code syntax colors (CodeMirror) — dark defaults */
-		--syntax-keyword: #c792ea;
+		--syntax-keyword: #ffb400;
 		--syntax-name: #e2e8f0;
 		--syntax-function: #82aaff;
 		--syntax-constant: #f78c6c;
-		--syntax-type: #ffcb6b;
+		--syntax-type: #5eead4;
 		--syntax-operator: #89ddff;
 		--syntax-comment: #64748b;
 		--syntax-string: #c3e88d;
@@ -212,17 +212,17 @@
 		--color-dark-900: oklch(0.965 0.004 275);
 		--color-dark-950: oklch(0.985 0.002 275);
 
-		--color-primary-50: oklch(0.3 0.1 280);
-		--color-primary-100: oklch(0.38 0.14 280);
-		--color-primary-200: oklch(0.46 0.17 280);
-		--color-primary-300: oklch(0.52 0.18 280);
-		--color-primary-400: oklch(0.58 0.17 280);
-		--color-primary-500: oklch(0.66 0.14 280);
-		--color-primary-600: oklch(0.76 0.1 280);
-		--color-primary-700: oklch(0.85 0.07 280);
-		--color-primary-800: oklch(0.91 0.045 280);
-		--color-primary-900: oklch(0.95 0.03 280);
-		--color-primary-950: oklch(0.975 0.015 280);
+		--color-primary-50: oklch(0.36 0.08 52);
+		--color-primary-100: oklch(0.43 0.1 55);
+		--color-primary-200: oklch(0.5 0.12 58);
+		--color-primary-300: oklch(0.56 0.135 62);
+		--color-primary-400: oklch(0.64 0.15 67);
+		--color-primary-500: oklch(0.72 0.16 72);
+		--color-primary-600: oklch(0.8 0.15 77);
+		--color-primary-700: oklch(0.87 0.11 82);
+		--color-primary-800: oklch(0.92 0.075 85);
+		--color-primary-900: oklch(0.955 0.045 88);
+		--color-primary-950: oklch(0.978 0.022 90);
 
 		--color-success-50: oklch(0.3 0.08 152);
 		--color-success-100: oklch(0.38 0.11 152);
@@ -261,15 +261,15 @@
 		--color-destructive-950: oklch(0.972 0.015 27);
 
 		--color-foreground: oklch(0.2 0.014 275);
-		--color-primary: oklch(0.52 0.18 280);
+		--color-primary: oklch(0.56 0.135 62);
 		--color-primary-foreground: oklch(0.99 0.002 280);
 		--color-brand-foreground: oklch(0.2 0.014 275);
-		--color-secondary: oklch(0.55 0.15 305);
+		--color-secondary: oklch(0.56 0.17 42);
 		--color-success: oklch(0.52 0.15 152);
 		--color-warning: oklch(0.72 0.15 85);
 		--color-destructive: oklch(0.55 0.2 27);
 		--color-accent-foreground: oklch(0.2 0.014 275);
-		--color-ring: oklch(0.52 0.18 280);
+		--color-ring: oklch(0.56 0.135 62);
 
 		--color-rule: oklch(0.22 0.014 275 / 0.1);
 		--color-rule-strong: oklch(0.22 0.014 275 / 0.18);
@@ -278,11 +278,11 @@
 		--color-item-active: oklch(0.22 0.014 275 / 0.08);
 		--color-sidebar: oklch(0.965 0.004 275);
 
-		--syntax-keyword: #7c3aed;
+		--syntax-keyword: #b45309;
 		--syntax-name: #1f2937;
 		--syntax-function: #2563eb;
 		--syntax-constant: #c2410c;
-		--syntax-type: #b45309;
+		--syntax-type: #0f766e;
 		--syntax-operator: #0e7490;
 		--syntax-comment: #6b7280;
 		--syntax-string: #15803d;
@@ -394,8 +394,8 @@
 		--vscode-editorSuggestWidget-border: #374151;
 		--vscode-editorSuggestWidget-selectedBackground: #1f2937;
 		--vscode-editorSuggestWidget-selectedForeground: #f9fafb;
-		--vscode-editorSuggestWidget-highlightForeground: #c084fc;
-		--vscode-editorSuggestWidget-focusHighlightForeground: #c084fc;
+		--vscode-editorSuggestWidget-highlightForeground: #ffb400;
+		--vscode-editorSuggestWidget-focusHighlightForeground: #ffb400;
 		--vscode-menu-background: #111827;
 		--vscode-menu-foreground: #e5e7eb;
 		--vscode-menu-border: #374151;
@@ -425,19 +425,19 @@
 		--vscode-editorSuggestWidget-background: #ffffff;
 		--vscode-editorSuggestWidget-foreground: #1f2937;
 		--vscode-editorSuggestWidget-border: #d1d5db;
-		--vscode-editorSuggestWidget-selectedBackground: #eef2ff;
+		--vscode-editorSuggestWidget-selectedBackground: #fef3c7;
 		--vscode-editorSuggestWidget-selectedForeground: #111827;
-		--vscode-editorSuggestWidget-highlightForeground: #7c3aed;
-		--vscode-editorSuggestWidget-focusHighlightForeground: #7c3aed;
+		--vscode-editorSuggestWidget-highlightForeground: #b45309;
+		--vscode-editorSuggestWidget-focusHighlightForeground: #b45309;
 		--vscode-menu-background: #ffffff;
 		--vscode-menu-foreground: #1f2937;
 		--vscode-menu-border: #d1d5db;
-		--vscode-menu-selectionBackground: #eef2ff;
+		--vscode-menu-selectionBackground: #fef3c7;
 		--vscode-menu-selectionForeground: #111827;
 		--vscode-menu-separatorBackground: #e5e7eb;
 		--vscode-editorActionList-background: #ffffff;
 		--vscode-editorActionList-foreground: #1f2937;
-		--vscode-editorActionList-focusBackground: #eef2ff;
+		--vscode-editorActionList-focusBackground: #fef3c7;
 		--vscode-editorActionList-focusForeground: #111827;
 		--vscode-quickInput-background: #ffffff;
 		--vscode-quickInput-foreground: #1f2937;
