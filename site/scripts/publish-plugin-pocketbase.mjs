@@ -23,8 +23,8 @@ import PocketBase from 'pocketbase';
 import {
 	getDownloadUrl,
 	getPluginDir,
-	getZipFileName,
-	PLUGIN_KEYS
+	getPublishablePluginKeys,
+	getZipFileName
 } from '../../scripts/plugin-distribution-config.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -40,7 +40,7 @@ function parseArgs(argv) {
 		const arg = argv[index];
 
 		if (arg === '--all') {
-			options.plugins = [...PLUGIN_KEYS];
+			options.plugins = getPublishablePluginKeys(repoRoot);
 		} else if (arg === '--plugin') {
 			options.plugins.push(argv[index + 1]);
 			index += 1;

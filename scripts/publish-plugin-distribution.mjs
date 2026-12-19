@@ -11,6 +11,7 @@ import {
 	PLUGIN_KEYS,
 	getDownloadUrl,
 	getPluginDir,
+	getPublishablePluginKeys,
 	getRepoName,
 	getRepoSlug,
 	getUpdateManifestUrl,
@@ -34,7 +35,7 @@ function parseArgs(argv) {
 		const arg = argv[index];
 
 		if (arg === '--all') {
-			options.plugins = [...PLUGIN_KEYS];
+			options.plugins = getPublishablePluginKeys(root);
 		} else if (arg === '--plugin') {
 			options.plugins.push(argv[index + 1]);
 			index += 1;
@@ -342,7 +343,7 @@ function publishPlugin(key, options) {
 }
 
 const options = parseArgs(process.argv.slice(2));
-const plugins = options.plugins.length > 0 ? options.plugins : PLUGIN_KEYS;
+const plugins = options.plugins.length > 0 ? options.plugins : getPublishablePluginKeys(root);
 
 if (!options.dryRun) {
 	verifyPublishAccess();

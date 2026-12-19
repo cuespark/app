@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+
 export const GITHUB_ORG = 'cuespark';
 
 export const PLUGIN_KEYS = [
@@ -48,6 +50,22 @@ export function getDownloadUrl(key, version) {
 
 export function getPluginDir(root, key) {
 	return `${root}/plugins/${key}`;
+}
+
+/**
+ * The plugin keys that exist in this checkout. The publish workflow runs this tooling from
+ * main against an older release tag, which may not contain plugins added since.
+ */
+export function getPublishablePluginKeys(root) {
+	return PLUGIN_KEYS.filter((key) => {
+		const exists = existsSync(`${getPluginDir(root, key)}/manifest.json`);
+
+		if (!exists) {
+			console.warn(`Skipping ${key}: plugins/${key} does not exist in this checkout.`);
+		}
+
+		return exists;
+	});
 }
 
 export function getZipFileName(key) {
