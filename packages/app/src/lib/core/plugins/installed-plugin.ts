@@ -26,4 +26,6 @@ export type RegisterPluginOptions = {
 	dependencies?: string[];
 	/** Plugins from `manifest.json` that only affect load order. */
 	optionalDependencies?: string[];
+	/** Enabled state until the user toggles the plugin (first-party plugins ship enabled). */
+	defaultEnabled?: boolean;
 };

@@ -32,7 +32,7 @@ async function runBoot(): Promise<void> {
 	if (import.meta.env.DEV) {
 		await linkWorkspaceDevPlugins(import.meta.env.VITE_CUESPARK_WORKSPACE_ROOT);
 	} else {
-		await installBundledPlugins();
+		await installBundledPlugins(app);
 	}
 
 	await discoverAndLoadInstalledPlugins(app);

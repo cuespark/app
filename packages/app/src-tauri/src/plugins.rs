@@ -398,6 +398,16 @@ where
 const BUNDLED_STATE_FILE: &str = ".bundled-plugins.json";
 const BUNDLED_RESOURCE_DIR: &str = "bundled-plugins";
 
+#[derive(Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BundledPluginsResult {
+    /// Every first-party plugin shipped with this build (installed or already present).
+    keys: Vec<String>,
+    /// Bundled plugins that could not be installed, as "<dir>: <reason>". Logged by the
+    /// frontend, since stderr is not visible in a release build.
+    errors: Vec<String>,
+}
+
 #[derive(Debug, Default, Serialize, Deserialize)]
 struct BundledPluginsState {
     #[serde(default)]
@@ -428,7 +438,7 @@ fn is_newer_version(candidate: &str, installed: &str) -> bool {
 /// Installs the first-party plugins shipped with the app. A plugin is installed when it was
 /// never installed before, and upgraded when the bundled copy is newer than the installed
 /// one. Dev-linked plugins and plugins the user uninstalled are left alone.
-fn install_bundled_plugins_blocking(app: AppHandle) -> Result<Vec<String>, String> {
+fn install_bundled_plugins_blocking(app: AppHandle) -> Result<BundledPluginsResult, String> {
     let bundled_root = app
         .path()
         .resource_dir()
@@ -436,14 +446,21 @@ fn install_bundled_plugins_blocking(app: AppHandle) -> Result<Vec<String>, Strin
         .join(BUNDLED_RESOURCE_DIR);
 
     if !bundled_root.is_dir() {
-        return Ok(Vec::new());
+        return Ok(BundledPluginsResult {
+            keys: Vec::new(),
+            errors: vec![format!(
+                "bundled plugin directory not found: {}",
+                bundled_root.display()
+            )],
+        });
     }
 
     let plugins_root = plugins_dir(&app)?;
     recover_interrupted_installs(&plugins_root);
 
     let mut state = read_bundled_state(&plugins_root);
-    let mut changed = Vec::new();
+    let mut bundled_keys = Vec::new();
+    let mut errors = Vec::new();
 
     let entries = fs::read_dir(&bundled_root)
         .map_err(|error| format!("failed to read bundled plugins: {error}"))?;
@@ -454,7 +471,7 @@ fn install_bundled_plugins_blocking(app: AppHandle) -> Result<Vec<String>, Strin
             continue;
         }
 
-        let result = (|| -> Result<bool, String> {
+        let result = (|| -> Result<String, String> {
             let bundled = read_manifest_from_project(&source)?;
             validate_manifest(&bundled, Some(&source))?;
             validate_manifest_compatibility(&bundled)?;
@@ -485,22 +502,21 @@ fn install_bundled_plugins_blocking(app: AppHandle) -> Result<Vec<String>, Strin
                 state.installed.push(bundled.key.clone());
             }
 
-            Ok(should_install)
+            Ok(bundled.key)
         })();
 
         match result {
-            Ok(true) => changed.push(entry.file_name().to_string_lossy().into_owned()),
-            Ok(false) => {}
-            Err(error) => eprintln!(
-                "failed to install bundled plugin {}: {error}",
-                source.display()
-            ),
+            Ok(key) => bundled_keys.push(key),
+            Err(error) => errors.push(format!("{}: {error}", entry.file_name().to_string_lossy())),
         }
     }
 
     write_bundled_state(&plugins_root, &state)?;
 
-    Ok(changed)
+    Ok(BundledPluginsResult {
+        keys: bundled_keys,
+        errors,
+    })
 }
 
 const STAGING_PREFIX: &str = ".staging-";
@@ -1237,7 +1253,7 @@ pub async fn list_installed_plugins(app: AppHandle) -> Result<Vec<InstalledPlugi
 }
 
 #[tauri::command]
-pub async fn install_bundled_plugins(app: AppHandle) -> Result<Vec<String>, String> {
+pub async fn install_bundled_plugins(app: AppHandle) -> Result<BundledPluginsResult, String> {
     run_blocking(move || install_bundled_plugins_blocking(app)).await
 }
 

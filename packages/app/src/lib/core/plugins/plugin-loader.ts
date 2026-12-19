@@ -125,17 +125,33 @@ async function useInstalledPlugin(app: App, manifest: InstalledPluginManifest): 
 		installPath: manifest.installPath,
 		version: manifest.version,
 		dependencies: manifest.dependencies,
-		optionalDependencies: manifest.optionalDependencies
+		optionalDependencies: manifest.optionalDependencies,
+		defaultEnabled: bundledPluginKeys.has(manifest.key)
 	});
 }
+
+/** First-party plugins shipped with the app; they are enabled until the user turns them off. */
+let bundledPluginKeys = new Set<string>();
 
 /**
  * Installs the first-party plugins shipped inside the app bundle (new ones, and upgrades
  * when the bundled copy is newer). Plugins the user uninstalled stay uninstalled.
  */
-export async function installBundledPlugins(): Promise<void> {
+export async function installBundledPlugins(app: App): Promise<void> {
 	try {
-		await invoke<string[]>('install_bundled_plugins');
+		const result = await invoke<{ keys: string[]; errors: string[] }>(
+			'install_bundled_plugins'
+		);
+		bundledPluginKeys = new Set(result.keys);
+
+		for (const error of result.errors) {
+			console.warn('Failed to install bundled plugin', error);
+			app.toast.create({
+				title: translate('Plugin could not be loaded'),
+				description: error,
+				variant: 'warning'
+			});
+		}
 	} catch (error) {
 		console.warn('Failed to install bundled plugins', error);
 	}
